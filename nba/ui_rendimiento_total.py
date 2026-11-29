@@ -10,6 +10,7 @@ eliminando la segmentación por mercados para ver el balance global real.
 from __future__ import annotations
 
 import logging
+import math
 from datetime import date, datetime, timedelta
 from typing import Any, Dict, List, Optional
 from zoneinfo import ZoneInfo
@@ -19,6 +20,7 @@ import pandas as pd
 import streamlit as st
 
 from core.constants import ZONA_CDMX
+from core.filtro_top5 import TOP_N_PICKS, filtrar_historial_top5
 from nba.registro import (
     cargar_historial_rendimiento,
     es_liquidacion_valida,
@@ -85,16 +87,18 @@ def cargar_rendimiento_consolidado_nba() -> pd.DataFrame:
     df["probabilidad"] = pd.to_numeric(df["probabilidad"], errors="coerce").fillna(0.5)
     df["edge"] = pd.to_numeric(df["edge"], errors="coerce").fillna(0.0)
 
-    # Normalizar EV% y Nivel de Estrellas
-    def _calcular_ev_pct(val: Any) -> float:
+    # Normalizar EV% real para partidos: (probabilidad * cuota - 1) * 100
+    def _calcular_ev_pct_real(row: pd.Series) -> float:
         try:
-            v = float(val)
-            # Para partidos NBA el edge está almacenado en decimal (e.g. 0.05 = 5%, 0.10 = 10%)
-            return round(v * 100.0, 1)
+            prob = float(row.get("probabilidad", 0.5) or 0.5)
+            cuota = float(row.get("cuota", 1.91) or 1.91)
+            if math.isfinite(cuota) and cuota > 1.0 and math.isfinite(prob) and prob > 0.0:
+                return round((prob * cuota - 1.0) * 100.0, 1)
+            return round(float(row.get("edge", 0.0) or 0.0) * 100.0, 1)
         except Exception:
             return 0.0
 
-    df["ev_pct"] = df["edge"].apply(_calcular_ev_pct)
+    df["ev_pct"] = df.apply(_calcular_ev_pct_real, axis=1)
 
     def _asignar_estrellas(row: pd.Series) -> str:
         s = str(row.get("stars", "")).strip()
@@ -361,21 +365,19 @@ def render():
 
         col_sub1, col_sub2, col_sub3 = st.columns([1.4, 1.2, 1.4], gap="medium")
         with col_sub1:
-            opciones_ev = {
-                "⭐ Solo Picks de Valor (EV > 0%)": ("min", 0.0),
-                "⭐⭐ Alta Confianza (EV ≥ 5%)": ("min", 5.0),
-                "⭐⭐⭐ Top Picks (EV ≥ 10%)": ("min", 10.0),
-                "⭐ Exclusivo 1 Estrella (0% < EV < 5%)": ("exact", 1),
-                "⭐⭐ Exclusivo 2 Estrellas (5% ≤ EV < 10%)": ("exact", 2),
-                "⭐⭐⭐ Exclusivo 3 Estrellas (EV ≥ 10%)": ("exact", 3),
-                "Todos los picks (Incluye EV negativo)": ("all", -999.0),
+            opciones_modo_top = {
+                "🏆 Top 5 por Mercado y Día (Oficial)": "top5_mercado",
+                "🔒 Top 5 Global del Día (Todos los Mercados)": "top5_global",
+                "✅ Todos los Picks Calificados (+EV)": "calificados",
+                "📂 Todo el Historial (Incluye EV ≤ 0%)": "todos",
             }
             ev_sel_label = st.selectbox(
-                "🔥 Nivel de Valor / EV:",
-                list(opciones_ev.keys()),
+                "🏆 Filtro de Selección:",
+                list(opciones_modo_top.keys()),
                 index=0,
                 key="nba_tot_ev_filtro",
             )
+            modo_top_sel = opciones_modo_top.get(ev_sel_label, "top5_mercado")
 
         with col_sub2:
             confianza_sel = st.selectbox(
@@ -393,7 +395,7 @@ def render():
                 key="nba_tot_dia_especifico",
             )
 
-    # 1. Dataset base para comparativa de estrellas (SIN filtro de EV ni de confianza, para mostrar siempre los 4 niveles completos)
+    # 1. Dataset base filtrado por jornada, mercado y modalidad de bankroll
     df_comp = df.copy()
     if filtro_dia_especifico != "Todas las jornadas":
         df_comp = df_comp[df_comp["fecha_str"] == filtro_dia_especifico]
@@ -408,25 +410,8 @@ def render():
 
     liquidados_comp = df_comp[df_comp["resultado"].isin(["GANADA", "PERDIDA", "PUSH"])].copy()
 
-    # 2. Dataset con todos los filtros aplicados (incluyendo EV y confianza)
-    df_f = df_comp.copy()
-
-    # Filtro EV / Nivel de Estrellas (alineado tanto con EV como con las estrellas del modelo)
-    modo_ev, val_ev = opciones_ev.get(ev_sel_label, ("min", 0.0))
-    if modo_ev == "min":
-        if val_ev == 0.0:
-            df_f = df_f[(df_f["ev_pct"] > 0.0) | (df_f["stars"].isin(["⭐", "⭐⭐", "⭐⭐⭐"]))]
-        elif val_ev == 5.0:
-            df_f = df_f[(df_f["ev_pct"] >= 5.0) | (df_f["stars"].isin(["⭐⭐", "⭐⭐⭐"]))]
-        elif val_ev == 10.0:
-            df_f = df_f[(df_f["ev_pct"] >= 10.0) | (df_f["stars"] == "⭐⭐⭐")]
-    elif modo_ev == "exact":
-        if val_ev == 1:
-            df_f = df_f[(df_f["stars"] == "⭐") | ((df_f["ev_pct"] > 0.0) & (df_f["ev_pct"] < 5.0))]
-        elif val_ev == 2:
-            df_f = df_f[(df_f["stars"] == "⭐⭐") | ((df_f["ev_pct"] >= 5.0) & (df_f["ev_pct"] < 10.0))]
-        elif val_ev == 3:
-            df_f = df_f[(df_f["stars"] == "⭐⭐⭐") | (df_f["ev_pct"] >= 10.0)]
+    # 2. Aplicar el filtro de selección oficial (Top 5 por mercado/día, Top 5 global, calificados o todos)
+    df_f = filtrar_historial_top5(df_comp, modo=modo_top_sel, limite=TOP_N_PICKS)
 
     if confianza_sel == "Solo ALTA":
         df_f = df_f[df_f["confianza"] == "ALTA"]
@@ -473,16 +458,15 @@ def render():
 
     st.markdown("<div style='margin-bottom: 1.1rem;'></div>", unsafe_allow_html=True)
 
-    # 6. Desglose Comparativo por Nivel de Estrellas / EV
-    st.subheader("⭐ Auditoría por Nivel de Valor / Estrellas")
-    st.caption("Comparativa directa de rentabilidad según el nivel de Edge (EV%) para identificar qué filtros optimizan el ROI.")
+    # 6. Comparativa de Estrategia: Top 5 vs Historial Completo
+    st.subheader("🏆 Comparativa de Estrategia: Top 5 vs Historial Completo")
+    st.caption("Comparativa directa entre los cortes automáticos Top 5 (+EV) y todos los picks calificados del periodo.")
 
-    col_t1, col_t2, col_t3, col_t4 = st.columns(4)
+    col_t1, col_t2, col_t3 = st.columns(3)
     tiers_info = [
-        ("⭐⭐⭐ Top Picks", "EV ≥ 10%", liquidados_comp[liquidados_comp["ev_pct"] >= 10.0], col_t1),
-        ("⭐⭐ Alta Confianza", "5% ≤ EV < 10%", liquidados_comp[(liquidados_comp["ev_pct"] >= 5.0) & (liquidados_comp["ev_pct"] < 10.0)], col_t2),
-        ("⭐ Picks de Valor", "0% < EV < 5%", liquidados_comp[(liquidados_comp["ev_pct"] > 0.0) & (liquidados_comp["ev_pct"] < 5.0)], col_t3),
-        ("⚪ Sin Valor", "EV ≤ 0%", liquidados_comp[liquidados_comp["ev_pct"] <= 0.0], col_t4),
+        ("🏆 Top 5 por Mercado y Día", "Máx. 5 más seguros por pilar", filtrar_historial_top5(liquidados_comp, modo="top5_mercado", limite=TOP_N_PICKS), col_t1),
+        ("🔒 Top 5 Global del Día", "Máx. 5 mejores picks totales/día", filtrar_historial_top5(liquidados_comp, modo="top5_global", limite=TOP_N_PICKS), col_t2),
+        ("✅ Todos los Calificados (+EV)", "Todos los picks con EV > 0%", filtrar_historial_top5(liquidados_comp, modo="calificados", limite=TOP_N_PICKS), col_t3),
     ]
     for nombre_tier, rango_desc, sub_df_tier, col_dest in tiers_info:
         tot_t = len(sub_df_tier)
@@ -689,12 +673,13 @@ def render():
                         badge_mercado = p_row.get("pilar", "NBA")
                         color_badge = "#ff8c33" if badge_mercado == "Totales" else ("#ffd166" if badge_mercado == "Moneyline" else ("#06d6a0" if badge_mercado == "Spread" else "#a78bfa"))
 
+                        badge_rank = str(p_row.get("ranking_top") or "").strip() or str(p_row.get("confianza") or "")
                         st.markdown(
                             f"""<div style="background: #140d08; border-radius: 6px; padding: 0.5rem 0.75rem; margin-bottom: 0.35rem; display: flex; justify-content: space-between; align-items: center;">
                             <div>
                             <span style="background: #2b180f; color: {color_badge}; border: 1px solid {color_badge}; font-size: 0.72rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px; margin-right: 0.4rem;">{p_row.get('mercado')}</span>
                             <span style="font-weight: 700; color: #ffffff; font-size: 0.9rem;">{p_row.get('seleccion')}</span>
-                            <span style="color: #ffaa66; font-size: 0.8rem; font-weight: 800; margin-left: 0.4rem;">{p_row.get('stars', '')} ({p_row.get('ev_pct', 0.0):+.1f}% EV)</span>
+                            <span style="color: #ffaa66; font-size: 0.8rem; font-weight: 800; margin-left: 0.4rem;">{badge_rank} ({p_row.get('ev_pct', 0.0):+.1f}% EV)</span>
                             <span style="color: #a4978e; font-size: 0.78rem; margin-left: 0.4rem;">(Cuota: {p_row.get('cuota', 1.91):.2f} · Prob: {float(p_row.get('probabilidad', 0.5))*100:.1f}%)</span>
                             </div>
                             <div style="font-weight: 900; font-size: 0.92rem; color: {color_res};">
@@ -712,9 +697,14 @@ def render():
     # 9. Tabla Detallada de Auditoría NBA
     st.subheader(f"📋 Auditoría Completa de Picks NBA ({len(df_f)} registros)")
 
-    display_df = df_f[[
+    df_f_tab = df_f.copy()
+    if "ranking_top" not in df_f_tab.columns:
+        df_f_tab["ranking_top"] = ""
+    df_f_tab["ranking_top"] = df_f_tab["ranking_top"].fillna("").astype(str)
+
+    display_df = df_f_tab[[
         "fecha_str", "hora_cdmx", "partido", "marcador_final",
-        "pilar", "mercado_display", "seleccion", "stars", "ev_pct", "linea", "cuota", "probabilidad", "confianza", "resultado", "unidades"
+        "pilar", "mercado_display", "seleccion", "ranking_top", "ev_pct", "linea", "cuota", "probabilidad", "confianza", "resultado", "unidades"
     ]].copy().rename(columns={
         "fecha_str": "Fecha",
         "hora_cdmx": "Hora CDMX",
@@ -723,7 +713,7 @@ def render():
         "pilar": "Pilar",
         "mercado_display": "Mercado",
         "seleccion": "Selección",
-        "stars": "Estrellas",
+        "ranking_top": "Ranking",
         "ev_pct": "EV %",
         "linea": "Línea",
         "cuota": "Momio",
@@ -741,7 +731,7 @@ def render():
         "Pilar": st.column_config.TextColumn("Pilar", width="small"),
         "Mercado": st.column_config.TextColumn("Mercado", width="medium"),
         "Selección": st.column_config.TextColumn("Selección", width="medium"),
-        "Estrellas": st.column_config.TextColumn("Tier", width="small"),
+        "Ranking": st.column_config.TextColumn("Top", width="small"),
         "EV %": st.column_config.NumberColumn("EV %", format="%+.1f%%", width="small"),
         "Línea": st.column_config.NumberColumn("Línea", format="%.1f", width="small"),
         "Momio": st.column_config.NumberColumn("Momio", format="%.2f", width="small"),

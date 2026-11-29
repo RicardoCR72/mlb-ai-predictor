@@ -793,7 +793,7 @@ def render_historial_nba(mercado_filtro: str = ""):
         sel_juego = st.selectbox("🏀 Juego / Partido", opciones_juegos, index=0)
 
     st.markdown("<div style='font-size: 0.82rem; font-weight: 800; color: #ff8c33; letter-spacing: 0.08em; margin-top: 0.4rem; margin-bottom: 0.35rem;'>CRITERIOS DE AUDITORÍA</div>", unsafe_allow_html=True)
-    rcol1, rcol2, rcol3 = st.columns(3)
+    rcol1, rcol2, rcol3, rcol4 = st.columns(4)
     with rcol1:
         mercados_disp = ["Todos los mercados", "Totales (Over y Under)", "Moneyline", "Spread", "Totales (OVER)", "Totales (UNDER)"]
         idx_mercado = 0
@@ -806,9 +806,16 @@ def render_historial_nba(mercado_filtro: str = ""):
 
         sel_mercado = st.selectbox("Mercado para Auditoría", mercados_disp, index=idx_mercado)
     with rcol2:
+        sel_top5_hist = st.selectbox(
+            "🏆 Filtro de Selección",
+            ["🏆 Top 5 por Día y Mercado", "Todos los picks liquidados"],
+            index=0,
+            key="nba_hist_top5_filtro",
+        )
+    with rcol3:
         confianzas_disp = ["Todas las confianzas", "Solo ALTA", "Solo MEDIA"]
         sel_conf = st.selectbox("Nivel de Confianza en Auditoría", confianzas_disp)
-    with rcol3:
+    with rcol4:
         sel_resultado = st.selectbox("Estado del Resultado", ["Todos los resultados", "Solo Ganadas", "Solo Perdidas", "Solo Pushes"])
 
     # Aplicar filtros
@@ -831,6 +838,14 @@ def render_historial_nba(mercado_filtro: str = ""):
         f_liq = f_liq[f_liq["mercado"].str.startswith("Totales")]
     elif sel_mercado != "Todos los mercados":
         f_liq = f_liq[f_liq["mercado"] == sel_mercado]
+
+    if sel_top5_hist == "🏆 Top 5 por Día y Mercado" and not f_liq.empty:
+        from core.filtro_top5 import TOP_N_PICKS, filtrar_historial_top5
+        f_liq["probabilidad"] = pd.to_numeric(f_liq["probabilidad"], errors="coerce").fillna(0.5)
+        f_liq["cuota"] = pd.to_numeric(f_liq["cuota"], errors="coerce").fillna(1.91)
+        f_liq["ev_pct"] = ((f_liq["probabilidad"] * f_liq["cuota"] - 1.0) * 100.0).round(1)
+        f_liq = filtrar_historial_top5(f_liq, modo="top5_mercado", limite=TOP_N_PICKS)
+
     if sel_conf == "Solo ALTA":
         f_liq = f_liq[f_liq["confianza"] == "ALTA"]
     elif sel_conf == "Solo MEDIA":

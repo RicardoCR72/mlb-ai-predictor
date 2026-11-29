@@ -6,6 +6,7 @@ import pandas as pd
 from core.filtro_top5 import (
     TOP_N_PICKS,
     etiqueta_top,
+    filtrar_historial_top5,
     filtrar_top5_dataframe,
     filtrar_top5_picks_dict,
 )
@@ -161,3 +162,90 @@ def test_seleccionar_top_props_diarios_excluye_asistencias():
     assert len(df_top) == 5
     assert "Total Assists" not in set(df_top["market"])
     assert "Asistidor Estrella" not in set(df_top["player_name"])
+
+
+def test_filtrar_historial_top5_por_mercado_y_global():
+    """Verifica el filtro Top 5 en historial consolidado por pilar y global diario."""
+    rows = []
+    for pilar, mercado in [
+        ("Moneyline", "Moneyline"),
+        ("Totales", "Totales (OVER)"),
+        ("Spread", "Spread"),
+    ]:
+        for i in range(8):
+            rows.append({
+                "fecha_str": "2026-11-27",
+                "pilar": pilar,
+                "mercado": mercado,
+                "seleccion": f"{pilar}_{i}",
+                "jugador": None,
+                "cuota": 1.91,
+                "probabilidad": 0.54 + i * 0.01,
+                "ev_pct": round((0.54 + i * 0.01) * 1.91 * 100 - 100, 1),
+                "confianza": "ALTA" if i >= 5 else "MEDIA",
+                "stars": "⭐⭐⭐",
+                "resultado": "GANADA" if i % 2 == 0 else "PERDIDA",
+            })
+
+    # Neutral en partidos no debe entrar
+    rows.append({
+        "fecha_str": "2026-11-27",
+        "pilar": "Moneyline",
+        "mercado": "Moneyline",
+        "seleccion": "NEUTRAL_ML",
+        "jugador": None,
+        "cuota": 1.91,
+        "probabilidad": 0.70,
+        "ev_pct": 12.0,
+        "confianza": "NEUTRAL",
+        "stars": "⚪",
+        "resultado": "GANADA",
+    })
+
+    # Props: 7 validos + 1 Total Assists que debe quedar fuera + 1 jugador duplicado
+    for i in range(7):
+        rows.append({
+            "fecha_str": "2026-11-27",
+            "pilar": "Props de Jugadores",
+            "mercado": "Total Points" if i < 6 else "Total Rebounds",
+            "seleccion": f"Jugador_{i % 6} OVER 10.5",
+            "jugador": f"Jugador_{i % 6}",
+            "cuota": 1.95,
+            "probabilidad": 0.55 + i * 0.01,
+            "ev_pct": 4.0 + i * 0.5,
+            "confianza": "ALTA",
+            "stars": "⭐⭐⭐",
+            "resultado": "GANADA",
+        })
+    rows.append({
+        "fecha_str": "2026-11-27",
+        "pilar": "Props de Jugadores",
+        "mercado": "Total Assists",
+        "seleccion": "Asistidor UNDER 1.5",
+        "jugador": "Asistidor",
+        "cuota": 1.75,
+        "probabilidad": 0.68,
+        "ev_pct": 8.0,
+        "confianza": "ALTA",
+        "stars": "⭐⭐⭐",
+        "resultado": "PERDIDA",
+    })
+
+    df_hist = pd.DataFrame(rows)
+
+    df_merc = filtrar_historial_top5(df_hist, modo="top5_mercado", limite=5)
+    assert len(df_merc) == 20  # 5 x 4 pilares
+    assert df_merc.groupby("pilar").size().to_dict() == {
+        "Moneyline": 5,
+        "Props de Jugadores": 5,
+        "Spread": 5,
+        "Totales": 5,
+    }
+    assert "Total Assists" not in set(df_merc["mercado"])
+    assert "NEUTRAL_ML" not in set(df_merc["seleccion"])
+    assert df_merc[df_merc["pilar"] == "Props de Jugadores"]["jugador"].nunique() == 5
+    assert set(df_merc["ranking_top"]).issubset({etiqueta_top(i) for i in range(1, 6)})
+
+    df_glob = filtrar_historial_top5(df_hist, modo="top5_global", limite=5)
+    assert len(df_glob) == 5
+    assert list(df_glob["ranking_top"]) == [etiqueta_top(i) for i in range(1, 6)]
