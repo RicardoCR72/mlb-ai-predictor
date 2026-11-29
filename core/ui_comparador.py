@@ -1,3 +1,4 @@
+import logging
 from core.ui_graficas_claras import render_visual_performance
 from core.modelos_legibles import model_names,label_models
 """Comparador de rendimiento del modelo, separado de dinero apostado."""
@@ -28,8 +29,8 @@ def load_comparison():
                 df_fut["modelo"] = "Dixon-Coles Bivariado"
                 fut_norm = normalize(df_fut, sport="Fútbol", market=None, identity=["id_juego"], american=False, verified=True)
                 frame = pd.concat([frame, fut_norm], ignore_index=True)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         try:
             from nba.registro import cargar_historial_rendimiento
             from core.comparador import normalize
@@ -42,8 +43,8 @@ def load_comparison():
                 df_nba['modelo'] = 'Ridge + Poisson V2'
                 nba_norm = normalize(df_nba, sport='NBA', market=None, identity=['id_partido_nba'], american=True, verified=True)
                 frame = pd.concat([frame, nba_norm], ignore_index=True)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         return frame,errors
     except Exception:return pd.DataFrame(columns=COLUMNS),['Datos guardados']
     finally:

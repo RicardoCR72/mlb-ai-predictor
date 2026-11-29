@@ -96,8 +96,8 @@ def _obtener_odds_api_key() -> Optional[str]:
             import toml
             sec = toml.load(secrets_p)
             return sec.get("odds_api_key") or sec.get("THE_ODDS_API_KEY")
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     return None
 
 
@@ -108,8 +108,8 @@ def _obtener_mapa_jugador_equipo() -> Dict[str, str]:
             df_b = pd.read_parquet(RUTA_PARQUET_JUGADORES)
             if not df_b.empty and "player_name" in df_b.columns and "team" in df_b.columns:
                 return df_b.sort_values("fecha").groupby("player_name").last()["team"].to_dict()
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     return {}
 
 
@@ -126,8 +126,8 @@ def consultar_saldo_odds_api() -> Optional[int]:
         rem = r.headers.get("x-requests-remaining")
         if rem is not None:
             return int(rem)
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     return None
 
 
@@ -392,8 +392,8 @@ def extraer_props_nba(
                                     try:
                                         game_spread = abs(float(hd))
                                         break
-                                    except Exception:
-                                        pass
+                                    except Exception as _exc:
+                                        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
                         if game_spread > 0:
                             break
                 if game_spread > 0:
@@ -486,8 +486,8 @@ def extraer_props_nba(
                             try:
                                 h_flt = float(h_val)
                                 by_handicap.setdefault(h_flt, []).append(o)
-                            except Exception:
-                                pass
+                            except Exception as _exc:
+                                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
                     if not by_handicap:
                         continue
@@ -571,8 +571,8 @@ def extraer_props_nba(
                         return df_cache
                     else:
                         logger.warning(f"El caché existente es del {fecha_cache} y los partidos ya concluyeron. No se utilizarán líneas caducas.")
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     return df_props
 

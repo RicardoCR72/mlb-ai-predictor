@@ -336,8 +336,8 @@ def liquidar_todo_nfl() -> Dict[str, Any]:
     try:
         import streamlit as st
         st.cache_data.clear()
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     mensaje = f"Se liquidaron exitosamente: {eval_ml} Moneyline, {eval_tot} Totales y {eval_props} Props." if total_eval > 0 else "No hay nuevos partidos ni props concluidos pendientes por liquidar."
 

@@ -173,8 +173,8 @@ def cargar_historial_futbol() -> pd.DataFrame:
         except Exception:
             try:
                 conn.close()
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # 2. Intentar desde Parquet local
     if RUTA_HISTORIAL_PARQUET.exists():
@@ -182,8 +182,8 @@ def cargar_historial_futbol() -> pd.DataFrame:
             df = pd.read_parquet(RUTA_HISTORIAL_PARQUET)
             if not df.empty:
                 return _normalizar_df_historial(df)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # 3. Intentar desde CSV local
     if RUTA_HISTORIAL_CSV.exists():
@@ -191,8 +191,8 @@ def cargar_historial_futbol() -> pd.DataFrame:
             df = pd.read_csv(RUTA_HISTORIAL_CSV)
             if not df.empty:
                 return _normalizar_df_historial(df)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # 4. Semilla de respaldo desde futbol_liga_mx si existe
     ruta_lmx = RAIZ / "futbol_liga_mx" / "data" / "historial_picks_ligamx.csv"
@@ -205,8 +205,8 @@ def cargar_historial_futbol() -> pd.DataFrame:
                 df_lmx["liga_bandera"] = "🇲🇽"
                 guardar_picks_en_historial(df_lmx.to_dict(orient="records"))
                 return _normalizar_df_historial(df_lmx)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     return pd.DataFrame()
 
@@ -224,13 +224,13 @@ def guardar_picks_en_historial(nuevos: List[Dict[str, Any]]) -> None:
     if RUTA_HISTORIAL_PARQUET.exists():
         try:
             df_actual = pd.read_parquet(RUTA_HISTORIAL_PARQUET)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     elif RUTA_HISTORIAL_CSV.exists():
         try:
             df_actual = pd.read_csv(RUTA_HISTORIAL_CSV)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     if not df_actual.empty:
         df_total = pd.concat([df_actual, df_nuevos], ignore_index=True)
@@ -388,8 +388,8 @@ def liquidar_partidos_pendientes_futbol() -> Dict[str, Any]:
         try:
             with open(RUTA_PREDICCIONES_JSON, "r", encoding="utf-8") as f:
                 predicciones = json.load(f)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     hoy = datetime.now(ZONA_CDMX).date()
     fechas_a_revisar = [(hoy - timedelta(days=d)).strftime("%Y%m%d") for d in [0, 1, 2]]
@@ -411,8 +411,8 @@ def liquidar_partidos_pendientes_futbol() -> Dict[str, Any]:
                     ev_id = str(j.get("id_evento", "")).strip()
                     if ev_id and j.get("marcador_local") is not None and j.get("marcador_visita") is not None:
                         partidos_recientes_espn[ev_id] = j
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # Evaluar partidos pendientes en la cartelera activa
     modificados = False
@@ -495,8 +495,8 @@ def liquidar_partidos_pendientes_futbol() -> Dict[str, Any]:
             ]
             with open(RUTA_PREDICCIONES_JSON, "w", encoding="utf-8") as f:
                 json.dump(predicciones_activas, f, indent=2, ensure_ascii=False)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     if nuevos_liquidados:
         guardar_picks_en_historial(nuevos_liquidados)

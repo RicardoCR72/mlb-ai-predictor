@@ -62,8 +62,8 @@ def cargar_predicciones(forzar: bool = False):
                     try:
                         with open(RUTA_PREDICCIONES, "r", encoding="utf-8") as f:
                             return json.load(f)
-                    except Exception:
-                        pass
+                    except Exception as _exc:
+                        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
                 return []
     try:
         with open(RUTA_PREDICCIONES, "r", encoding="utf-8") as f:
@@ -91,8 +91,8 @@ def cargar_predicciones(forzar: bool = False):
         if pendientes:
             try:
                 guardar_predicciones_nba(pendientes)
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         return preds
     except Exception as e:
         logger.warning(f"Error en predicciones NBA: {e}")
@@ -335,8 +335,8 @@ def render_cartelera_nba(predicciones: list[dict], mercado: str):
                     dt_partido = datetime(f_date.year, f_date.month, f_date.day, h_int, m_int, tzinfo=ZONA_CDMX)
                     if dt_partido <= ahora_cdmx < dt_partido + timedelta(minutes=180):
                         return True
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         return False
 
     def _es_partido_pasado_nba(p: dict) -> bool:
@@ -363,8 +363,8 @@ def render_cartelera_nba(predicciones: list[dict], mercado: str):
                 dt_partido = datetime(f_date.year, f_date.month, f_date.day, h_int, m_int, tzinfo=ZONA_CDMX)
                 if ahora_cdmx >= dt_partido + timedelta(minutes=180):
                     return True
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         return False
 
     from core.filtro_top5 import TOP_N_PICKS, etiqueta_top, filtrar_top5_picks_dict

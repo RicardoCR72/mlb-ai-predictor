@@ -5,6 +5,7 @@ auditado de la Temporada 2026 (unidades ganadas, ROI final, tasa de acierto de l
 conmutador comparativo de picks calificados (+EV) vs muestra cruda, e indicador de Spring Training 2027.
 """
 from __future__ import annotations
+import logging
 
 import pandas as pd
 import streamlit as st
@@ -95,8 +96,8 @@ def obtener_metricas_mlb_2026(modo_ev: str = "calificados") -> dict:
                         tot_u = float(pd.to_numeric(tot["unidades"], errors="coerce").fillna(0.0).sum())
                         metricas["tot_unidades"] = tot_u
                         metricas["tot_win_rate"] = (tot_g / tot_dec * 100.0) if tot_dec > 0 else 0.0
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     return metricas
 

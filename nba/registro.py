@@ -318,16 +318,16 @@ def guardar_predicciones_nba(predicciones: List[Dict[str, Any]]) -> None:
         if conn:
             try:
                 conn.close()
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # 3. Persistencia en almacenamiento local (Parquet / CSV)
     df_existente = pd.DataFrame()
     if RUTA_HISTORIAL_PARQUET.exists():
         try:
             df_existente = pd.read_parquet(RUTA_HISTORIAL_PARQUET)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     if not df_existente.empty:
         # Partidos válidamente liquidados (bloqueados permanentemente para no sobreescribir auditorías ganadas/perdidas reales)
@@ -588,8 +588,8 @@ def liquidar_partidos_pendientes_nba() -> dict[str, Any]:
                 df = pd.concat([df, df_db], ignore_index=True).sort_values(
                     by=sort_cols, ascending=asc_cols
                 ).drop_duplicates(subset=["id_juego", "mercado"], keep="first")
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # 2. Consultar marcadores de ESPN para hoy y las últimas fechas (al menos los últimos 5 días)
     hoy_dt = datetime.now(ZONA_CDMX)
@@ -729,8 +729,8 @@ def liquidar_partidos_pendientes_nba() -> dict[str, Any]:
             if conn:
                 try:
                     conn.close()
-                except Exception:
-                    pass
+                except Exception as _exc:
+                    logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
         # 3. Sincronizar predicciones_nba_hoy.json para reflejar el estado liquidado y marcadores finales
         if archivo_preds.exists():
@@ -786,8 +786,8 @@ def cargar_historial_rendimiento() -> pd.DataFrame:
     if RUTA_HISTORIAL_PARQUET.exists():
         try:
             df_local = pd.read_parquet(RUTA_HISTORIAL_PARQUET)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # 2. Intentar cargar desde MySQL (fuente en vivo)
     try:
@@ -820,8 +820,8 @@ def cargar_historial_rendimiento() -> pd.DataFrame:
                                     df_mysql.at[i_m, "resultado"] = r_calc
                                     df_mysql.at[i_m, "unidades_ganadas"] = u_calc
                                     indices_corregidos.append(i_m)
-                        except Exception:
-                            pass
+                        except Exception as _exc:
+                            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
                 # Actualizar en MySQL una sola vez si se corrigieron filas corruptas
                 if indices_corregidos:
@@ -895,8 +895,8 @@ def cargar_historial_rendimiento() -> pd.DataFrame:
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     hist = cargar_historial_rendimiento()
     liquidados = hist[hist["resultado"].isin(["GANADA", "PERDIDA", "PUSH"])]

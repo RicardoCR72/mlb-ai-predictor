@@ -1,5 +1,6 @@
 """Utilidad compartida para visualización y consulta de lesiones NFL en tarjetas de pronóstico."""
 from __future__ import annotations
+import logging
 
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
@@ -55,8 +56,8 @@ def obtener_lesiones_partido(equipo_visita: str, equipo_local: str) -> Dict[str,
 
             filas.sort(key=lambda x: x[0])
             res[rol] = [item[1] for item in filas[:7]]
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     return res
 

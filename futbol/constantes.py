@@ -1,5 +1,6 @@
 """Constantes y configuración de ligas de fútbol mundial."""
 from __future__ import annotations
+import logging
 
 from typing import Any, Dict
 
@@ -176,8 +177,8 @@ def obtener_medias_goles_liga(liga_codigo: str, defaults: tuple[float, float] = 
             res = (round(m_loc, 3), round(m_vis, 3))
             _MEDIAS_GOLES_CACHE[liga_codigo] = res
             return res
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     _MEDIAS_GOLES_CACHE[liga_codigo] = defaults
     return defaults

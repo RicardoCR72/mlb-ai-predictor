@@ -45,8 +45,8 @@ def ejecutar_pipeline_nfl():
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     resultado = ejecutar_pipeline_nfl()
     logger.info(f"🏁 Pipeline NFL completado: {resultado}")
 

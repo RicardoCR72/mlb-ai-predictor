@@ -11,6 +11,7 @@ Homologa la experiencia visual en todos los deportes (NBA, NFL, Fútbol, MLB) y 
 """
 
 from __future__ import annotations
+import logging
 
 import re
 from typing import Any, Dict, Optional, Union
@@ -201,8 +202,8 @@ def render_tarjeta_universal(
             if m_lin:
                 try:
                     lin_num = float(m_lin.group(1))
-                except Exception:
-                    pass
+                except Exception as _exc:
+                    logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
         key_graf = f"{deporte}_{abs(hash(str(titulo) + str(mercado) + str(seleccion) + str(key_suffix))) % 10000000}"
 
@@ -279,6 +280,6 @@ def render_tarjeta_universal(
             try:
                 from core.ui_boleta import render_boton_boleta
                 render_boton_boleta(boton_boleta, key=f"btn_slip_{key_graf}")
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 

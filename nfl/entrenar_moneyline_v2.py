@@ -15,6 +15,7 @@ Incorpora:
 4. Filtro de Zona Muerta / Números Clave para evitar picks con EV negativo.
 """
 from __future__ import annotations
+import logging
 
 import json
 from pathlib import Path
@@ -23,8 +24,8 @@ import sys
 try:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-except Exception:
-    pass
+except Exception as _exc:
+    logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
 import joblib
 import numpy as np

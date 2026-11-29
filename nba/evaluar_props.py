@@ -441,8 +441,8 @@ def sincronizar_y_liquidar_props_nba(conn=None) -> Dict[str, Any]:
     if RUTA_HISTORIAL_PROPS_PARQUET.exists():
         try:
             df_existente = pd.read_parquet(RUTA_HISTORIAL_PROPS_PARQUET)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     if not df_existente.empty:
         if "registrado_en" not in df_existente.columns:
@@ -545,8 +545,8 @@ def sincronizar_y_liquidar_props_nba(conn=None) -> Dict[str, Any]:
                 try:
                     cur.execute(f"ALTER TABLE nba_registro_props ADD COLUMN {col_n} {col_t};")
                     conexion.commit()
-                except Exception:
-                    pass
+                except Exception as _exc:
+                    logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
             sql_insert = """
             INSERT INTO nba_registro_props (
@@ -725,8 +725,8 @@ def registrar_props_pendientes(df_preds: pd.DataFrame) -> None:
     if RUTA_HISTORIAL_PROPS_PARQUET.exists():
         try:
             df_existente = pd.read_parquet(RUTA_HISTORIAL_PROPS_PARQUET)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     if not df_existente.empty:
         if "registrado_en" not in df_existente.columns:
@@ -798,8 +798,8 @@ def cargar_historial_props_nba() -> pd.DataFrame:
                             fechas_h = set(df["fecha_str"].dropna().astype(str).str[:10].unique())
                             if fechas_p - fechas_h:
                                 preds_faltantes = True
-                    except Exception:
-                        pass
+                    except Exception as _exc:
+                        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
                 if hay_pendientes_pasados or preds_faltantes:
                     try:

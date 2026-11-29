@@ -204,14 +204,14 @@ def cargar_props_mysql(season=None):
         if cursor is not None:
             try:
                 cursor.close()
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         if conexion is not None:
             try:
                 if hasattr(conexion, 'is_connected') and conexion.is_connected():
                     conexion.close()
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     if not registros:
         return _cargar_cache_props_disco(season)
@@ -242,14 +242,14 @@ def cargar_predicciones_mysql(season=None):
         if cursor is not None:
             try:
                 cursor.close()
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         if conexion is not None:
             try:
                 if hasattr(conexion, 'is_connected') and conexion.is_connected():
                     conexion.close()
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     if not registros:
         return _cargar_cache_totales_disco(season)

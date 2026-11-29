@@ -225,8 +225,8 @@ def obtener_reporte_lesiones_nba(force_refresh: bool = False, max_age_minutes: i
             try:
                 with open(RUTA_CACHE_LESIONES, "r", encoding="utf-8") as f:
                     return json.load(f).get("equipos", {})
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         return {}
 
 

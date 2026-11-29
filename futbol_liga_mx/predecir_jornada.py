@@ -89,8 +89,8 @@ def predecir_jornada_ligamx(force_refresh: bool = False, fecha: Optional[str] = 
             try:
                 with open(RUTA_PREDICCIONES_JSON, "w", encoding="utf-8") as f:
                     json.dump([], f)
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         return []
 
     # Cargar predicciones previas para preservar picks y momios pre-partido
@@ -102,8 +102,8 @@ def predecir_jornada_ligamx(force_refresh: bool = False, fecha: Optional[str] = 
             for p in prev_data:
                 if p.get("id_evento"):
                     predicciones_previas[str(p["id_evento"])] = p
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # Promedios generales de la liga como prior
     media_gf_loc = bundle["metricas"].get("media_goles_home", 1.50)
@@ -145,8 +145,8 @@ def predecir_jornada_ligamx(force_refresh: bool = False, fecha: Optional[str] = 
                     }))
                     prev_act["resultado"] = res
                     prev_act["unidades_ganadas"] = u_gan
-                except Exception:
-                    pass
+                except Exception as _exc:
+                    logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
             predicciones.append(prev_act)
             continue
@@ -343,8 +343,8 @@ def predecir_jornada_ligamx(force_refresh: bool = False, fecha: Optional[str] = 
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     preds = predecir_jornada_ligamx(force_refresh=True)
     print(f"\n⚽ Resumen de Predicciones Liga MX ({len(preds)} partidos):")
     for p in preds:

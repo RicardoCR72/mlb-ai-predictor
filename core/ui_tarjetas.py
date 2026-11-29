@@ -1,4 +1,5 @@
 """Tarjetas de pronóstico y contexto verificable, sin formularios de apuestas."""
+import logging
 from html import escape
 import hashlib
 import json
@@ -42,8 +43,8 @@ def date_text(pick):
                 ts = pd.Timestamp(start)
                 if ts.tzinfo is None: ts = ts.tz_localize('UTC')
                 return ts.tz_convert('America/Mexico_City').strftime('%d/%m/%Y · %H:%M CDMX')
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     f_val = pick.get('fecha') or pick.get('gameday') or pick.get('date') or pick.get('fecha_oficial')
     if f_val is not None and pd.notna(f_val):
         date = pd.to_datetime(f_val, errors='coerce')
@@ -133,8 +134,8 @@ def modern_sport_card_html(pick, *, market, state='', details=()):
             if k in ('Unidades', 'Profit simulado', 'Beneficio'):
                 try:
                     u_val = float(str(v).replace('u', '').replace('+', '').strip())
-                except Exception:
-                    pass
+                except Exception as _exc:
+                    logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
                 break
 
     if u_val is not None and not pd.isna(u_val):
@@ -345,8 +346,8 @@ def render_pick(pick, *, market, state='', details=(), allow_register=True):
                 jugador=jugador_val,
                 key_suffix=f"card_{pick_key(pick)}",
             )
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         return
 
     # Para pronósticos pendientes / cartelera activa: Tarjeta Universal de Alta Fidelidad
@@ -383,8 +384,8 @@ def render_pick(pick, *, market, state='', details=(), allow_register=True):
         elif 'ev' in k_str:
             try:
                 ev_val = float(str(v).replace('%', '').replace('+', '').strip())
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         elif 'lesi' in k_str or 'viento' in k_str:
             if v and str(v) not in ['Sin alerta', 'healthy_or_unlisted', 'healthy', 'N/D']:
                 alerta_contexto = f"⚠️ {k}: {v}"

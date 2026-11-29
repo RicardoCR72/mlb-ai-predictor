@@ -22,6 +22,7 @@ Uso por CLI (programar con cron / Task Scheduler):
     python -m nba.auditoria_publica reporte
 """
 from __future__ import annotations
+import logging
 
 import argparse
 import hashlib
@@ -178,8 +179,8 @@ def registrar_picks(df: pd.DataFrame, solo_con_senal: bool = True,
                 if ahora >= pd.to_datetime(r[commence_col], utc=True):
                     rech += 1  # el partido ya empezó: no cuenta como pick pre-partido
                     continue
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         payload = {c: (None if pd.isna(r.get(c)) else r.get(c)) for c in CAMPOS_PICK if c in df.columns}
         payload["model_version"] = version
         payload["publicado"] = bool(r.get("es_top20_oficial", False))

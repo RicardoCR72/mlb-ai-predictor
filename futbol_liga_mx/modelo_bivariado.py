@@ -220,7 +220,7 @@ if __name__ == "__main__":
     import sys
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     bundle = entrenar_modelo_bivariado()
     print("Modelo Bivariado entrenado exitosamente:", bundle["metricas"])

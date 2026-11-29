@@ -8,6 +8,7 @@ Permite explorar los props de jugadores del día con:
 """
 
 from __future__ import annotations
+import logging
 
 import json
 from datetime import datetime
@@ -55,14 +56,14 @@ def cargar_predicciones_props() -> pd.DataFrame:
     if RUTA_PRED_PARQUET.exists():
         try:
             df = pd.read_parquet(RUTA_PRED_PARQUET)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     elif RUTA_PRED_JSON.exists():
         try:
             with open(RUTA_PRED_JSON, "r", encoding="utf-8") as f:
                 df = pd.DataFrame(json.load(f))
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # Si hay archivo pero pertenece a una jornada anterior, intentar refrescar para hoy (0 créditos)
     if not df.empty and "fecha" in df.columns:

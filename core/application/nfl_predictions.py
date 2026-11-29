@@ -1,4 +1,5 @@
 """Actualización pagada explícita; la consulta previa de eventos cuesta cero."""
+import logging
 import json
 import os
 from pathlib import Path
@@ -23,8 +24,8 @@ def api_key():
         for name in ('odds_api_key', 'ODDS_API_KEY', 'THE_ODDS_API_KEY'):
             if st.secrets.get(name):
                 return str(st.secrets[name]).strip()
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     return "FREE_BOVADA_NO_KEY_NEEDED"
 
 

@@ -10,6 +10,7 @@ Limitaciones:
   repetir peticiones ya procesadas).
 """
 from __future__ import annotations
+import logging
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -244,8 +245,8 @@ def load_cache(cache_dir: Path) -> dict:
     if cache_file.exists():
         try:
             return json.loads(cache_file.read_text(encoding="utf-8"))
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     return {}
 
 

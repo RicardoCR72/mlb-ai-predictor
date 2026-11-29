@@ -20,8 +20,8 @@ def get_telegram_config() -> Tuple[Optional[str], Optional[str]]:
         if hasattr(st, "secrets"):
             token = st.secrets.get("TELEGRAM_BOT_TOKEN") or st.secrets.get("telegram_bot_token")
             chat_id = st.secrets.get("TELEGRAM_CHAT_ID") or st.secrets.get("telegram_chat_id")
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # Si Streamlit no ha recargado secretos en caliente, leer directo de secrets.toml
     if not token or not chat_id:
@@ -36,8 +36,8 @@ def get_telegram_config() -> Tuple[Optional[str], Optional[str]]:
                     token = sec_data.get("TELEGRAM_BOT_TOKEN") or sec_data.get("telegram_bot_token")
                 if not chat_id:
                     chat_id = sec_data.get("TELEGRAM_CHAT_ID") or sec_data.get("telegram_chat_id")
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     if not token:
         token = os.environ.get("TELEGRAM_BOT_TOKEN") or os.environ.get("telegram_bot_token")
@@ -54,8 +54,8 @@ def get_discord_config() -> Optional[str]:
         import streamlit as st
         if hasattr(st, "secrets"):
             url = st.secrets.get("DISCORD_WEBHOOK_URL") or st.secrets.get("discord_webhook_url")
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     if not url:
         try:
@@ -66,8 +66,8 @@ def get_discord_config() -> Optional[str]:
                 with open(sec_path, "r", encoding="utf-8") as f:
                     sec_data = toml.load(f)
                 url = sec_data.get("DISCORD_WEBHOOK_URL") or sec_data.get("discord_webhook_url")
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     if not url:
         url = os.environ.get("DISCORD_WEBHOOK_URL") or os.environ.get("discord_webhook_url")

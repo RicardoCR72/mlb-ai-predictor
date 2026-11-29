@@ -173,8 +173,8 @@ def registrar_picks(df: pd.DataFrame) -> Dict[str, int]:
                 if ahora_dt >= ini:
                     rech += 1
                     continue
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
         cuota = r.get("cuota") or r.get("cuota_over") or r.get("cuota_under") or 1.91
         payload = {c: (None if pd.isna(r.get(c)) else r.get(c)) for c in CAMPOS_PICK if c in df.columns}

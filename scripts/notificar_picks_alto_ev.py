@@ -257,8 +257,8 @@ def obtener_picks_alto_ev_nfl(min_edge: float = 0.050, max_picks: int = 5) -> Li
                                 "confianza": item.get("confianza", "ALTA"),
                                 "detalle": item.get("detalle", ""),
                             })
-                except Exception:
-                    pass
+                except Exception as _exc:
+                    logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     picks_validos.sort(key=lambda x: x["edge"], reverse=True)
     return picks_validos[:max_picks]
@@ -413,8 +413,8 @@ def ejecutar_notificador(min_edge: float = 0.045, max_picks: int = 5, dry_run: b
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     parser = argparse.ArgumentParser(description="Notificador de Picks de Alto Valor (+EV)")
     parser.add_argument("--min-edge", type=float, default=0.045, help="Edge mínimo requerido (ej: 0.045)")

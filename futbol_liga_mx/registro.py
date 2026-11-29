@@ -158,16 +158,16 @@ def guardar_predicciones_ligamx(predicciones: List[Dict[str, Any]]) -> None:
         if conn:
             try:
                 conn.close()
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # 2. Persistencia en archivo Parquet / CSV local
     df_existente = pd.DataFrame()
     if RUTA_HISTORIAL_PARQUET.exists():
         try:
             df_existente = pd.read_parquet(RUTA_HISTORIAL_PARQUET)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     if not df_existente.empty:
         df_total = pd.concat([df_existente, df_nuevas], ignore_index=True)
@@ -413,8 +413,8 @@ def liquidar_partidos_pendientes_ligamx() -> dict[str, Any]:
             if pendientes_db:
                 df_db = pd.DataFrame(pendientes_db)
                 df = pd.concat([df, df_db], ignore_index=True).drop_duplicates(subset=["id_juego", "mercado"], keep="first")
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     pendientes = df[df["resultado"] == "PENDIENTE"]
     if pendientes.empty:
@@ -454,8 +454,8 @@ def liquidar_partidos_pendientes_ligamx() -> dict[str, Any]:
                     eq_vis = str(ev.get("equipo_visita", "")).strip().upper()
                     if eq_loc and eq_vis:
                         marcadores_por_equipos[(eq_loc, eq_vis)] = (ml, mv)
-                except Exception:
-                    pass
+                except Exception as _exc:
+                    logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     liquidados_count = 0
     ahora_str = datetime.now(ZONA_CDMX).strftime("%Y-%m-%d %H:%M:%S")
@@ -508,8 +508,8 @@ def liquidar_partidos_pendientes_ligamx() -> dict[str, Any]:
             if conn:
                 try:
                     conn.close()
-                except Exception:
-                    pass
+                except Exception as _exc:
+                    logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
         # Sincronizar predicciones_ligamx_hoy.json
         if archivo_preds.exists():
@@ -534,8 +534,8 @@ def liquidar_partidos_pendientes_ligamx() -> dict[str, Any]:
                 if modificado:
                     with open(archivo_preds, "w", encoding="utf-8") as f:
                         json.dump(preds_data, f, indent=2, ensure_ascii=False)
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
         return {
             "ok": True,
@@ -567,8 +567,8 @@ def cargar_historial_rendimiento_ligamx() -> pd.DataFrame:
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     hist = cargar_historial_rendimiento_ligamx()
     liquidados = hist[hist["resultado"].isin(["GANADA", "PERDIDA", "PUSH"])]
     ganadas = (liquidados["resultado"] == "GANADA").sum()

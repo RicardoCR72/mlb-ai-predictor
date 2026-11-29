@@ -93,8 +93,8 @@ def cargar_historial_futbol() -> pd.DataFrame:
         df = _cargar_hist()
         if not df.empty:
             return df
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     try:
         conn = get_db_connection()
@@ -105,8 +105,8 @@ def cargar_historial_futbol() -> pd.DataFrame:
             df["probabilidad"] = df["pick_probabilidad"] * 100
             df["resultado"] = df["resultado_pick"]
             return df
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     if RUTA_PREDICCIONES_PARQUET.exists():
         try:
@@ -116,8 +116,8 @@ def cargar_historial_futbol() -> pd.DataFrame:
                 df["probabilidad"] = df["pick_probabilidad"] * 100
                 df["resultado"] = df.get("resultado_pick", "PENDIENTE")
                 return df
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     if RUTA_PREDICCIONES_JSON.exists():
         try:
@@ -129,8 +129,8 @@ def cargar_historial_futbol() -> pd.DataFrame:
                 df["probabilidad"] = df["pick_probabilidad"] * 100
                 df["resultado"] = df.get("resultado_pick", "PENDIENTE")
                 return df
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     return pd.DataFrame()
 
@@ -259,8 +259,8 @@ def predecir_futbol_mundial(
                     and not any(k in str(p.get("estado", "")).upper() for k in ["FINAL", "FULL_TIME", "POST", "FT"])
                 ):
                     predicciones_previas[str(p["id_evento"])] = p
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     juegos = obtener_jornada_completa_futbol(
         ligas=ligas,
@@ -401,8 +401,8 @@ def predecir_futbol_mundial(
 
     try:
         pd.DataFrame(predicciones_activas).to_parquet(RUTA_PREDICCIONES_PARQUET, index=False)
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # Sincronización en Base de Datos MySQL
     try:
@@ -489,8 +489,8 @@ if __name__ == "__main__":
     import sys
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     print("⚽ Ejecutando predicciones de Fútbol Mundial...")
     preds = predecir_futbol_mundial(force_refresh=True, dias_adelante=2)
     print(f"Total partidos procesados: {len(preds)}")

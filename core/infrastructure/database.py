@@ -1,5 +1,6 @@
 """Manejador unificado de conexión y consultas para base de datos MySQL (Aiven / XAMPP)."""
 from __future__ import annotations
+import logging
 
 import os
 import tempfile
@@ -42,8 +43,8 @@ def get_db_credentials() -> dict[str, Any]:
             creds["database"] = section["database"]
             for key in ("ssl_ca", "ssl_verify_cert", "ssl_verify_identity"):
                 if key in section: creds[key] = section[key]
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # 1.1 Si no está en streamlit runtime, leer directo de .streamlit/secrets.toml si existe
     if "host" not in creds:
@@ -64,8 +65,8 @@ def get_db_credentials() -> dict[str, Any]:
                         creds["database"] = section["database"]
                         for key in ("ssl_ca", "ssl_verify_cert", "ssl_verify_identity"):
                             if key in section: creds[key] = section[key]
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # 2. Si falta algún valor, complementar desde os.environ (GitHub Actions o local)
     if "host" not in creds:

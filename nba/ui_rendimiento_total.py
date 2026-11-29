@@ -150,8 +150,8 @@ def cargar_rendimiento_consolidado_nba() -> pd.DataFrame:
                 mv_i = int(mv)
                 if ml_i > 0 and mv_i > 0:
                     return f"{mv_i} - {ml_i}"
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         return "N/D"
 
     df["marcador_final"] = df.apply(_formatear_marcador, axis=1)

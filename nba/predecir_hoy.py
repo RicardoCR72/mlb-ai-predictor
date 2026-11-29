@@ -216,8 +216,8 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
             for p in preds_existentes:
                 if p.get("id_evento"):
                     predicciones_previas[str(p["id_evento"])] = p
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     predicciones = []
 
@@ -236,8 +236,8 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
                 vals = [p[k] for p in perfiles.values() if k in p and pd.notna(p.get(k))]
                 if vals:
                     perfil_liga_neutral[k] = float(np.mean(vals))
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     for j in juegos:
         id_ev = str(j.get("id_evento", "")).strip()
@@ -300,8 +300,8 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
                     if res != "PENDIENTE":
                         prev_actualizado["resultado"] = res
                         prev_actualizado["unidades_ganadas"] = u_gan
-                except Exception:
-                    pass
+                except Exception as _exc:
+                    logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
             predicciones.append(prev_actualizado)
             continue
@@ -650,8 +650,8 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     preds = predecir_partidos_hoy(force_refresh=True)
     print(f"Total procesados: {len(preds)}")
     for p in preds:

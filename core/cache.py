@@ -1,5 +1,6 @@
 """Sistema de caché local en disco con TTL (Time To Live) para llamadas HTTP de cuotas."""
 from __future__ import annotations
+import logging
 
 import hashlib
 import json
@@ -39,8 +40,8 @@ def cached_get_json(
             timestamp = cached_data.get("_timestamp", 0)
             if now - timestamp < (ttl_minutes * 60):
                 return cached_data.get("data"), cached_data.get("headers", {})
-        except Exception:
-            pass  # Si el archivo está corrupto, hacer la petición de red
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)  # Si el archivo está corrupto, hacer la petición de red
 
     # Petición de red real
     response = requests.get(url, params=params, headers=headers or {}, timeout=35)

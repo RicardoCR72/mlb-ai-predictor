@@ -1,5 +1,6 @@
 """Módulo para recolectar y renderizar los Picks Candado del Día (+EV) combinando todos los deportes."""
 from __future__ import annotations
+import logging
 
 import json
 from datetime import datetime
@@ -81,8 +82,8 @@ def obtener_picks_candado_del_dia(max_picks: int = TOP_N_PICKS, modo: str = "glo
                         "pagina": "pages/4_🏀_NBA.py",
                         "detalle": p.get("trend") or f"Proyección {p.get('projection')} vs línea {p.get('line')}",
                     })
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # 2. NBA Mercados de Juego (Totales, Spread, Moneyline)
     p_nba_games = RAIZ / "data" / "nba" / "predictions" / "predicciones_nba_hoy.json"
@@ -132,8 +133,8 @@ def obtener_picks_candado_del_dia(max_picks: int = TOP_N_PICKS, modo: str = "glo
                         "pagina": "pages/4_🏀_NBA.py",
                         "detalle": j.get("pick_detalle") or f"Línea de casa {j.get('linea_total', '')}",
                     })
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # 3. NFL Moneyline
     p_nfl = RAIZ / "data" / "nfl" / "predictions" / "predicciones_nfl_moneyline.json"
@@ -183,8 +184,8 @@ def obtener_picks_candado_del_dia(max_picks: int = TOP_N_PICKS, modo: str = "glo
                         "pagina": "pages/2_🏈_NFL.py",
                         "detalle": j.get("pick_detalle") or "Ventaja matemática en Moneyline",
                     })
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # 3b. NFL Spread / ATS (solo recomendar == True y +EV)
     p_nfl_sp = RAIZ / "data" / "nfl" / "predictions" / "predicciones_nfl_spread.json"
@@ -228,8 +229,8 @@ def obtener_picks_candado_del_dia(max_picks: int = TOP_N_PICKS, modo: str = "glo
                         "pagina": "pages/2_🏈_NFL.py",
                         "detalle": f"Cobertura estimada {prob*100:.1f}% vs -110",
                     })
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # 4. Fútbol Mundial (8 Ligas)
     p_futbol = RAIZ / "data" / "futbol" / "predicciones_futbol_mundial.json"
@@ -281,8 +282,8 @@ def obtener_picks_candado_del_dia(max_picks: int = TOP_N_PICKS, modo: str = "glo
                         "pagina": "pages/3_⚽_Futbol.py",
                         "detalle": j.get("pick_detalle") or "Modelo xG y ventaja en momio",
                     })
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     # Filtrar según modo
     if modo == "props":

@@ -1,4 +1,5 @@
 """Genera proyecciones semanales para los principales props NFL."""
+import logging
 
 import json
 import argparse
@@ -808,8 +809,8 @@ def seleccionar_candidatos(resultado):
             resultado.loc[mask_standard, "probabilidad_pick"] = calibrar_probabilidad(
                 resultado.loc[mask_standard, "probabilidad_pick"], decimal[mask_standard]
             )
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     resultado["ev_estimado"] = (
         resultado["probabilidad_pick"] * decimal - 1
     )

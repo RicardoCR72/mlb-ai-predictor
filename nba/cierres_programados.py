@@ -42,8 +42,8 @@ def _inicio(p: Dict) -> Optional[datetime]:
     if p.get("commence_ts"):
         try:
             return pd.to_datetime(p["commence_ts"], utc=True).to_pydatetime()
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     fecha, hora = str(p.get("fecha", ""))[:10], str(p.get("hora") or "").strip()
     for fmt in ("%H:%M", "%I:%M %p", "%I:%M%p"):
         try:
@@ -55,8 +55,8 @@ def _inicio(p: Dict) -> Optional[datetime]:
         try:
             t = datetime.strptime("18:30", "%H:%M").time()
             return datetime.combine(datetime.strptime(fecha, "%Y-%m-%d").date(), t, tzinfo=ZONA).astimezone(timezone.utc)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     return None
 
 
@@ -227,8 +227,8 @@ def capturar_cierres_partidos_nba(
                         faltan_min = (dt_ini - ahora_utc).total_seconds() / 60.0
                         if faltan_min > ventana_min:
                             continue
-                    except Exception:
-                        pass
+                    except Exception as _exc:
+                        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
             mercado = str(row.get("mercado") or "")
             seleccion = str(row.get("seleccion") or "")

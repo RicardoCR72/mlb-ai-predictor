@@ -1,4 +1,5 @@
 """Calibración visible, CLV institucional, fiabilidad probabilística y gestión de riesgo."""
+import logging
 from pathlib import Path
 import json
 import numpy as np
@@ -42,8 +43,8 @@ def load():
     try:
         try:
             conn = get_db_connection()
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         return read_confidence(conn, ROOT)
     finally:
         if conn is not None:

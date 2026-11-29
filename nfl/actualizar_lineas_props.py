@@ -13,6 +13,7 @@ ultima captura de la misma casa tiene exactamente la misma linea y cuotas.
 """
 
 from __future__ import annotations
+import logging
 
 import argparse
 import json
@@ -237,8 +238,8 @@ def cargar_catalogo_estadisticas():
         columnas_disponibles = set(
             pq.ParquetFile(RUTA_JUGADORES).schema.names
         )
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     candidatos_nombre = [
         "player_display_name", "display_name", "football_name", "player_name"

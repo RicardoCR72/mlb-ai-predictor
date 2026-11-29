@@ -1,3 +1,4 @@
+import logging
 from core.ui_rendimiento_resumen import history_window
 from core.ui_controles import state_message, roi_sample, render_order
 from core.ui_tarjetas import render_pick, nfl_pick
@@ -271,7 +272,7 @@ def mostrar_prop(fila):
                 key_suffix=f"prop_{fila.get('player_name', '')}_{fila.get('tipo_prop', '')}_{getattr(fila, 'name', '')}",
             )
         except Exception as e_cov_p:
-            pass
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", e_cov_p)
 
         estado_lesion = texto_seguro(
             fila.get("estado_lesion"), "healthy_or_unlisted"

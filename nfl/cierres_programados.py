@@ -38,8 +38,8 @@ def _inicio(p: Dict) -> Optional[datetime]:
     if p.get("commence_ts"):
         try:
             return pd.to_datetime(p["commence_ts"], utc=True).to_pydatetime()
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     fecha, hora = str(p.get("fecha", ""))[:10], str(p.get("hora") or "").strip()
     if not hora:
         # Por omisión si no hay hora, estimar según ventana típica o juego

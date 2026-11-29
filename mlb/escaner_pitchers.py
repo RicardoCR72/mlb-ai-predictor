@@ -1,3 +1,4 @@
+import logging
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -34,8 +35,8 @@ try:
             try:
                 cursor.execute(f"ALTER TABLE abridores ADD COLUMN {col_nom} {col_def}")
                 conexion.commit()
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 except Exception as e:
     print(f"❌ Error conectando a BD: {e}")
     exit(1)
@@ -95,8 +96,8 @@ try:
                                         k_pct = k / bf
                                         bb_pct = bb / bf
                                         k_bb_pct = k_pct - bb_pct
-                        except Exception:
-                            pass
+                        except Exception as _exc:
+                            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
                         
                         # 2. Extraer ERA y WHIP de las Últimas 3 Aperturas
                         url_log = f"https://statsapi.mlb.com/api/v1/people/{pitcher_id}/stats?stats=gameLog&group=pitching&season={hoy[:4]}"
@@ -123,8 +124,8 @@ try:
                                         ip_real = tercios_inning / 3.0
                                         era_3_juegos = (carreras_limpias * 27) / tercios_inning
                                         whip_3_juegos = (hits_3 + bb_3) / ip_real
-                        except Exception:
-                            pass
+                        except Exception as _exc:
+                            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
                     # Guardar métricas sabermétricas completas V5 en MySQL
                     query = """

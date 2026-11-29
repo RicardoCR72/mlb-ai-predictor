@@ -254,8 +254,8 @@ def extraer_props_nfl(usar_cache: bool = True) -> pd.DataFrame:
                 df_cache = pd.read_parquet(RUTA_PARQUET_PROPS)
                 logger.info(f"⚡ Cargados {len(df_cache)} props NFL de Bovada desde caché local ({edad_h:.1f}h).")
                 return df_cache
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     eventos = descargar_mercados_bovada_nfl()
     if not eventos:
@@ -517,15 +517,15 @@ def sincronizar_lineas_bovada_a_mysql() -> int:
             try:
                 s_am = str(r["momio_over_am"]).strip().replace("+", "")
                 am_o = float(s_am) if s_am != "EVEN" else 100.0
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         am_u = None
         if pd.notna(r.get("momio_under_am")):
             try:
                 s_am_u = str(r["momio_under_am"]).strip().replace("+", "")
                 am_u = float(s_am_u) if s_am_u != "EVEN" else 100.0
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
         registros.append((
             str(r["id_juego"]),

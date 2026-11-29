@@ -42,8 +42,8 @@ def ejecutar_pipeline_futbol():
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
+    except Exception as _exc:
+        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
     resultado = ejecutar_pipeline_futbol()
     logger.info(f"🏁 Pipeline Fútbol completado con éxito: {resultado}")
 

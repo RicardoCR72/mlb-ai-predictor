@@ -1,4 +1,5 @@
 """Gráficas de resultados y retorno con muestras explícitas y cuotas guardadas."""
+import logging
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -62,8 +63,8 @@ def calibration_data(frame, calibrada: bool = True):
             cuota_col = 'cuota' if 'cuota' in valid else ('cuota_pick' if 'cuota_pick' in valid else None)
             cuotas = valid[cuota_col] if cuota_col else None
             valid['prob'] = calibrar_probabilidad(valid['prob'], cuotas)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     bins = [0.0, 0.55, 0.65, 0.75, 0.85, 1.01]
     labels = ['50% - 55%', '55% - 65%', '65% - 75%', '75% - 85%', '85% - 100%']

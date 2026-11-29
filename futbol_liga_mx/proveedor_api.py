@@ -3,6 +3,7 @@
 API-Football permite la clave gratuita; el proveedor decide qué años expone.
 Nunca sustituye una temporada completa por una respuesta parcial.
 """
+import logging
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -46,8 +47,8 @@ def obtener_api_key_football() -> str:
                         valor = secretos.get(nombre)
                         if valor:
                             return str(valor).strip()
-                except Exception:
-                    pass
+                except Exception as _exc:
+                    logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     raise ValueError(
         'Falta API_FOOTBALL_KEY.\n'

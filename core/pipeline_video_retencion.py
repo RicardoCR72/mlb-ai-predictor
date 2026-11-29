@@ -257,8 +257,8 @@ async def sintetizar_audio_con_recorte(
     if os.path.exists(raw_path):
         try:
             os.remove(raw_path)
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
     return dur_audio, round(t_revelacion, 2)
 

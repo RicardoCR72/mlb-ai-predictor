@@ -11,6 +11,7 @@ Cubre las 8 principales ligas con cuotas oficiales de DraftKings y modelado biva
 - 🇺🇸 MLS
 """
 from __future__ import annotations
+import logging
 
 import json
 from pathlib import Path
@@ -301,8 +302,8 @@ def render_cartelera_futbol(predicciones: list[dict], mercado_activo: str):
                 dt_partido = datetime(f_date.year, f_date.month, f_date.day, h_int, m_int, tzinfo=ZONA_CDMX)
                 if ahora_cdmx >= dt_partido + timedelta(minutes=115):
                     return True
-        except Exception:
-            pass
+        except Exception as _exc:
+            logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         return False
 
     def _es_partido_en_vivo(item: dict) -> bool:
@@ -321,8 +322,8 @@ def render_cartelera_futbol(predicciones: list[dict], mercado_activo: str):
                     dt_partido = datetime(f_date.year, f_date.month, f_date.day, h_int, m_int, tzinfo=ZONA_CDMX)
                     if dt_partido <= ahora_cdmx < dt_partido + timedelta(minutes=115):
                         return True
-            except Exception:
-                pass
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
         return False
 
     predicciones = [
@@ -761,7 +762,7 @@ def render_cartelera_futbol(predicciones: list[dict], mercado_activo: str):
                             key_suffix=f"fut_tot_{p.get('id_evento', idx)}",
                         )
                     except Exception as e_cov_f:
-                        pass
+                        logging.getLogger(__name__).debug("Excepción ignorada: %s", e_cov_f)
 
                 if confianza in ["ALTA", "MEDIA"]:
                     from core.ui_boleta import render_boton_boleta
