@@ -241,6 +241,11 @@ def cargar_rendimiento_consolidado_nba() -> pd.DataFrame:
 
     # Re-asegurar estrellas consistentes con el modelo en todo el dataset unificado
     df["stars"] = df.apply(_asignar_estrellas, axis=1)
+    for col_clv in ("linea_cierre", "cuota_cierre", "clv_pct", "clv_linea"):
+        if col_clv not in df.columns:
+            df[col_clv] = np.nan
+        else:
+            df[col_clv] = pd.to_numeric(df[col_clv], errors="coerce")
 
     return df
 
@@ -455,6 +460,15 @@ def render():
         st.metric("Beneficio Neto", f"{unidades_netas:+.2f} u")
     with m4:
         st.metric("ROI Consolidado", f"{roi_global:+.1f}%")
+
+    con_clv = liquidados[liquidados["clv_pct"].notna()] if "clv_pct" in liquidados.columns else pd.DataFrame()
+    if not con_clv.empty:
+        clv_prom = float(con_clv["clv_pct"].mean())
+        beat_close = float((con_clv["clv_pct"] > 0).mean() * 100.0)
+        st.caption(
+            f"📐 **Auditoría CLV (Closing Line Value):** `{len(con_clv)}` picks con línea de cierre capturada · "
+            f"CLV promedio: **`{clv_prom:+.2f}%`** · Superó al cierre: **`{beat_close:.1f}%`**"
+        )
 
     st.markdown("<div style='margin-bottom: 1.1rem;'></div>", unsafe_allow_html=True)
 
@@ -702,9 +716,13 @@ def render():
         df_f_tab["ranking_top"] = ""
     df_f_tab["ranking_top"] = df_f_tab["ranking_top"].fillna("").astype(str)
 
+    for col_clv in ("cuota_cierre", "clv_pct", "clv_linea"):
+        if col_clv not in df_f_tab.columns:
+            df_f_tab[col_clv] = np.nan
+
     display_df = df_f_tab[[
         "fecha_str", "hora_cdmx", "partido", "marcador_final",
-        "pilar", "mercado_display", "seleccion", "ranking_top", "ev_pct", "linea", "cuota", "probabilidad", "confianza", "resultado", "unidades"
+        "pilar", "mercado_display", "seleccion", "ranking_top", "ev_pct", "linea", "cuota", "cuota_cierre", "clv_pct", "clv_linea", "probabilidad", "confianza", "resultado", "unidades"
     ]].copy().rename(columns={
         "fecha_str": "Fecha",
         "hora_cdmx": "Hora CDMX",
@@ -717,6 +735,9 @@ def render():
         "ev_pct": "EV %",
         "linea": "Línea",
         "cuota": "Momio",
+        "cuota_cierre": "Cierre",
+        "clv_pct": "CLV %",
+        "clv_linea": "CLV Línea",
         "probabilidad": "Prob. Modelo",
         "confianza": "Confianza",
         "resultado": "Resultado",
@@ -735,6 +756,9 @@ def render():
         "EV %": st.column_config.NumberColumn("EV %", format="%+.1f%%", width="small"),
         "Línea": st.column_config.NumberColumn("Línea", format="%.1f", width="small"),
         "Momio": st.column_config.NumberColumn("Momio", format="%.2f", width="small"),
+        "Cierre": st.column_config.NumberColumn("Cierre", format="%.2f", width="small"),
+        "CLV %": st.column_config.NumberColumn("CLV %", format="%+.2f%%", width="small"),
+        "CLV Línea": st.column_config.NumberColumn("CLV Lín", format="%+.1f", width="small"),
         "Prob. Modelo": st.column_config.NumberColumn("Prob.", format="%.1f%%", width="small"),
         "Confianza": st.column_config.TextColumn("Confianza", width="small"),
         "Resultado": st.column_config.TextColumn("Resultado", width="small"),

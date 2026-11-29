@@ -71,11 +71,11 @@ jobs:
           DB_PASS: ${{ secrets.DB_PASS }}
           DB_NAME: ${{ secrets.DB_NAME }}
         run: |
-          echo "🔍 Capturando cuotas de cierre NBA..."
-          python -m nba.cierres_programados --una-vez --ventana-min 25 || true
+          echo "🔍 Capturando cuotas de cierre NBA (Props + Partidos ESPN/DraftKings)..."
+          python -m nba.cierres_programados --una-vez --ventana-min 45 || true
 
           echo "🔍 Capturando cuotas de cierre NFL..."
-          python -m nfl.cierres_programados --una-vez --ventana-min 25 || true
+          python -m nfl.cierres_programados --una-vez --ventana-min 45 || true
 
       - name: Liquidación Nocturna (si corresponde)
         if: ${{ github.event.schedule == '45 5 * * *' || github.event.inputs.modo == 'liquidar_y_reporte' }}
@@ -104,7 +104,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git pull --rebase origin main || true
-          git add data/nba/audit/ data/nfl/audit/
+          git add data/nba/audit/ data/nfl/audit/ data/nba/processed/historial_picks_nba.parquet data/nba/processed/historial_picks_nba.csv data/nba/processed/historial_props_nba.parquet data/nba/processed/historial_props_nba.csv
           if git diff --staged --quiet; then
             echo "Sin cambios en los ledgers ni en los reportes públicos."
           else

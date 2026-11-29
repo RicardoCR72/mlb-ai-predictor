@@ -193,25 +193,74 @@ def registrar_picks(df: pd.DataFrame, solo_con_senal: bool = True,
 
 # ---------------------------------------------------------------- cierres (para CLV)
 def registrar_cierres(df_bovada: pd.DataFrame, solo_pick_ids: Optional[set] = None) -> int:
-    """Captura la cuota vigente (ejecutar 5-10 min antes del tip-off). Sin cierre no hay CLV."""
+    """Captura la cuota y línea vigente (ejecutar antes del tip-off). Soporta movimiento de línea."""
+    if df_bovada is None or df_bovada.empty:
+        return 0
+
+    from core.clv import calcular_clv_cuota, calcular_clv_linea
+    from nba.servicio_bovada_props import _limpiar_nombre_jugador
+
     ev = _leer()
     picks = {e["pick_id"]: e["payload"] for e in ev if e["tipo"] == "PICK"}
     liquidados = {e["pick_id"] for e in ev if e["tipo"] == "LIQUIDACION"}
+    cerrados = {e["pick_id"] for e in ev if e["tipo"] == "CIERRE"}
     nuevos = []
-    idx = {(str(r["player_clean"]).lower(), r["market"], float(r["line"])): r
-           for _, r in df_bovada.iterrows()}
-    for pid, p in picks.items():
-        if pid in liquidados or (solo_pick_ids is not None and pid not in solo_pick_ids):
+
+    idx_exacto: Dict[tuple, pd.Series] = {}
+    idx_mercado: Dict[tuple, list[pd.Series]] = {}
+    for _, r in df_bovada.iterrows():
+        raw_nom = r.get("player_clean") or r.get("player_name") or ""
+        nom_norm = _limpiar_nombre_jugador(str(raw_nom)).lower()
+        mkt = str(r.get("market") or "").strip()
+        try:
+            lin_val = float(r["line"])
+        except (TypeError, ValueError, KeyError):
             continue
-        clave = (str(p["player_name"]).lower(), p["market"], float(p["line"]))
-        fila = idx.get(clave)
+        idx_exacto[(nom_norm, mkt, lin_val)] = r
+        if not bool(r.get("is_milestone", 0)):
+            idx_mercado.setdefault((nom_norm, mkt), []).append(r)
+
+    for pid, p in picks.items():
+        if pid in liquidados or pid in cerrados or (solo_pick_ids is not None and pid not in solo_pick_ids):
+            continue
+        nom_pick = _limpiar_nombre_jugador(str(p.get("player_name") or "")).lower()
+        mkt_pick = str(p.get("market") or "").strip()
+        try:
+            lin_pick = float(p["line"])
+        except (TypeError, ValueError, KeyError):
+            continue
+
+        fila = idx_exacto.get((nom_pick, mkt_pick, lin_pick))
         if fila is None:
-            continue  # la línea se movió o ya no existe: sin cierre comparable
-        col = "over_decimal" if p["pick_type"] == "OVER" else "under_decimal"
+            candidatas = idx_mercado.get((nom_pick, mkt_pick), [])
+            if candidatas:
+                fila = min(candidatas, key=lambda r_c: abs(float(r_c["line"]) - lin_pick))
+        if fila is None:
+            continue
+
+        col = "over_decimal" if str(p.get("pick_type", "")).upper() == "OVER" else "under_decimal"
         cierre = fila.get(col)
-        if cierre and float(cierre) > 1.0:
-            nuevos.append({"tipo": "CIERRE", "pick_id": pid,
-                           "payload": {"cuota_cierre": float(cierre), "linea_cierre": float(fila["line"])}})
+        try:
+            cierre_dec = float(cierre)
+            lin_cierre = float(fila["line"])
+        except (TypeError, ValueError):
+            continue
+        if cierre_dec <= 1.0:
+            continue
+
+        cuota_tomada = p.get("cuota_tomada")
+        clv_c = calcular_clv_cuota(cuota_tomada, cierre_dec)
+        clv_l = calcular_clv_linea(lin_pick, lin_cierre, str(p.get("pick_type", "")))
+        nuevos.append({
+            "tipo": "CIERRE",
+            "pick_id": pid,
+            "payload": {
+                "cuota_cierre": round(cierre_dec, 4),
+                "linea_cierre": lin_cierre,
+                "clv_pct": round(clv_c * 100.0, 2) if clv_c is not None else None,
+                "clv_linea": clv_l,
+            },
+        })
     return _agregar(nuevos)
 
 
