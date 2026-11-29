@@ -21,7 +21,9 @@ RUTA_REPORTE_BACKTEST = RAIZ / "modelos_nfl" / "reporte_backtest_spread.json"
 
 
 def cargar_predicciones_spread(forzar: bool = False) -> list[dict]:
-    """Carga o genera las predicciones de spread."""
+    """Carga o genera las predicciones de spread, auto-refrescando si las fechas ya expiraron."""
+    hoy_cdmx = datetime.now(ZONA_CDMX).strftime("%Y-%m-%d")
+
     if forzar or not RUTA_PREDICCIONES.exists():
         with st.spinner("Ejecutando modelo Spread NFL V1 y calculando edges..."):
             return generar_predicciones_spread()
@@ -31,6 +33,13 @@ def cargar_predicciones_spread(forzar: bool = False) -> list[dict]:
             preds = json.load(f)
         if not preds or not isinstance(preds, list):
             return generar_predicciones_spread()
+
+        fechas = [str(p.get("fecha") or p.get("gameday") or "")[:10] for p in preds]
+        fechas_validas = [f for f in fechas if len(f) == 10]
+        if fechas_validas and all(f < hoy_cdmx for f in fechas_validas):
+            with st.spinner("Actualizando cartelera de Spread NFL para la jornada vigente..."):
+                return generar_predicciones_spread()
+
         return preds
     except Exception:
         return generar_predicciones_spread()
@@ -76,10 +85,11 @@ def render_cartelera():
     col_act, col_info = st.columns([1, 4])
     with col_act:
         if st.button("🔄 Actualizar Líneas", key="btn_refresh_spread"):
-            predicciones = cargar_predicciones_spread(forzar=True)
-            st.success("Líneas y pronósticos actualizados.")
-        else:
-            predicciones = cargar_predicciones_spread(forzar=False)
+            cargar_predicciones_spread(forzar=True)
+            st.cache_data.clear()
+            st.toast("✅ Líneas y pronósticos de Spread actualizados.", icon="🏈")
+            st.rerun()
+        predicciones = cargar_predicciones_spread(forzar=False)
 
     if not predicciones:
         st.info("🏈 La cartelera de la semana se actualizará en cuanto las casas de apuestas publiquen las líneas de la próxima jornada.")

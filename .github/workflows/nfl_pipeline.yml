@@ -2,6 +2,10 @@ name: Actualizador y Liquidación Automática NFL V2
 
 on:
   schedule:
+    # 0a. Jueves Previa (10:00 CDMX = 16:00 UTC Jueves): Actualiza líneas y predicciones Spread NFL
+    - cron: '0 16 * 9-12,1-2 4'
+    # 0b. Domingo Previa (10:00 CDMX = 16:00 UTC Domingo): Actualiza líneas y predicciones Spread NFL
+    - cron: '0 16 * 9-12,1-2 0'
     # 1. Jueves Cierre (23:30 CDMX = 05:30 UTC Viernes): Liquida TNF (Moneyline, Totales y Props)
     - cron: '30 5 * 9-12,1-2 5'
     # 2. Domingo Tarde (19:30 CDMX = 01:30 UTC Lunes): Liquida partidos de medio día y tarde
@@ -38,7 +42,7 @@ jobs:
       - name: Instalar dependencias
         run: |
           python -m pip install --upgrade pip
-          pip install pandas numpy requests pyarrow mysql-connector-python
+          pip install pandas numpy requests pyarrow mysql-connector-python "scikit-learn==1.9.1" "joblib>=1.4,<2"
 
       - name: Ejecutar Liquidación y Sincronización NFL
         env:
@@ -50,6 +54,9 @@ jobs:
           DB_NAME: ${{ secrets.NFL_DB_NAME || secrets.DB_NAME }}
         run: python nfl/actualizar_nfl.py
 
+      - name: Actualizar predicciones NFL Spread (ATS)
+        run: python -m nfl.predecir_spread || true
+
       - name: Sincronizar y respaldar predicciones e historial en el repositorio
         run: |
           git config user.name "github-actions[bot]"
@@ -58,7 +65,8 @@ jobs:
           if git diff --staged --quiet; then
             echo "Sin cambios pendientes en archivos locales de NFL."
           else
-            git commit -m "chore(nfl): liquidación automática de marcadores y props $(date -u +%Y-%m-%d)"
+            git commit -m "chore(nfl): liquidación automática de marcadores, props y spread $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main || true
             git push
           fi
 
