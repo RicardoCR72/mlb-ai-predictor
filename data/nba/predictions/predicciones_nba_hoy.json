@@ -8,7 +8,7 @@
     "abbr_visita": "WAS",
     "fecha_cdmx": "2026-11-30",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -3.5,
     "spread_detalles": "CHA -3.5",
@@ -155,7 +155,12 @@
         "detalle": "Prob Calibrada: 55.6% vs Book: 41.6% (Edge: +14.0%, EV: +28.4%)"
       }
     ],
-    "timestamp": "2026-11-30T11:14:35.730178-06:00"
+    "timestamp": "2026-11-30T11:14:35.730178-06:00",
+    "marcador_local": 115,
+    "marcador_visita": 103,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0,
+    "descripcion_estado": "Final"
   },
   {
     "id_evento": "401910062",
@@ -166,7 +171,7 @@
     "abbr_visita": "DEN",
     "fecha_cdmx": "2026-11-30",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -2.5,
     "spread_detalles": "DET -2.5",
@@ -303,7 +308,12 @@
         "detalle": "Prob Calibrada: 62.5% vs Book: 53.2% (Edge: +9.3%, EV: +12.6%)"
       }
     ],
-    "timestamp": "2026-11-30T11:14:35.735839-06:00"
+    "timestamp": "2026-11-30T11:14:35.735839-06:00",
+    "marcador_local": 112,
+    "marcador_visita": 99,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0,
+    "descripcion_estado": "Final"
   },
   {
     "id_evento": "401910063",
@@ -314,7 +324,7 @@
     "abbr_visita": "OKC",
     "fecha_cdmx": "2026-11-30",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 8.5,
     "spread_detalles": "OKC -8.5",
@@ -488,7 +498,12 @@
         "detalle": "Prob Calibrada: 32.1% vs Book: 26.0% (Edge: +6.2%, EV: +19.0%)"
       }
     ],
-    "timestamp": "2026-11-30T11:14:35.741370-06:00"
+    "timestamp": "2026-11-30T11:14:35.741370-06:00",
+    "marcador_local": 101,
+    "marcador_visita": 109,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.943,
+    "descripcion_estado": "Final"
   },
   {
     "id_evento": "401910064",
@@ -499,7 +514,7 @@
     "abbr_visita": "LAL",
     "fecha_cdmx": "2026-11-30",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -7.5,
     "spread_detalles": "HOU -7.5",
@@ -561,7 +576,12 @@
         "detalle": "Proyección Calibrada: 225.5 pts vs línea 221.5 (Edge: +19.0%, EV: +35.9%)"
       }
     ],
-    "timestamp": "2026-11-30T11:14:35.746748-06:00"
+    "timestamp": "2026-11-30T11:14:35.746748-06:00",
+    "marcador_local": 110,
+    "marcador_visita": 105,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0,
+    "descripcion_estado": "Final"
   },
   {
     "id_evento": "401910065",
@@ -572,7 +592,7 @@
     "abbr_visita": "BOS",
     "fecha_cdmx": "2026-11-30",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 2.5,
     "spread_detalles": "BOS -2.5",
@@ -707,7 +727,12 @@
         "detalle": "Prob Calibrada: 62.0% vs Book: 56.2% (Edge: +5.9%, EV: +6.0%)"
       }
     ],
-    "timestamp": "2026-11-30T11:14:35.752101-06:00"
+    "timestamp": "2026-11-30T11:14:35.752101-06:00",
+    "marcador_local": 101,
+    "marcador_visita": 125,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.709,
+    "descripcion_estado": "Final"
   },
   {
     "id_evento": "401910066",
@@ -718,7 +743,7 @@
     "abbr_visita": "SAS",
     "fecha_cdmx": "2026-11-30",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 13.5,
     "spread_detalles": "SA -13.5",
@@ -792,7 +817,12 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -12.8 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-11-30T11:14:35.757382-06:00"
+    "timestamp": "2026-11-30T11:14:35.757382-06:00",
+    "marcador_local": 132,
+    "marcador_visita": 125,
+    "descripcion_estado": "Final",
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0
   },
   {
     "id_evento": "401910067",
@@ -803,7 +833,7 @@
     "abbr_visita": "NOP",
     "fecha_cdmx": "2026-11-30",
     "hora_cdmx": "21:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_END_PERIOD",
     "provider": "DraftKings",
     "linea_spread": 2.5,
     "spread_detalles": "NO -2.5",
@@ -940,6 +970,9 @@
         "detalle": "Prob Calibrada: 61.8% vs Book: 56.4% (Edge: +5.4%, EV: +5.2%)"
       }
     ],
-    "timestamp": "2026-11-30T11:14:35.762980-06:00"
+    "timestamp": "2026-11-30T11:14:35.762980-06:00",
+    "descripcion_estado": "End of Period",
+    "marcador_local": 22,
+    "marcador_visita": 30
   }
 ]
