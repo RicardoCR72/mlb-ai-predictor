@@ -40,8 +40,15 @@ def obtener_picks_candado_del_dia(max_picks: int = TOP_N_PICKS, modo: str = "glo
         try:
             with open(p_nba_props, "r", encoding="utf-8") as f:
                 data_props = json.load(f)
+            # Usar la misma fuente de verdad oficial (es_top5_oficial) que Player Props y Rendimiento
+            oficiales_props = [p for p in data_props if bool(p.get("es_top5_oficial"))]
+            if oficiales_props:
+                oficiales_props.sort(key=lambda p: (p.get("ranking_top_oficial") or 999, -float(p.get("model_prob") or 0.0)))
+                fuente_props = oficiales_props
+            else:
+                fuente_props = data_props
             seen_players = set()
-            for p in data_props:
+            for p in fuente_props:
                 f_j = str(p.get("fecha") or "")[:10]
                 if f_j and f_j < hoy_cdmx:
                     continue
@@ -57,7 +64,7 @@ def obtener_picks_candado_del_dia(max_picks: int = TOP_N_PICKS, modo: str = "glo
                 c_dec = float(p.get("pick_odds_decimal") or parsear_cuota_decimal(c_am))
                 ev = float(p.get("ev_pct") or ((prob * c_dec - 1.0) * 100.0))
 
-                if ev > 2.0 and prob >= 0.54:
+                if ev >= 2.0 and prob >= 0.54:
                     seen_players.add(player)
                     candidatos.append({
                         "id": f"NBA_PROP_{player}_{p.get('market')}_{p.get('pick_type')}_{p.get('line')}",

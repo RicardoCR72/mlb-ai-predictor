@@ -24,12 +24,10 @@ RUTA_PRED_JSON = RAIZ / "data" / "nba" / "predictions" / "predicciones_props_nba
 
 from core.constants import ZONA_CDMX
 from core.filtro_top5 import (
-    MERCADOS_PROPS_NBA_EXCLUIDOS_TOP5,
     TOP_N_PICKS,
     etiqueta_top,
-    filtrar_top5_dataframe,
 )
-from nba.predecir_props import generar_predicciones_props_hoy
+from nba.predecir_props import generar_predicciones_props_hoy, seleccionar_top_props_diarios
 from nba.servicio_bovada_props import (
     extraer_props_nba,
     consultar_saldo_odds_api,
@@ -174,7 +172,14 @@ def renderizar_ui_props_nba():
     # Buscador de jugador
     busqueda_jugador = st.text_input("🔍 Buscar jugador específico (ej. Jokic, Curry, Edwards, Tatum):", "")
 
-    # Aplicar Filtros de contexto + Filtro Automático Top 5 más confiable (+EV, sin neutrales/estrellas bajas)
+    # Aplicar Filtros de contexto + Selección Oficial Top 5 (misma fuente de verdad que Rendimiento)
+    sin_filtros_manuales = (
+        partido_sel == "Todos los partidos"
+        and mercado_sel is None
+        and tipo_sel == "Todos"
+        and not busqueda_jugador.strip()
+    )
+
     df_filtrado = df_props.copy()
     if partido_sel != "Todos los partidos":
         df_filtrado = df_filtrado[df_filtrado["game"] == partido_sel]
@@ -191,24 +196,24 @@ def renderizar_ui_props_nba():
         q = busqueda_jugador.strip().lower()
         df_filtrado = df_filtrado[df_filtrado["player_name"].str.lower().str.contains(q)]
 
-    valid_mask = pd.Series(True, index=df_filtrado.index)
-    if "stars" in df_filtrado.columns:
-        valid_mask &= df_filtrado["stars"].astype(str).str.strip() != "⚪"
-    if "confidence" in df_filtrado.columns:
-        valid_mask &= ~df_filtrado["confidence"].astype(str).str.upper().isin(["NEUTRAL", "BAJA", "SIN VALOR", "LONGSHOT"])
-    if mercado_sel is None and "market" in df_filtrado.columns:
-        valid_mask &= ~df_filtrado["market"].astype(str).isin(MERCADOS_PROPS_NBA_EXCLUIDOS_TOP5)
-
-    df_filtrado = filtrar_top5_dataframe(
-        df_filtrado,
-        prob_col="model_prob",
-        ev_col="ev_pct",
-        valid_mask=valid_mask,
-        dedupe_col="player_name",
-        limite=TOP_N_PICKS,
-        min_prob=0.54,
-        min_ev=1.99,
-    )
+    if (
+        sin_filtros_manuales
+        and "es_top5_oficial" in df_filtrado.columns
+        and df_filtrado["es_top5_oficial"].fillna(False).astype(bool).any()
+    ):
+        df_filtrado = df_filtrado[df_filtrado["es_top5_oficial"].fillna(False).astype(bool)].copy()
+        if "ranking_top_oficial" in df_filtrado.columns and df_filtrado["ranking_top_oficial"].notna().any():
+            df_filtrado["_rank_ord"] = pd.to_numeric(df_filtrado["ranking_top_oficial"], errors="coerce").fillna(999)
+            df_filtrado = df_filtrado.sort_values(by="_rank_ord", ascending=True).drop(columns=["_rank_ord"])
+            df_filtrado = df_filtrado.head(TOP_N_PICKS).reset_index(drop=True)
+        else:
+            df_filtrado = seleccionar_top_props_diarios(df_filtrado, limite=TOP_N_PICKS).reset_index(drop=True)
+    else:
+        df_filtrado = seleccionar_top_props_diarios(
+            df_filtrado,
+            limite=TOP_N_PICKS,
+            excluir_mercados=(mercado_sel is None),
+        ).reset_index(drop=True)
 
     # KPIs de la Selección Top 5
     kpi1, kpi2, kpi3, kpi4 = st.columns(4)

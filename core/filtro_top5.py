@@ -331,9 +331,18 @@ def filtrar_historial_top5(
         return out
 
     sub["_h_prio"] = conf_str.loc[sub.index].isin(("ALTA", "ELITE")).astype(int)
+    if modo == "top5_mercado" and "ranking_top_oficial" in sub.columns:
+        rk_num = pd.to_numeric(sub["ranking_top_oficial"], errors="coerce")
+        es_prop_sub = sub["_h_pilar"] == "Props de Jugadores"
+        sub["_h_tiene_rk_of"] = (es_prop_sub & rk_num.notna() & (rk_num >= 1)).astype(int)
+        sub["_h_rk_of"] = rk_num.where(es_prop_sub, 999.0).fillna(999.0)
+    else:
+        sub["_h_tiene_rk_of"] = 0
+        sub["_h_rk_of"] = 999.0
+
     sub = sub.sort_values(
-        by=["_h_fecha", "_h_prio", "_h_prob", "_h_ev"],
-        ascending=[False, False, False, False],
+        by=["_h_fecha", "_h_tiene_rk_of", "_h_rk_of", "_h_prio", "_h_prob", "_h_ev"],
+        ascending=[False, False, True, False, False, False],
         kind="mergesort",
     )
 
@@ -348,8 +357,8 @@ def filtrar_historial_top5(
             sub_props_anon = sub_props.loc[~has_jug]
             sub = pd.concat([sub.loc[~is_sub_prop], sub_props_named, sub_props_anon], ignore_index=False)
             sub = sub.sort_values(
-                by=["_h_fecha", "_h_prio", "_h_prob", "_h_ev"],
-                ascending=[False, False, False, False],
+                by=["_h_fecha", "_h_tiene_rk_of", "_h_rk_of", "_h_prio", "_h_prob", "_h_ev"],
+                ascending=[False, False, True, False, False, False],
                 kind="mergesort",
             )
 
@@ -363,6 +372,9 @@ def filtrar_historial_top5(
     sub = sub.sort_values(by=sort_out, ascending=asc_out, kind="mergesort")
 
     return sub.drop(
-        columns=["_h_fecha", "_h_pilar", "_h_prob", "_h_ev", "_h_prio", "_h_rank", "_h_jug"],
+        columns=[
+            "_h_fecha", "_h_pilar", "_h_prob", "_h_ev", "_h_prio",
+            "_h_tiene_rk_of", "_h_rk_of", "_h_rank", "_h_jug",
+        ],
         errors="ignore",
     ).reset_index(drop=True)

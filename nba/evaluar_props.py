@@ -301,6 +301,103 @@ def registrar_devolucion_nba_dnp(
         return False
 
 
+def _fusionar_historial_props_con_nuevas(
+    df_existente: pd.DataFrame,
+    df_nuevas: pd.DataFrame,
+) -> pd.DataFrame:
+    """Combina el historial persistente con el Top 5 oficial vigente sin duplicar corridas del mismo día.
+
+    Reglas:
+    - Cualquier pick ya liquidado (GANADA, PERDIDA, PUSH) es estrictamente inmutable.
+    - Para fechas donde todos los picks siguen PENDIENTE (jornada activa antes de resultados),
+      el set PENDIENTE de esa fecha se sincroniza con el Top 5 oficial vigente (preservando la
+      línea/cuota de apertura y `registrado_en` original si el mismo jugador+mercado continúa en el Top 5).
+    """
+    if df_existente is None or df_existente.empty:
+        return df_nuevas.copy()
+    if df_nuevas is None or df_nuevas.empty:
+        return df_existente.copy()
+
+    df_ex = df_existente.copy()
+    df_nv = df_nuevas.copy()
+
+    if "registrado_en" not in df_ex.columns:
+        df_ex["registrado_en"] = df_ex["actualizado_en"].astype(str)
+    else:
+        df_ex["registrado_en"] = df_ex["registrado_en"].astype(str)
+
+    # Alinear esquemas de columnas
+    for c in df_nv.columns:
+        if c not in df_ex.columns:
+            df_ex[c] = None
+    for c in df_ex.columns:
+        if c not in df_nv.columns:
+            df_nv[c] = None
+
+    cols_float = [
+        "linea_apertura", "cuota_apertura", "linea_cierre", "cuota_cierre",
+        "clv_pct", "projection", "model_prob", "fair_implied_prob", "ev_raw",
+        "ranking_top_oficial",
+    ]
+    for c in cols_float:
+        if c in df_ex.columns:
+            df_ex[c] = pd.to_numeric(df_ex[c], errors="coerce")
+        if c in df_nv.columns:
+            df_nv[c] = pd.to_numeric(df_nv[c], errors="coerce")
+
+    # Sincronizar fechas activas (solo si esa fecha no tiene ningún pick ya liquidado)
+    fechas_nuevas = set(df_nv["fecha_str"].dropna().astype(str).str[:10].unique())
+    res_ex = df_ex["resultado"].fillna("PENDIENTE").astype(str).str.strip().str.upper()
+    fecha_ex = df_ex["fecha_str"].astype(str).str[:10]
+
+    for f_act in fechas_nuevas:
+        mask_f = fecha_ex == f_act
+        if not mask_f.any():
+            continue
+        ya_hay_liquidados = res_ex.loc[mask_f].isin(["GANADA", "PERDIDA", "PUSH"]).any()
+        if ya_hay_liquidados:
+            continue
+
+        sub_nv = df_nv[df_nv["fecha_str"].astype(str).str[:10] == f_act]
+        claves_vigentes = {
+            (str(r.get("jugador", "")).strip().lower(), str(r.get("mercado", "")).strip().lower()): r.get("ranking_top_oficial")
+            for _, r in sub_nv.iterrows()
+        }
+        indices_a_quitar = []
+        for idx in df_ex.index[mask_f]:
+            clave = (
+                str(df_ex.at[idx, "jugador"]).strip().lower(),
+                str(df_ex.at[idx, "mercado"]).strip().lower(),
+            )
+            if clave not in claves_vigentes:
+                indices_a_quitar.append(idx)
+            else:
+                df_ex.at[idx, "es_top5_oficial"] = True
+                df_ex.at[idx, "ranking_top_oficial"] = claves_vigentes[clave]
+        if indices_a_quitar:
+            df_ex = df_ex.drop(index=indices_a_quitar)
+            res_ex = df_ex["resultado"].fillna("PENDIENTE").astype(str).str.strip().str.upper()
+            fecha_ex = df_ex["fecha_str"].astype(str).str[:10]
+
+    df_total = pd.concat([df_ex, df_nv[df_ex.columns]], ignore_index=True)
+
+    # Candado Anti-Sesgo y Regla de Inmutabilidad de Primer Snapshot:
+    # Desempate estricto por tiempo de registro (registrado_en ASC).
+    df_total["_ts_reg"] = pd.to_datetime(
+        df_total["registrado_en"].fillna(df_total["actualizado_en"]),
+        utc=True,
+        errors="coerce",
+    )
+    df_total.sort_values(
+        by=["fecha_str", "_ts_reg"],
+        ascending=[False, True],
+        inplace=True,
+    )
+    df_total.drop_duplicates(subset=["fecha_str", "jugador", "mercado"], keep="first", inplace=True)
+    df_total.drop(columns=["_ts_reg"], inplace=True, errors="ignore")
+    return df_total
+
+
 def sincronizar_y_liquidar_props_nba(conn=None) -> Dict[str, Any]:
     """Sincroniza boxscores de jugadores y liquida las predicciones de props NBA.
     
@@ -324,24 +421,28 @@ def sincronizar_y_liquidar_props_nba(conn=None) -> Dict[str, Any]:
     if df_preds.empty:
         return {"ok": False, "mensaje": "No hay archivo de predicciones de props de NBA disponible."}
 
-    # Filtrar estrictamente solo picks oficiales calificados (+EV / Top 20)
-    # Evita que se inunden 300+ props no calificados o con EV negativo en el historial
-    if "es_top20_oficial" in df_preds.columns and df_preds["es_top20_oficial"].any():
-        df_preds = df_preds[df_preds["es_top20_oficial"] == True].copy()
-    elif len(df_preds) > 20:
+    # Filtrar estrictamente solo los Top 5 oficiales (misma fuente de verdad que la UI)
+    if "es_top5_oficial" in df_preds.columns and df_preds["es_top5_oficial"].fillna(False).astype(bool).any():
+        df_preds = df_preds[df_preds["es_top5_oficial"].fillna(False).astype(bool)].copy()
+    elif "es_top20_oficial" in df_preds.columns and df_preds["es_top20_oficial"].fillna(False).astype(bool).any():
+        df_preds = df_preds[df_preds["es_top20_oficial"].fillna(False).astype(bool)].copy()
+    elif len(df_preds) > 5:
         try:
             from nba.predecir_props import seleccionar_top_props_diarios
-            df_preds = seleccionar_top_props_diarios(df_preds, limite=20)
+            df_preds = seleccionar_top_props_diarios(df_preds, limite=5)
         except Exception:
             if "ev_pct" in df_preds.columns:
-                df_preds = df_preds[df_preds["ev_pct"] >= 2.0].head(20).copy()
+                df_preds = df_preds[df_preds["ev_pct"] >= 2.0].head(5).copy()
             else:
-                df_preds = df_preds.head(20).copy()
+                df_preds = df_preds.head(5).copy()
 
-    # Deduplicar predicciones por jugador y mercado (permite apuestas diferentes pero nunca el mismo mercado repetido)
-    if "ev_pct" in df_preds.columns:
+    # Preservar ranking oficial (#1..#5) si existe
+    if "ranking_top_oficial" in df_preds.columns and df_preds["ranking_top_oficial"].notna().any():
+        df_preds["_rk"] = pd.to_numeric(df_preds["ranking_top_oficial"], errors="coerce").fillna(999)
+        df_preds = df_preds.sort_values(by="_rk", ascending=True).drop(columns=["_rk"])
+    elif "ev_pct" in df_preds.columns:
         df_preds = df_preds.sort_values(by="ev_pct", ascending=False)
-    df_preds = df_preds.drop_duplicates(subset=["player_name", "market"], keep="first").copy()
+    df_preds = df_preds.drop_duplicates(subset=["player_name", "market"], keep="first").reset_index(drop=True).copy()
 
     # 2. Cargar y sincronizar Boxscores de Jugadores oficiales con ESPN
     df_box = pd.DataFrame()
@@ -365,7 +466,7 @@ def sincronizar_y_liquidar_props_nba(conn=None) -> Dict[str, Any]:
     filas_nuevas: List[Dict[str, Any]] = []
     ahora_dt = datetime.now(ZONA_CDMX)
 
-    for _, p in df_preds.iterrows():
+    for idx_pos, (_, p) in enumerate(df_preds.iterrows(), start=1):
         f_str = str(p.get("fecha", ahora_dt.strftime("%Y-%m-%d")))[:10]
         eq_vis = str(p.get("away_team", "Visita"))
         eq_loc = str(p.get("home_team", "Local"))
@@ -385,6 +486,8 @@ def sincronizar_y_liquidar_props_nba(conn=None) -> Dict[str, Any]:
         p_team_val = str(p.get("team") or p.get("equipo") or "")
         is_mstone = int(p.get("is_milestone", 0) or (1 if "+" in str(p.get("seleccion", "")) else 0))
         line_mod = float(p.get("line_modelo", linea_val) or linea_val)
+        rank_of_raw = p.get("ranking_top_oficial")
+        rank_of_val = int(rank_of_raw) if pd.notna(rank_of_raw) else idx_pos
 
         fila = {
             "id_juego": id_juego,
@@ -418,6 +521,8 @@ def sincronizar_y_liquidar_props_nba(conn=None) -> Dict[str, Any]:
             "ev_pct": round(ev_val, 1),
             "stars": stars_val,
             "confianza": conf_val,
+            "es_top5_oficial": True,
+            "ranking_top_oficial": rank_of_val,
             "valor_real": None,
             "resultado": "PENDIENTE",
             "unidades_ganadas": None,
@@ -444,33 +549,7 @@ def sincronizar_y_liquidar_props_nba(conn=None) -> Dict[str, Any]:
         except Exception as _exc:
             logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
-    if not df_existente.empty:
-        if "registrado_en" not in df_existente.columns:
-            df_existente["registrado_en"] = df_existente["actualizado_en"].astype(str)
-        else:
-            df_existente["registrado_en"] = df_existente["registrado_en"].astype(str)
-        # Alinear esquemas de columnas
-        for col_f in df_nuevas.columns:
-            if col_f not in df_existente.columns:
-                df_existente[col_f] = None
-        for col_f in df_existente.columns:
-            if col_f not in df_nuevas.columns:
-                df_nuevas[col_f] = None
-        df_total = pd.concat([df_existente, df_nuevas[df_existente.columns]], ignore_index=True)
-    else:
-        df_total = df_nuevas
-
-    # Candado Anti-Sesgo y Regla de Inmutabilidad de Auditoría:
-    # Desempate estricto por primer snapshot registrado (registrado_en ASC).
-    # La primera línea y cuota registradas son permanentes; descarta snapshots o corridas posteriores.
-    df_total["_ts_reg"] = pd.to_datetime(df_total["registrado_en"].fillna(df_total["actualizado_en"]), utc=True, errors="coerce")
-    df_total.sort_values(
-        by=["fecha_str", "_ts_reg"],
-        ascending=[False, True],
-        inplace=True
-    )
-    df_total.drop_duplicates(subset=["fecha_str", "jugador", "mercado"], keep="first", inplace=True)
-    df_total.drop(columns=["_ts_reg"], inplace=True, errors="ignore")
+    df_total = _fusionar_historial_props_con_nuevas(df_existente, df_nuevas)
 
     # 5. Liquidación exclusiva de picks que permanecen en PENDIENTE
     if not df_box.empty:
@@ -635,23 +714,29 @@ def registrar_props_pendientes(df_preds: pd.DataFrame) -> None:
     if df_preds is None or df_preds.empty:
         return
 
-    # Asegurar que solo se auditen los Top 20 oficiales de máxima convicción
-    if "es_top20_oficial" in df_preds.columns and df_preds["es_top20_oficial"].any():
-        df_a_registrar = df_preds[df_preds["es_top20_oficial"] == True].copy()
-    elif len(df_preds) > 20:
+    # Asegurar que solo se auditen los Top 5 oficiales de máxima convicción
+    if "es_top5_oficial" in df_preds.columns and df_preds["es_top5_oficial"].fillna(False).astype(bool).any():
+        df_a_registrar = df_preds[df_preds["es_top5_oficial"].fillna(False).astype(bool)].copy()
+    elif "es_top20_oficial" in df_preds.columns and df_preds["es_top20_oficial"].fillna(False).astype(bool).any():
+        df_a_registrar = df_preds[df_preds["es_top20_oficial"].fillna(False).astype(bool)].copy()
+    elif len(df_preds) > 5:
         try:
             from nba.predecir_props import seleccionar_top_props_diarios
-            df_a_registrar = seleccionar_top_props_diarios(df_preds, limite=20)
+            df_a_registrar = seleccionar_top_props_diarios(df_preds, limite=5)
         except Exception:
-            df_a_registrar = df_preds.head(20).copy()
+            df_a_registrar = df_preds.head(5).copy()
     else:
         df_a_registrar = df_preds.copy()
+
+    if "ranking_top_oficial" in df_a_registrar.columns and df_a_registrar["ranking_top_oficial"].notna().any():
+        df_a_registrar["_rk"] = pd.to_numeric(df_a_registrar["ranking_top_oficial"], errors="coerce").fillna(999)
+        df_a_registrar = df_a_registrar.sort_values(by="_rk", ascending=True).drop(columns=["_rk"])
 
     RUTA_PROCESSED.mkdir(parents=True, exist_ok=True)
     ahora_dt = datetime.now(ZONA_CDMX)
     filas = []
 
-    for _, p in df_a_registrar.iterrows():
+    for idx_pos, (_, p) in enumerate(df_a_registrar.iterrows(), start=1):
         f_str = str(p.get("fecha", ahora_dt.strftime("%Y-%m-%d")))[:10]
         eq_vis = str(p.get("away_team", "Visita"))
         eq_loc = str(p.get("home_team", "Local"))
@@ -671,6 +756,8 @@ def registrar_props_pendientes(df_preds: pd.DataFrame) -> None:
         p_team_val = str(p.get("team") or p.get("equipo") or "")
         is_mstone = int(p.get("is_milestone", 0) or (1 if "+" in str(p.get("seleccion", "")) else 0))
         line_mod = float(p.get("line_modelo", linea_val) or linea_val)
+        rank_of_raw = p.get("ranking_top_oficial")
+        rank_of_val = int(rank_of_raw) if pd.notna(rank_of_raw) else idx_pos
 
         fila = {
             "id_juego": id_juego,
@@ -704,6 +791,8 @@ def registrar_props_pendientes(df_preds: pd.DataFrame) -> None:
             "ev_pct": round(ev_val, 1),
             "stars": stars_val,
             "confianza": conf_val,
+            "es_top5_oficial": True,
+            "ranking_top_oficial": rank_of_val,
             "valor_real": None,
             "resultado": "PENDIENTE",
             "unidades_ganadas": None,
@@ -728,42 +817,7 @@ def registrar_props_pendientes(df_preds: pd.DataFrame) -> None:
         except Exception as _exc:
             logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
 
-    if not df_existente.empty:
-        if "registrado_en" not in df_existente.columns:
-            df_existente["registrado_en"] = df_existente["actualizado_en"].astype(str)
-        else:
-            df_existente["registrado_en"] = df_existente["registrado_en"].astype(str)
-        # Combinar respetando registros ya concluidos sin duplicar filas
-        # Alinear esquemas de columnas y tipos para evitar warnings de concatenación
-        cols_nuevas_faltantes = [c for c in df_nuevas.columns if c not in df_existente.columns]
-        for c in cols_nuevas_faltantes:
-            df_existente[c] = None
-        cols_existentes_faltantes = [c for c in df_existente.columns if c not in df_nuevas.columns]
-        for c in cols_existentes_faltantes:
-            df_nuevas[c] = None
-
-        cols_float = ["linea_apertura", "cuota_apertura", "linea_cierre", "cuota_cierre", "clv_pct", "projection", "model_prob", "fair_implied_prob", "ev_raw"]
-        for c in cols_float:
-            if c in df_existente.columns:
-                df_existente[c] = pd.to_numeric(df_existente[c], errors="coerce")
-            if c in df_nuevas.columns:
-                df_nuevas[c] = pd.to_numeric(df_nuevas[c], errors="coerce")
-
-        df_total = pd.concat([df_existente, df_nuevas[df_existente.columns]], ignore_index=True)
-
-        # Candado Anti-Sesgo y Regla de Inmutabilidad de Primer Snapshot:
-        # Desempate estricto por tiempo de registro matutino (registrado_en ASC).
-        # La primera cuota y línea registradas se preservan inmutables.
-        df_total["_ts_reg"] = pd.to_datetime(df_total["registrado_en"].fillna(df_total["actualizado_en"]), utc=True, errors="coerce")
-        df_total.sort_values(
-            by=["fecha_str", "_ts_reg"],
-            ascending=[False, True],
-            inplace=True
-        )
-        df_total.drop_duplicates(subset=["fecha_str", "jugador", "mercado"], keep="first", inplace=True)
-        df_total.drop(columns=["_ts_reg"], inplace=True, errors="ignore")
-    else:
-        df_total = df_nuevas
+    df_total = _fusionar_historial_props_con_nuevas(df_existente, df_nuevas)
 
     for c_str in ["registrado_en", "actualizado_en", "timestamp_cuota", "model_version", "equipo"]:
         if c_str in df_total.columns:

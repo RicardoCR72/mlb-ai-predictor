@@ -249,3 +249,109 @@ def test_filtrar_historial_top5_por_mercado_y_global():
     df_glob = filtrar_historial_top5(df_hist, modo="top5_global", limite=5)
     assert len(df_glob) == 5
     assert list(df_glob["ranking_top"]) == [etiqueta_top(i) for i in range(1, 6)]
+
+
+def test_filtrar_historial_top5_respeta_ranking_top_oficial_props():
+    """En modo top5_mercado, Props debe respetar el orden oficial (#1..#5) aunque difiera de prob pura."""
+    rows = [
+        {
+            "fecha_str": "2026-12-02",
+            "pilar": "Props de Jugadores",
+            "mercado": "Total Points",
+            "seleccion": "Jugador_Oficial_1 OVER 15.5",
+            "jugador": "Jugador_Oficial_1",
+            "cuota": 1.95,
+            "probabilidad": 0.549,
+            "ev_pct": 8.5,
+            "confianza": "ALTA",
+            "stars": "⭐⭐⭐",
+            "resultado": "PENDIENTE",
+            "ranking_top_oficial": 1,
+        },
+        {
+            "fecha_str": "2026-12-02",
+            "pilar": "Props de Jugadores",
+            "mercado": "Total Rebounds",
+            "seleccion": "Jugador_Oficial_2 OVER 5.5",
+            "jugador": "Jugador_Oficial_2",
+            "cuota": 1.91,
+            "probabilidad": 0.555,
+            "ev_pct": 7.0,
+            "confianza": "ALTA",
+            "stars": "⭐⭐⭐",
+            "resultado": "PENDIENTE",
+            "ranking_top_oficial": 2,
+        },
+        {
+            "fecha_str": "2026-12-02",
+            "pilar": "Props de Jugadores",
+            "mercado": "Total PR",
+            "seleccion": "Jugador_Sin_Rank OVER 12.5",
+            "jugador": "Jugador_Sin_Rank",
+            "cuota": 1.91,
+            "probabilidad": 0.620,
+            "ev_pct": 9.5,
+            "confianza": "ALTA",
+            "stars": "⭐⭐⭐",
+            "resultado": "PENDIENTE",
+            "ranking_top_oficial": None,
+        },
+    ]
+    res = filtrar_historial_top5(pd.DataFrame(rows), modo="top5_mercado", limite=2)
+    assert list(res["jugador"]) == ["Jugador_Oficial_1", "Jugador_Oficial_2"]
+    assert list(res["ranking_top"]) == [etiqueta_top(1), etiqueta_top(2)]
+
+
+def test_fusionar_historial_props_sincroniza_pendientes_y_protege_liquidados():
+    """Actualiza el Top 5 PENDIENTE de hoy sin duplicar corridas y jamás toca días liquidados."""
+    from nba.evaluar_props import _fusionar_historial_props_con_nuevas
+
+    df_ex = pd.DataFrame([
+        # Día liquidado (inmutable)
+        {
+            "fecha_str": "2026-12-01", "jugador": "Ayer_1", "mercado": "Total Points",
+            "linea_apertura": 10.5, "cuota_apertura": 1.91, "resultado": "GANADA",
+            "registrado_en": "2026-12-01T04:30:00-06:00", "actualizado_en": "2026-12-01T23:00:00-06:00",
+            "es_top5_oficial": True, "ranking_top_oficial": 1,
+        },
+        # Hoy (4:30 AM, PENDIENTE): Hoy_Comun sigue en la tarde, Hoy_Viejo sale del Top 5
+        {
+            "fecha_str": "2026-12-02", "jugador": "Hoy_Comun", "mercado": "Total Rebounds",
+            "linea_apertura": 4.5, "cuota_apertura": 1.95, "resultado": "PENDIENTE",
+            "registrado_en": "2026-12-02T04:30:00-06:00", "actualizado_en": "2026-12-02T04:30:00-06:00",
+            "es_top5_oficial": True, "ranking_top_oficial": 1,
+        },
+        {
+            "fecha_str": "2026-12-02", "jugador": "Hoy_Viejo", "mercado": "Total Points",
+            "linea_apertura": 18.5, "cuota_apertura": 1.90, "resultado": "PENDIENTE",
+            "registrado_en": "2026-12-02T04:30:00-06:00", "actualizado_en": "2026-12-02T04:30:00-06:00",
+            "es_top5_oficial": True, "ranking_top_oficial": 2,
+        },
+    ])
+
+    df_nv = pd.DataFrame([
+        {
+            "fecha_str": "2026-12-02", "jugador": "Hoy_Nuevo", "mercado": "Total PR",
+            "linea_apertura": 20.5, "cuota_apertura": 1.92, "resultado": "PENDIENTE",
+            "registrado_en": "2026-12-02T18:00:00-06:00", "actualizado_en": "2026-12-02T18:00:00-06:00",
+            "es_top5_oficial": True, "ranking_top_oficial": 1,
+        },
+        {
+            "fecha_str": "2026-12-02", "jugador": "Hoy_Comun", "mercado": "Total Rebounds",
+            "linea_apertura": 5.5, "cuota_apertura": 1.85, "resultado": "PENDIENTE",
+            "registrado_en": "2026-12-02T18:00:00-06:00", "actualizado_en": "2026-12-02T18:00:00-06:00",
+            "es_top5_oficial": True, "ranking_top_oficial": 2,
+        },
+    ])
+
+    res = _fusionar_historial_props_con_nuevas(df_ex, df_nv)
+    hoy = res[res["fecha_str"] == "2026-12-02"]
+    ayer = res[res["fecha_str"] == "2026-12-01"]
+
+    assert len(ayer) == 1 and ayer.iloc[0]["jugador"] == "Ayer_1"
+    assert set(hoy["jugador"]) == {"Hoy_Nuevo", "Hoy_Comun"}
+    assert "Hoy_Viejo" not in set(hoy["jugador"])
+    # Preserva línea de apertura original (4.5) y actualiza ranking oficial a 2
+    fila_comun = hoy[hoy["jugador"] == "Hoy_Comun"].iloc[0]
+    assert fila_comun["linea_apertura"] == 4.5
+    assert int(fila_comun["ranking_top_oficial"]) == 2

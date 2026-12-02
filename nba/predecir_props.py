@@ -233,11 +233,15 @@ def _calcular_probabilidades_mercado(mercado: str, linea: float, mu: float, sigm
     return p_over, p_under, p_push
 
 
-def seleccionar_top_props_diarios(df_preds: pd.DataFrame, limite: int = 5) -> pd.DataFrame:
+def seleccionar_top_props_diarios(
+    df_preds: pd.DataFrame,
+    limite: int = 5,
+    excluir_mercados: bool = True,
+) -> pd.DataFrame:
     """Selecciona hasta `limite` (por defecto Top 5) props más seguros con EV positivo (+EV).
 
     Criterios estrictos de Selección:
-    1. Probabilidad calibrada mínima >= 54.0% y EV positivo (`ev_pct > 0`), excluyendo líneas neutrales (`⚪`).
+    1. Probabilidad calibrada mínima >= 54.0% y EV positivo (`ev_pct >= 2.0`), excluyendo líneas neutrales (`⚪`).
     2. Ordenamiento que prioriza seguridad (probabilidad y consistencia histórica) + valor esperado (+EV).
     3. Diversificación estricta: máximo 1 pick por jugador y máximo 2 picks por partido.
     4. Corte estricto en `limite` (Top 5 diarios por defecto).
@@ -246,7 +250,7 @@ def seleccionar_top_props_diarios(df_preds: pd.DataFrame, limite: int = 5) -> pd
         return pd.DataFrame()
 
     df = df_preds.copy()
-    if "market" in df.columns:
+    if excluir_mercados and "market" in df.columns:
         df = df[~df["market"].astype(str).isin(MERCADOS_PROPS_NBA_EXCLUIDOS_TOP5)].copy()
     if "model_prob" in df.columns:
         probs = pd.to_numeric(df["model_prob"], errors="coerce").fillna(0.0)
@@ -886,10 +890,16 @@ def generar_predicciones_props_hoy(
         # Selección oficial de los Top 5 picks más seguros del día (+EV)
         df_res["es_top5_oficial"] = False
         df_res["es_top20_oficial"] = False
+        df_res["ranking_top_oficial"] = pd.NA
         df_top5 = seleccionar_top_props_diarios(df_res, limite=5)
         if not df_top5.empty:
+            df_top5 = df_top5.copy()
+            df_top5["es_top5_oficial"] = True
+            df_top5["es_top20_oficial"] = True
+            df_top5["ranking_top_oficial"] = list(range(1, len(df_top5) + 1))
             df_res.loc[df_top5.index, "es_top5_oficial"] = True
             df_res.loc[df_top5.index, "es_top20_oficial"] = True
+            df_res.loc[df_top5.index, "ranking_top_oficial"] = df_top5["ranking_top_oficial"]
 
         df_res.to_parquet(RUTA_PRED_PARQUET, index=False)
         with open(RUTA_PRED_JSON, "w", encoding="utf-8") as f:
