@@ -103,12 +103,12 @@ def test_capturar_cierres_partidos_nba_ml_totales_spread(tmp_path):
     tot_row = df_out[df_out["mercado"] == "Totales (OVER)"].iloc[0]
     assert tot_row["linea_cierre"] == 215.5
     assert tot_row["clv_linea"] == 3.0
-    assert tot_row["clv_pct"] > 0.0
+    assert pd.isna(tot_row["clv_pct"])  # línea se movió: no mezclar cuotas de líneas distintas
 
     sp_row = df_out[df_out["mercado"] == "Spread"].iloc[0]
     assert sp_row["linea_cierre"] == 4.5
     assert sp_row["clv_linea"] == 1.0
-    assert sp_row["clv_pct"] > 0.0
+    assert pd.isna(sp_row["clv_pct"])  # línea se movió: no mezclar cuotas de líneas distintas
 
 
 def test_registrar_cierres_props_con_sufijo_y_movimiento_linea(tmp_path, monkeypatch):
@@ -180,7 +180,63 @@ def test_registrar_cierres_props_con_sufijo_y_movimiento_linea(tmp_path, monkeyp
     assert df_sync.iloc[0]["linea_cierre"] == 15.5
     assert df_sync.iloc[0]["cuota_cierre"] == pytest.approx(1.87, rel=1e-3)
     assert df_sync.iloc[0]["clv_linea"] == 1.0
-    assert df_sync.iloc[0]["clv_pct"] == pytest.approx(4.28, abs=0.1)
+    assert pd.isna(df_sync.iloc[0]["clv_pct"])  # línea movida: CLV se mide en clv_linea (+1.0 pt)
+
+
+def test_preservar_columnas_clv_frente_a_mysql():
+    """Al recargar desde MySQL (sin columnas CLV), no deben borrarse los cierres guardados en Parquet."""
+    from nba.registro import _preservar_columnas_clv
+
+    df_local = pd.DataFrame([
+        {
+            "id_juego": "401910082_tot",
+            "fecha": "2026-12-02",
+            "equipo_visitante": "Brooklyn Nets",
+            "equipo_local": "Oklahoma City Thunder",
+            "mercado": "Totales (OVER)",
+            "linea_cierre": 223.5,
+            "cuota_cierre": 1.9091,
+            "clv_pct": float("nan"),
+            "clv_linea": 2.0,
+        },
+        {
+            "id_juego": "401910079_ml",
+            "fecha": "2026-12-02",
+            "equipo_visitante": "Orlando Magic",
+            "equipo_local": "Dallas Mavericks",
+            "mercado": "Moneyline",
+            "linea_cierre": 0.0,
+            "cuota_cierre": 1.885,
+            "clv_pct": -1.59,
+            "clv_linea": float("nan"),
+        },
+    ])
+    df_mysql = pd.DataFrame([
+        {
+            "id_juego": "401910082_tot",
+            "fecha": "2026-12-02",
+            "equipo_visitante": "Brooklyn Nets",
+            "equipo_local": "Oklahoma City Thunder",
+            "mercado": "Totales (OVER)",
+            "resultado": "GANADA",
+        },
+        {
+            "id_juego": "401910079_ml",
+            "fecha": "2026-12-02",
+            "equipo_visitante": "Orlando Magic",
+            "equipo_local": "Dallas Mavericks",
+            "mercado": "Moneyline",
+            "resultado": "PERDIDA",
+        },
+    ])
+
+    res = _preservar_columnas_clv(df_mysql, df_local)
+    tot = res[res["id_juego"] == "401910082_tot"].iloc[0]
+    ml = res[res["id_juego"] == "401910079_ml"].iloc[0]
+    assert tot["linea_cierre"] == 223.5
+    assert tot["clv_linea"] == 2.0
+    assert ml["cuota_cierre"] == pytest.approx(1.885, rel=1e-3)
+    assert ml["clv_pct"] == pytest.approx(-1.59, abs=0.01)
 
 
 def test_capturar_cierres_ignora_fallback_sin_linea_real(tmp_path):

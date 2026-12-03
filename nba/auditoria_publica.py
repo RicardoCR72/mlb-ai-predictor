@@ -250,8 +250,11 @@ def registrar_cierres(df_bovada: pd.DataFrame, solo_pick_ids: Optional[set] = No
             continue
 
         cuota_tomada = p.get("cuota_tomada")
-        clv_c = calcular_clv_cuota(cuota_tomada, cierre_dec)
         clv_l = calcular_clv_linea(lin_pick, lin_cierre, str(p.get("pick_type", "")))
+        # Si la línea se movió, las cuotas de apertura y cierre no son de la misma apuesta;
+        # solo calculamos clv_pct de cuota cuando la línea se mantuvo idéntica.
+        linea_movida = (clv_l is not None) and (abs(float(clv_l)) > 1e-6)
+        clv_c = None if linea_movida else calcular_clv_cuota(cuota_tomada, cierre_dec)
         nuevos.append({
             "tipo": "CIERRE",
             "pick_id": pid,

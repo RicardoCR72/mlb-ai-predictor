@@ -8,14 +8,9 @@ on:
     # 2. Domingo NFL Bloque 2 Tarde (15:05/15:25 CDMX = 21:05/21:25 UTC -> 20:55 UTC y 21:15 UTC)
     - cron: '55 20 * * 0'
     - cron: '15 21 * * 0'
-    # 3. Jornada NBA y Sunday/Monday Night NFL (18:00 a 21:30 CDMX = 00:00 a 03:30 UTC)
-    # Ventanas cada 30-35 minutos durante las horas de juego:
-    - cron: '50 23 * * *'  # 17:50 CDMX (juegos 18:00)
-    - cron: '25 0 * * *'   # 18:25 CDMX (juegos 18:30)
-    - cron: '55 0 * * *'   # 18:55 CDMX (juegos 19:00)
-    - cron: '25 1 * * *'   # 19:25 CDMX (Sunday/Monday Night & juegos 19:30)
-    - cron: '55 1 * * *'   # 19:55 CDMX (juegos 20:00)
-    - cron: '55 2 * * *'   # 20:55 CDMX (juegos tardíos Costa Oeste 21:00/21:30)
+    # 3. Jornada NBA y Sunday/Monday Night NFL (17:00 a 21:40 CDMX = 23:00 a 03:40 UTC)
+    # Ejecución cada 20 minutos para absorber retrasos (jitter) de GitHub Actions y cubrir todos los horarios:
+    - cron: '*/20 23,0,1,2,3 * * *'
     # 4. Liquidación nocturna y reporte final (23:45 CDMX = 05:45 UTC siguiente día)
     - cron: '45 5 * * *'
 
@@ -72,10 +67,10 @@ jobs:
           DB_NAME: ${{ secrets.DB_NAME }}
         run: |
           echo "🔍 Capturando cuotas de cierre NBA (Props + Partidos ESPN/DraftKings)..."
-          python -m nba.cierres_programados --una-vez --ventana-min 45 || true
+          python -m nba.cierres_programados --una-vez --ventana-min 75 || true
 
           echo "🔍 Capturando cuotas de cierre NFL..."
-          python -m nfl.cierres_programados --una-vez --ventana-min 45 || true
+          python -m nfl.cierres_programados --una-vez --ventana-min 75 || true
 
       - name: Liquidación Nocturna (si corresponde)
         if: ${{ github.event.schedule == '45 5 * * *' || github.event.inputs.modo == 'liquidar_y_reporte' }}

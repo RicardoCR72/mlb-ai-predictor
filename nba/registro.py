@@ -779,6 +779,65 @@ def liquidar_partidos_pendientes_nba() -> dict[str, Any]:
         }
 
 
+def _preservar_columnas_clv(df_destino: pd.DataFrame, df_origen: pd.DataFrame) -> pd.DataFrame:
+    """Preserva columnas de auditoría CLV (`linea_cierre`, `cuota_cierre`, `clv_pct`, `clv_linea`)
+    capturadas localmente cuando se recarga el historial desde MySQL (que no almacena esas columnas).
+    """
+    cols_clv = ("linea_cierre", "cuota_cierre", "clv_pct", "clv_linea")
+    if df_destino is None or df_destino.empty:
+        return df_destino
+    out = df_destino.copy()
+    for c in cols_clv:
+        if c not in out.columns:
+            out[c] = float("nan")
+    if df_origen is None or df_origen.empty:
+        return out
+    if not any(c in df_origen.columns for c in cols_clv):
+        return out
+
+    clv_por_id: Dict[tuple, dict] = {}
+    clv_por_partido: Dict[tuple, dict] = {}
+    for _, r in df_origen.iterrows():
+        vals = {c: r.get(c) for c in cols_clv if c in df_origen.columns and pd.notna(r.get(c))}
+        if not vals:
+            continue
+        k_id = (str(r.get("id_juego") or "").strip(), str(r.get("mercado") or "").strip())
+        if k_id[0]:
+            clv_por_id[k_id] = vals
+        k_p = (
+            str(r.get("fecha") or "")[:10],
+            str(r.get("equipo_visitante") or "").strip().lower(),
+            str(r.get("equipo_local") or "").strip().lower(),
+            str(r.get("mercado") or "").strip(),
+        )
+        if k_p[0] and k_p[1] and k_p[2]:
+            clv_por_partido[k_p] = vals
+
+    if not clv_por_id and not clv_por_partido:
+        return out
+
+    for idx, r in out.iterrows():
+        k_id = (str(r.get("id_juego") or "").strip(), str(r.get("mercado") or "").strip())
+        vals = clv_por_id.get(k_id)
+        if vals is None:
+            k_p = (
+                str(r.get("fecha") or "")[:10],
+                str(r.get("equipo_visitante") or "").strip().lower(),
+                str(r.get("equipo_local") or "").strip().lower(),
+                str(r.get("mercado") or "").strip(),
+            )
+            vals = clv_por_partido.get(k_p)
+        if not vals:
+            continue
+        for c, v in vals.items():
+            if pd.isna(out.at[idx, c]):
+                out.at[idx, c] = v
+
+    for c in cols_clv:
+        out[c] = pd.to_numeric(out[c], errors="coerce")
+    return out
+
+
 def cargar_historial_rendimiento() -> pd.DataFrame:
     """Carga el historial verídico de picks evaluados de la NBA (solo temporada actual)."""
     # 1. Cargar local primero (donde residen los datos verificados)
@@ -877,6 +936,9 @@ def cargar_historial_rendimiento() -> pd.DataFrame:
                             return pd.read_parquet(RUTA_HISTORIAL_PARQUET)
                     except Exception as e_liq:
                         logger.warning(f"Error auto-liquidando partidos pendientes: {e_liq}")
+
+                # Preservar columnas CLV capturadas localmente antes de sobreescribir el Parquet
+                df_mysql = _preservar_columnas_clv(df_mysql, df_local)
 
                 RUTA_PROCESSED.mkdir(parents=True, exist_ok=True)
                 df_mysql.to_parquet(RUTA_HISTORIAL_PARQUET, index=False)

@@ -461,14 +461,34 @@ def render():
     with m4:
         st.metric("ROI Consolidado", f"{roi_global:+.1f}%")
 
-    con_clv = liquidados[liquidados["clv_pct"].notna()] if "clv_pct" in liquidados.columns else pd.DataFrame()
+    tiene_cierre = pd.Series(False, index=liquidados.index)
+    for col_c in ("cuota_cierre", "linea_cierre", "clv_pct", "clv_linea"):
+        if col_c in liquidados.columns:
+            tiene_cierre |= liquidados[col_c].notna()
+    con_clv = liquidados[tiene_cierre].copy()
     if not con_clv.empty:
-        clv_prom = float(con_clv["clv_pct"].mean())
-        beat_close = float((con_clv["clv_pct"] > 0).mean() * 100.0)
-        st.caption(
-            f"📐 **Auditoría CLV (Closing Line Value):** `{len(con_clv)}` picks con línea de cierre capturada · "
-            f"CLV promedio: **`{clv_prom:+.2f}%`** · Superó al cierre: **`{beat_close:.1f}%`**"
-        )
+        def _supero_cierre(r: pd.Series) -> Optional[bool]:
+            clv_l = r.get("clv_linea")
+            if pd.notna(clv_l) and abs(float(clv_l)) > 1e-6:
+                return float(clv_l) > 0.0
+            clv_p = r.get("clv_pct")
+            if pd.notna(clv_p):
+                return float(clv_p) > 0.0
+            return None
+
+        sup_s = con_clv.apply(_supero_cierre, axis=1).dropna()
+        partes_clv = [f"`{len(con_clv)}` picks con cierre capturado"]
+        if not sup_s.empty:
+            beat_close = float(sup_s.mean() * 100.0)
+            partes_clv.append(f"Superó al cierre: **`{beat_close:.1f}%`**")
+        clv_cuota_s = con_clv["clv_pct"].dropna() if "clv_pct" in con_clv.columns else pd.Series(dtype=float)
+        if not clv_cuota_s.empty:
+            partes_clv.append(f"CLV cuota prom: **`{float(clv_cuota_s.mean()):+.2f}%`**")
+        clv_lin_s = con_clv["clv_linea"].dropna() if "clv_linea" in con_clv.columns else pd.Series(dtype=float)
+        clv_lin_mov = clv_lin_s[clv_lin_s.abs() > 1e-6]
+        if not clv_lin_mov.empty:
+            partes_clv.append(f"CLV línea prom: **`{float(clv_lin_mov.mean()):+.2f} pts`**")
+        st.caption("📐 **Auditoría CLV (Closing Line Value):** " + " · ".join(partes_clv))
 
     st.markdown("<div style='margin-bottom: 1.1rem;'></div>", unsafe_allow_html=True)
 

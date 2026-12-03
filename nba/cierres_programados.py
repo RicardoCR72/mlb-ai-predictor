@@ -278,7 +278,9 @@ def capturar_cierres_partidos_nba(
             if cuota_cierre_dec is None or cuota_cierre_dec <= 1.0:
                 continue
 
-            clv_c = calcular_clv_cuota(cuota_tomada, cuota_cierre_dec)
+            # En mercados con línea (Spread/Totales), si la línea se movió no mezclamos cuotas de líneas distintas
+            linea_movida = (clv_linea_val is not None) and (abs(float(clv_linea_val)) > 1e-6)
+            clv_c = None if linea_movida else calcular_clv_cuota(cuota_tomada, cuota_cierre_dec)
             df.at[idx, "linea_cierre"] = linea_cierre_val
             df.at[idx, "cuota_cierre"] = round(float(cuota_cierre_dec), 4)
             df.at[idx, "clv_pct"] = round(clv_c * 100.0, 2) if clv_c is not None else None
@@ -370,13 +372,17 @@ def sincronizar_cierres_a_historial_props(
             continue
         cuota_tom = row.get("cuota_apertura") if pd.notna(row.get("cuota_apertura")) else row.get("cuota")
         linea_tom = row.get("linea_apertura") if pd.notna(row.get("linea_apertura")) else row.get("linea")
-        clv_c = info.get("clv_pct")
-        if clv_c is None:
-            c_calc = calcular_clv_cuota(cuota_tom, c_cierre)
-            clv_c = round(c_calc * 100.0, 2) if c_calc is not None else None
         clv_l = info.get("clv_linea")
         if clv_l is None:
             clv_l = calcular_clv_linea(linea_tom, l_cierre, str(row.get("seleccion") or info.get("pick_type", "")))
+        linea_movida = (clv_l is not None) and (abs(float(clv_l)) > 1e-6)
+        if linea_movida:
+            clv_c = None
+        else:
+            clv_c = info.get("clv_pct")
+            if clv_c is None:
+                c_calc = calcular_clv_cuota(cuota_tom, c_cierre)
+                clv_c = round(c_calc * 100.0, 2) if c_calc is not None else None
         df.at[idx, "linea_cierre"] = l_cierre
         df.at[idx, "cuota_cierre"] = c_cierre
         df.at[idx, "clv_pct"] = clv_c
