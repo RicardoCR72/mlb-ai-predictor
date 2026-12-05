@@ -436,9 +436,35 @@ def generar_predicciones_props_hoy(
         logger.warning("No se obtuvieron props de Bovada.")
         return pd.DataFrame()
 
+    # Candado Anti-En-Vivo: nunca generar ni registrar props de partidos que ya comenzaron
+    ahora_utc = pd.Timestamp.now(tz="UTC")
+    ahora_cdmx = datetime.now(ZONA_CDMX)
+
+    def _partido_ya_inicio(r_bov: pd.Series) -> bool:
+        cts = r_bov.get("commence_ts")
+        if cts is not None and not pd.isna(cts) and str(cts).strip():
+            try:
+                ts_ini = pd.to_datetime(cts, utc=True)
+                if pd.notna(ts_ini):
+                    return bool(ahora_utc >= ts_ini)
+            except Exception as _exc:
+                logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
+        f_s = str(r_bov.get("fecha") or "")[:10]
+        h_s = str(r_bov.get("hora") or "").strip()
+        if len(f_s) == 10 and h_s:
+            for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d %I:%M %p", "%Y-%m-%d %I:%M%p"):
+                try:
+                    dt_ini = datetime.strptime(f"{f_s} {h_s.upper()}", fmt).replace(tzinfo=ZONA_CDMX)
+                    return bool(ahora_cdmx >= dt_ini)
+                except ValueError:
+                    continue
+        return False
+
     predicciones: List[Dict[str, Any]] = []
 
     for _, row in df_bovada.iterrows():
+        if _partido_ya_inicio(row):
+            continue
         p_clean = row["player_clean"]
         p_norm = p_clean.lower()
         mercado = row["market"]

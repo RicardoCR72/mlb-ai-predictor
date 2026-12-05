@@ -355,3 +355,18 @@ def test_fusionar_historial_props_sincroniza_pendientes_y_protege_liquidados():
     fila_comun = hoy[hoy["jugador"] == "Hoy_Comun"].iloc[0]
     assert fila_comun["linea_apertura"] == 4.5
     assert int(fila_comun["ranking_top_oficial"]) == 2
+
+    # Caso jornada ya liquidada (ej. corrida nocturna con juegos tardíos/en vivo):
+    # NO debe inyectar nuevos props en una fecha que ya tiene resultados liquidados.
+    df_tardio = pd.DataFrame([
+        {
+            "fecha_str": "2026-12-01", "jugador": "Intruso_En_Vivo", "mercado": "Total Points",
+            "linea_apertura": 27.5, "cuota_apertura": 2.00, "resultado": "PENDIENTE",
+            "registrado_en": "2026-12-01T21:30:00-06:00", "actualizado_en": "2026-12-01T21:30:00-06:00",
+            "es_top5_oficial": True, "ranking_top_oficial": 1,
+        },
+    ])
+    res_protegido = _fusionar_historial_props_con_nuevas(res, df_tardio)
+    ayer_post = res_protegido[res_protegido["fecha_str"] == "2026-12-01"]
+    assert "Intruso_En_Vivo" not in set(ayer_post["jugador"])
+    assert list(ayer_post["jugador"]) == ["Ayer_1"]

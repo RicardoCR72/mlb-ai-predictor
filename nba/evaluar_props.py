@@ -356,6 +356,8 @@ def _fusionar_historial_props_con_nuevas(
             continue
         ya_hay_liquidados = res_ex.loc[mask_f].isin(["GANADA", "PERDIDA", "PUSH"]).any()
         if ya_hay_liquidados:
+            # Jornada ya en curso / liquidada: no inyectar props tardíos ni en vivo en esta fecha
+            df_nv = df_nv[df_nv["fecha_str"].astype(str).str[:10] != f_act].copy()
             continue
 
         sub_nv = df_nv[df_nv["fecha_str"].astype(str).str[:10] == f_act]

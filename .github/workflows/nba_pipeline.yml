@@ -4,8 +4,10 @@ on:
   schedule:
     # 1. Mañana (07:00 CDMX = 13:00 UTC): Ingesta de partidos, apertura de cuotas y predicciones tempranas
     - cron: '0 13 * * *'
-    # 2. Tarde (16:00 CDMX = 22:00 UTC): Ajuste de líneas de mercado (DraftKings) previas al inicio de la jornada
+    # 2. Tarde (16:00 CDMX = 22:00 UTC): Ajuste de líneas de mercado previas al inicio de la jornada
     - cron: '0 22 * * *'
+    # 2b. Previa Final (17:30 CDMX = 23:30 UTC): Captura y congela Top 5 oficial con 100% de props abiertos antes del tip-off
+    - cron: '30 23 * * *'
     # 3. Noche / Cierre (23:30 CDMX = 05:30 UTC siguiente día): Liquidación final de resultados, auditoría de unidades y ROI
     - cron: '30 5 * * *'
   workflow_dispatch:
@@ -56,6 +58,7 @@ jobs:
             echo "Sin cambios pendientes en archivos locales de NBA."
           else
             git commit -m "chore(nba): actualización automática predicciones y auditoría $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main || true
             git push
           fi
 
