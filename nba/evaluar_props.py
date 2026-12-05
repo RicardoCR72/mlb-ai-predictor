@@ -345,41 +345,19 @@ def _fusionar_historial_props_con_nuevas(
         if c in df_nv.columns:
             df_nv[c] = pd.to_numeric(df_nv[c], errors="coerce")
 
-    # Sincronizar fechas activas (solo si esa fecha no tiene ningún pick ya liquidado)
+    # Bloqueo diario estricto (inmutabilidad por fecha):
+    # Si una fecha YA tiene picks oficiales registrados en el historial (estén PENDIENTE o liquidados),
+    # esa jornada queda congelada: NO se reemplazan ni se inyectan picks nuevos durante el día ni en vivo.
     fechas_nuevas = set(df_nv["fecha_str"].dropna().astype(str).str[:10].unique())
-    res_ex = df_ex["resultado"].fillna("PENDIENTE").astype(str).str.strip().str.upper()
     fecha_ex = df_ex["fecha_str"].astype(str).str[:10]
 
     for f_act in fechas_nuevas:
         mask_f = fecha_ex == f_act
-        if not mask_f.any():
-            continue
-        ya_hay_liquidados = res_ex.loc[mask_f].isin(["GANADA", "PERDIDA", "PUSH"]).any()
-        if ya_hay_liquidados:
-            # Jornada ya en curso / liquidada: no inyectar props tardíos ni en vivo en esta fecha
+        if mask_f.any():
             df_nv = df_nv[df_nv["fecha_str"].astype(str).str[:10] != f_act].copy()
-            continue
 
-        sub_nv = df_nv[df_nv["fecha_str"].astype(str).str[:10] == f_act]
-        claves_vigentes = {
-            (str(r.get("jugador", "")).strip().lower(), str(r.get("mercado", "")).strip().lower()): r.get("ranking_top_oficial")
-            for _, r in sub_nv.iterrows()
-        }
-        indices_a_quitar = []
-        for idx in df_ex.index[mask_f]:
-            clave = (
-                str(df_ex.at[idx, "jugador"]).strip().lower(),
-                str(df_ex.at[idx, "mercado"]).strip().lower(),
-            )
-            if clave not in claves_vigentes:
-                indices_a_quitar.append(idx)
-            else:
-                df_ex.at[idx, "es_top5_oficial"] = True
-                df_ex.at[idx, "ranking_top_oficial"] = claves_vigentes[clave]
-        if indices_a_quitar:
-            df_ex = df_ex.drop(index=indices_a_quitar)
-            res_ex = df_ex["resultado"].fillna("PENDIENTE").astype(str).str.strip().str.upper()
-            fecha_ex = df_ex["fecha_str"].astype(str).str[:10]
+    if df_nv.empty:
+        return df_ex
 
     df_total = pd.concat([df_ex, df_nv[df_ex.columns]], ignore_index=True)
 

@@ -302,8 +302,8 @@ def test_filtrar_historial_top5_respeta_ranking_top_oficial_props():
     assert list(res["ranking_top"]) == [etiqueta_top(1), etiqueta_top(2)]
 
 
-def test_fusionar_historial_props_sincroniza_pendientes_y_protege_liquidados():
-    """Actualiza el Top 5 PENDIENTE de hoy sin duplicar corridas y jamás toca días liquidados."""
+def test_fusionar_historial_props_bloquea_fecha_inmutable():
+    """Una vez que una fecha tiene picks registrados (PENDIENTE o liquidados), queda congelada sin reemplazos ni intrusos."""
     from nba.evaluar_props import _fusionar_historial_props_con_nuevas
 
     df_ex = pd.DataFrame([
@@ -314,59 +314,50 @@ def test_fusionar_historial_props_sincroniza_pendientes_y_protege_liquidados():
             "registrado_en": "2026-12-01T04:30:00-06:00", "actualizado_en": "2026-12-01T23:00:00-06:00",
             "es_top5_oficial": True, "ranking_top_oficial": 1,
         },
-        # Hoy (4:30 AM, PENDIENTE): Hoy_Comun sigue en la tarde, Hoy_Viejo sale del Top 5
+        # Hoy (ya bloqueado con 2 picks oficiales PENDIENTE)
         {
-            "fecha_str": "2026-12-02", "jugador": "Hoy_Comun", "mercado": "Total Rebounds",
+            "fecha_str": "2026-12-02", "jugador": "Hoy_Oficial_1", "mercado": "Total Rebounds",
             "linea_apertura": 4.5, "cuota_apertura": 1.95, "resultado": "PENDIENTE",
-            "registrado_en": "2026-12-02T04:30:00-06:00", "actualizado_en": "2026-12-02T04:30:00-06:00",
+            "registrado_en": "2026-12-02T07:00:00-06:00", "actualizado_en": "2026-12-02T07:00:00-06:00",
             "es_top5_oficial": True, "ranking_top_oficial": 1,
         },
         {
-            "fecha_str": "2026-12-02", "jugador": "Hoy_Viejo", "mercado": "Total Points",
+            "fecha_str": "2026-12-02", "jugador": "Hoy_Oficial_2", "mercado": "Total Points",
             "linea_apertura": 18.5, "cuota_apertura": 1.90, "resultado": "PENDIENTE",
-            "registrado_en": "2026-12-02T04:30:00-06:00", "actualizado_en": "2026-12-02T04:30:00-06:00",
+            "registrado_en": "2026-12-02T07:00:00-06:00", "actualizado_en": "2026-12-02T07:00:00-06:00",
             "es_top5_oficial": True, "ranking_top_oficial": 2,
         },
     ])
 
+    # Corrida posterior del mismo día (ej. tarde o en vivo) + fecha nueva sin picks previos (2026-12-03)
     df_nv = pd.DataFrame([
         {
-            "fecha_str": "2026-12-02", "jugador": "Hoy_Nuevo", "mercado": "Total PR",
+            "fecha_str": "2026-12-02", "jugador": "Intruso_Tarde", "mercado": "Total PR",
             "linea_apertura": 20.5, "cuota_apertura": 1.92, "resultado": "PENDIENTE",
             "registrado_en": "2026-12-02T18:00:00-06:00", "actualizado_en": "2026-12-02T18:00:00-06:00",
             "es_top5_oficial": True, "ranking_top_oficial": 1,
         },
-        {
-            "fecha_str": "2026-12-02", "jugador": "Hoy_Comun", "mercado": "Total Rebounds",
-            "linea_apertura": 5.5, "cuota_apertura": 1.85, "resultado": "PENDIENTE",
-            "registrado_en": "2026-12-02T18:00:00-06:00", "actualizado_en": "2026-12-02T18:00:00-06:00",
-            "es_top5_oficial": True, "ranking_top_oficial": 2,
-        },
-    ])
-
-    res = _fusionar_historial_props_con_nuevas(df_ex, df_nv)
-    hoy = res[res["fecha_str"] == "2026-12-02"]
-    ayer = res[res["fecha_str"] == "2026-12-01"]
-
-    assert len(ayer) == 1 and ayer.iloc[0]["jugador"] == "Ayer_1"
-    assert set(hoy["jugador"]) == {"Hoy_Nuevo", "Hoy_Comun"}
-    assert "Hoy_Viejo" not in set(hoy["jugador"])
-    # Preserva línea de apertura original (4.5) y actualiza ranking oficial a 2
-    fila_comun = hoy[hoy["jugador"] == "Hoy_Comun"].iloc[0]
-    assert fila_comun["linea_apertura"] == 4.5
-    assert int(fila_comun["ranking_top_oficial"]) == 2
-
-    # Caso jornada ya liquidada (ej. corrida nocturna con juegos tardíos/en vivo):
-    # NO debe inyectar nuevos props en una fecha que ya tiene resultados liquidados.
-    df_tardio = pd.DataFrame([
         {
             "fecha_str": "2026-12-01", "jugador": "Intruso_En_Vivo", "mercado": "Total Points",
             "linea_apertura": 27.5, "cuota_apertura": 2.00, "resultado": "PENDIENTE",
             "registrado_en": "2026-12-01T21:30:00-06:00", "actualizado_en": "2026-12-01T21:30:00-06:00",
             "es_top5_oficial": True, "ranking_top_oficial": 1,
         },
+        {
+            "fecha_str": "2026-12-03", "jugador": "Manana_Oficial_1", "mercado": "Total PRA",
+            "linea_apertura": 31.5, "cuota_apertura": 1.91, "resultado": "PENDIENTE",
+            "registrado_en": "2026-12-03T07:00:00-06:00", "actualizado_en": "2026-12-03T07:00:00-06:00",
+            "es_top5_oficial": True, "ranking_top_oficial": 1,
+        },
     ])
-    res_protegido = _fusionar_historial_props_con_nuevas(res, df_tardio)
-    ayer_post = res_protegido[res_protegido["fecha_str"] == "2026-12-01"]
-    assert "Intruso_En_Vivo" not in set(ayer_post["jugador"])
-    assert list(ayer_post["jugador"]) == ["Ayer_1"]
+
+    res = _fusionar_historial_props_con_nuevas(df_ex, df_nv)
+    ayer = res[res["fecha_str"] == "2026-12-01"]
+    hoy = res[res["fecha_str"] == "2026-12-02"]
+    manana = res[res["fecha_str"] == "2026-12-03"]
+
+    assert list(ayer["jugador"]) == ["Ayer_1"]
+    assert set(hoy["jugador"]) == {"Hoy_Oficial_1", "Hoy_Oficial_2"}
+    assert "Intruso_Tarde" not in set(hoy["jugador"])
+    assert "Intruso_En_Vivo" not in set(ayer["jugador"])
+    assert list(manana["jugador"]) == ["Manana_Oficial_1"]

@@ -21,6 +21,7 @@ import streamlit as st
 RAIZ = Path(__file__).resolve().parents[1]
 RUTA_PRED_PARQUET = RAIZ / "data" / "nba" / "predictions" / "predicciones_props_nba_hoy.parquet"
 RUTA_PRED_JSON = RAIZ / "data" / "nba" / "predictions" / "predicciones_props_nba_hoy.json"
+RUTA_HISTORIAL_PROPS = RAIZ / "data" / "nba" / "processed" / "historial_props_nba.parquet"
 
 from core.constants import ZONA_CDMX
 from core.filtro_top5 import (
@@ -86,6 +87,84 @@ def cargar_predicciones_props() -> pd.DataFrame:
     return df
 
 
+def _cargar_top5_bloqueado_hoy(df_props: pd.DataFrame) -> pd.DataFrame:
+    """Devuelve el Top 5 oficial bloqueado de hoy desde `historial_props_nba.parquet` (misma fuente que Rendimiento).
+
+    Enriquece cada pick bloqueado con métricas visuales de `df_props` cuando exista coincidencia,
+    garantizando que los picks no cambien durante el día ni se generen picks nuevos durante los partidos.
+    """
+    if not RUTA_HISTORIAL_PROPS.exists():
+        return pd.DataFrame()
+    try:
+        df_h = pd.read_parquet(RUTA_HISTORIAL_PROPS)
+    except Exception:
+        return pd.DataFrame()
+    if df_h.empty or "fecha" not in df_h.columns:
+        return pd.DataFrame()
+
+    hoy_cdmx = datetime.now(ZONA_CDMX).strftime("%Y-%m-%d")
+    df_h = df_h.copy()
+    df_h["_f"] = df_h["fecha"].astype(str).str[:10]
+    df_hoy = df_h[df_h["_f"] == hoy_cdmx].copy()
+    if df_hoy.empty:
+        return pd.DataFrame()
+
+    if "ranking_top_oficial" in df_hoy.columns and df_hoy["ranking_top_oficial"].notna().any():
+        df_hoy["_rk"] = pd.to_numeric(df_hoy["ranking_top_oficial"], errors="coerce").fillna(999)
+        df_hoy = df_hoy.sort_values(by=["_rk", "ev_pct"], ascending=[True, False])
+    elif "ev_pct" in df_hoy.columns:
+        df_hoy = df_hoy.sort_values(by="ev_pct", ascending=False)
+    df_hoy = df_hoy.head(TOP_N_PICKS)
+
+    mapa_props: Dict[tuple, dict] = {}
+    if df_props is not None and not df_props.empty:
+        for _, rp in df_props.iterrows():
+            k = (str(rp.get("player_name") or "").strip().lower(), str(rp.get("market") or "").strip().lower())
+            mapa_props[k] = rp.to_dict()
+
+    filas_out: List[dict] = []
+    for pos, (_, rh) in enumerate(df_hoy.iterrows(), start=1):
+        jug = str(rh.get("jugador") or "").strip()
+        mkt = str(rh.get("mercado") or "").strip()
+        sel = str(rh.get("seleccion") or "")
+        pick_tipo = "UNDER" if "UNDER" in sel.upper() else "OVER"
+        cuota_dec = float(rh.get("cuota_apertura") if pd.notna(rh.get("cuota_apertura")) else (rh.get("cuota") or 1.91))
+        linea_val = float(rh.get("linea_apertura") if pd.notna(rh.get("linea_apertura")) else (rh.get("linea") or 0.0))
+        prob_val = float(rh.get("model_prob") if pd.notna(rh.get("model_prob")) else (rh.get("probabilidad") or 0.54))
+        ev_val = float(rh.get("ev_pct") or 0.0)
+        proj_val = float(rh.get("projection") if pd.notna(rh.get("projection")) else linea_val)
+
+        base = dict(mapa_props.get((jug.lower(), mkt.lower()), {}))
+        base.update({
+            "game": base.get("game") or str(rh.get("partido") or f"{rh.get('equipo_visitante', '')} @ {rh.get('equipo_local', '')}"),
+            "fecha": hoy_cdmx,
+            "hora": base.get("hora") or str(rh.get("hora_cdmx") or "TBD"),
+            "away_team": base.get("away_team") or str(rh.get("equipo_visitante") or ""),
+            "home_team": base.get("home_team") or str(rh.get("equipo_local") or ""),
+            "player_name": jug,
+            "player_clean": base.get("player_clean") or jug,
+            "team": base.get("team") or str(rh.get("equipo") or ""),
+            "market": mkt,
+            "line": linea_val,
+            "line_modelo": float(rh.get("line_modelo") if pd.notna(rh.get("line_modelo")) else linea_val),
+            "projection": proj_val,
+            "pick_type": pick_tipo,
+            "pick_odds_decimal": cuota_dec,
+            "pick_odds_american": base.get("pick_odds_american") or (f"+{int(round((cuota_dec - 1) * 100))}" if cuota_dec >= 2.0 else f"{int(round(-100 / max(cuota_dec - 1, 0.01)))}"),
+            "model_prob": prob_val,
+            "ev_pct": ev_val,
+            "stars": str(rh.get("stars") or base.get("stars") or "⭐⭐⭐"),
+            "confidence": str(rh.get("confianza") or base.get("confidence") or "ALTA"),
+            "trend": base.get("trend") or f"Pick oficial bloqueado ({pick_tipo} {linea_val:g} · Proy. {proj_val:.1f})",
+            "es_top5_oficial": True,
+            "ranking_top_oficial": pos,
+            "bloqueado_oficial": True,
+        })
+        filas_out.append(base)
+
+    return pd.DataFrame(filas_out)
+
+
 def renderizar_ui_props_nba():
     """Renderiza la sección completa de Player Props de la NBA con protección de créditos."""
     st.markdown("### 🎯 Player Props NBA — Inteligencia de Líneas")
@@ -143,11 +222,15 @@ def renderizar_ui_props_nba():
                     st.info("ℹ️ No se encontraron líneas abiertas para hoy en este momento.")
 
     df_props = cargar_predicciones_props()
+    df_bloqueado_hoy = _cargar_top5_bloqueado_hoy(df_props)
 
-    if df_props.empty:
+    if df_props.empty and df_bloqueado_hoy.empty:
         hoy_str = datetime.now(ZONA_CDMX).strftime("%d-%b-%Y")
         st.info(f"ℹ️ **Líneas de Props en Espera ({hoy_str})**: Las casas de apuestas aún no abren la totalidad de líneas de props individuales para hoy (suelen abrir entre 10:30 y 11:30 AM). Si estás en una red con bloqueo de firewall, recuerda activar tu VPN para 0 créditos o marcar la casilla de The Odds API.")
         return
+
+    if df_props.empty and not df_bloqueado_hoy.empty:
+        df_props = df_bloqueado_hoy.copy()
 
     # Controles y Filtros de Contexto (el filtro Top 5 de alta confianza es automático)
     st.markdown("---")
@@ -172,7 +255,7 @@ def renderizar_ui_props_nba():
     # Buscador de jugador
     busqueda_jugador = st.text_input("🔍 Buscar jugador específico (ej. Jokic, Curry, Edwards, Tatum):", "")
 
-    # Aplicar Filtros de contexto + Selección Oficial Top 5 (misma fuente de verdad que Rendimiento)
+    # Aplicar Filtros de contexto + Selección Oficial Top 5 bloqueada (misma fuente de verdad que Rendimiento)
     sin_filtros_manuales = (
         partido_sel == "Todos los partidos"
         and mercado_sel is None
@@ -180,40 +263,47 @@ def renderizar_ui_props_nba():
         and not busqueda_jugador.strip()
     )
 
-    df_filtrado = df_props.copy()
-    if partido_sel != "Todos los partidos":
-        df_filtrado = df_filtrado[df_filtrado["game"] == partido_sel]
-
-    if mercado_sel:
-        df_filtrado = df_filtrado[df_filtrado["market"] == mercado_sel]
-
-    if tipo_sel == "Solo OVER":
-        df_filtrado = df_filtrado[df_filtrado["pick_type"] == "OVER"]
-    elif tipo_sel == "Solo UNDER":
-        df_filtrado = df_filtrado[df_filtrado["pick_type"] == "UNDER"]
-
-    if busqueda_jugador.strip():
-        q = busqueda_jugador.strip().lower()
-        df_filtrado = df_filtrado[df_filtrado["player_name"].str.lower().str.contains(q)]
-
-    if (
-        sin_filtros_manuales
-        and "es_top5_oficial" in df_filtrado.columns
-        and df_filtrado["es_top5_oficial"].fillna(False).astype(bool).any()
-    ):
-        df_filtrado = df_filtrado[df_filtrado["es_top5_oficial"].fillna(False).astype(bool)].copy()
-        if "ranking_top_oficial" in df_filtrado.columns and df_filtrado["ranking_top_oficial"].notna().any():
-            df_filtrado["_rank_ord"] = pd.to_numeric(df_filtrado["ranking_top_oficial"], errors="coerce").fillna(999)
-            df_filtrado = df_filtrado.sort_values(by="_rank_ord", ascending=True).drop(columns=["_rank_ord"])
-            df_filtrado = df_filtrado.head(TOP_N_PICKS).reset_index(drop=True)
-        else:
-            df_filtrado = seleccionar_top_props_diarios(df_filtrado, limite=TOP_N_PICKS).reset_index(drop=True)
+    if sin_filtros_manuales and not df_bloqueado_hoy.empty:
+        df_filtrado = df_bloqueado_hoy.copy().reset_index(drop=True)
+        st.caption(
+            f"🔒 **Top {len(df_filtrado)} Oficial Bloqueado para hoy** — estos son exactamente los picks registrados "
+            "para Rendimiento (no cambian durante el día ni se agregan props durante los partidos)."
+        )
     else:
-        df_filtrado = seleccionar_top_props_diarios(
-            df_filtrado,
-            limite=TOP_N_PICKS,
-            excluir_mercados=(mercado_sel is None),
-        ).reset_index(drop=True)
+        df_filtrado = df_props.copy()
+        if partido_sel != "Todos los partidos":
+            df_filtrado = df_filtrado[df_filtrado["game"] == partido_sel]
+
+        if mercado_sel:
+            df_filtrado = df_filtrado[df_filtrado["market"] == mercado_sel]
+
+        if tipo_sel == "Solo OVER":
+            df_filtrado = df_filtrado[df_filtrado["pick_type"] == "OVER"]
+        elif tipo_sel == "Solo UNDER":
+            df_filtrado = df_filtrado[df_filtrado["pick_type"] == "UNDER"]
+
+        if busqueda_jugador.strip():
+            q = busqueda_jugador.strip().lower()
+            df_filtrado = df_filtrado[df_filtrado["player_name"].str.lower().str.contains(q)]
+
+        if (
+            sin_filtros_manuales
+            and "es_top5_oficial" in df_filtrado.columns
+            and df_filtrado["es_top5_oficial"].fillna(False).astype(bool).any()
+        ):
+            df_filtrado = df_filtrado[df_filtrado["es_top5_oficial"].fillna(False).astype(bool)].copy()
+            if "ranking_top_oficial" in df_filtrado.columns and df_filtrado["ranking_top_oficial"].notna().any():
+                df_filtrado["_rank_ord"] = pd.to_numeric(df_filtrado["ranking_top_oficial"], errors="coerce").fillna(999)
+                df_filtrado = df_filtrado.sort_values(by="_rank_ord", ascending=True).drop(columns=["_rank_ord"])
+                df_filtrado = df_filtrado.head(TOP_N_PICKS).reset_index(drop=True)
+            else:
+                df_filtrado = seleccionar_top_props_diarios(df_filtrado, limite=TOP_N_PICKS).reset_index(drop=True)
+        else:
+            df_filtrado = seleccionar_top_props_diarios(
+                df_filtrado,
+                limite=TOP_N_PICKS,
+                excluir_mercados=(mercado_sel is None),
+            ).reset_index(drop=True)
 
     # KPIs de la Selección Top 5
     kpi1, kpi2, kpi3, kpi4 = st.columns(4)
