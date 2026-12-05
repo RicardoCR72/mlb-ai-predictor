@@ -8,7 +8,7 @@
     "abbr_visita": "PHI",
     "fecha_cdmx": "2026-12-04",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "Draft Kings",
     "linea_spread": 1.5,
     "spread_detalles": "PHI -1.5",
@@ -157,7 +157,12 @@
         "detalle": "Margen Proyectado: +0.9 pts (Spread: +1.5)"
       }
     ],
-    "timestamp": "2026-12-04T15:24:27.226416-06:00"
+    "timestamp": "2026-12-04T15:24:27.226416-06:00",
+    "marcador_local": 107,
+    "marcador_visita": 98,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0,
+    "descripcion_estado": "Final"
   },
   {
     "id_evento": "401909451",
@@ -168,7 +173,7 @@
     "abbr_visita": "SAS",
     "fecha_cdmx": "2026-12-04",
     "hora_cdmx": "20:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 8.5,
     "spread_detalles": "SA -8.5",
@@ -315,6 +320,9 @@
         "detalle": "Margen Proyectado: -6.6 pts (Spread: +8.5)"
       }
     ],
-    "timestamp": "2026-12-04T15:24:27.233242-06:00"
+    "timestamp": "2026-12-04T15:24:27.233242-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 34,
+    "marcador_visita": 41
   }
 ]
