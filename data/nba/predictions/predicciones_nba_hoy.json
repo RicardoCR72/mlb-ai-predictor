@@ -8,7 +8,7 @@
     "abbr_visita": "BOS",
     "fecha_cdmx": "2026-12-05",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 5.5,
     "spread_detalles": "BOS -5.5",
@@ -121,9 +121,11 @@
       }
     ],
     "timestamp": "2026-12-05T15:10:17.346137-06:00",
-    "descripcion_estado": "In Progress",
+    "descripcion_estado": "Final",
     "marcador_local": 103,
-    "marcador_visita": 115
+    "marcador_visita": 117,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.926
   },
   {
     "id_evento": "401909453",
@@ -134,7 +136,7 @@
     "abbr_visita": "MEM",
     "fecha_cdmx": "2026-12-05",
     "hora_cdmx": "21:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_HALFTIME",
     "provider": "Draft Kings",
     "linea_spread": -3.5,
     "spread_detalles": "POR -3.5",
@@ -331,6 +333,9 @@
         "detalle": "Prob Calibrada: 49.6% vs Book: 39.6% (Edge: +10.0%, EV: +20.0%)"
       }
     ],
-    "timestamp": "2026-12-05T21:04:59.801765-06:00"
+    "timestamp": "2026-12-05T21:04:59.801765-06:00",
+    "descripcion_estado": "Halftime",
+    "marcador_local": 42,
+    "marcador_visita": 51
   }
 ]
