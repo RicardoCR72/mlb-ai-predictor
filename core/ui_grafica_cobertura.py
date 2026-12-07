@@ -294,13 +294,17 @@ def obtener_datos_cobertura(
                 col_stat = "rushing_yards" if any(w in m_check for w in ["rush", "carrer", "terr"]) else "receiving_yards"
                 unidad = "yds"
         elif any(w in m_check for w in ["rush", "carrer", "tierr", "terr", "acarreo"]):
-            col_stat = "rushing_yards"
-            unidad = "yds"
+            if any(w in m_check for w in ["td", "touchdown", "anotac"]):
+                col_stat = "rushing_tds"
+                unidad = "tds"
+            else:
+                col_stat = "rushing_yards"
+                unidad = "yds"
         elif any(w in m_check for w in ["recep", "atrap", "rec"]):
             col_stat = "receptions"
             unidad = "rec"
         elif any(w in m_check for w in ["pass", "pase", "lanzad"]):
-            if "td" in m_check:
+            if any(w in m_check for w in ["td", "touchdown", "anotac"]):
                 col_stat = "passing_tds"
                 unidad = "tds"
             else:
