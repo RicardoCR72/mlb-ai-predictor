@@ -133,6 +133,80 @@ def features_contexto(metricas):
     return columnas
 
 
+FEATURES_PASE_V2 = [
+    "team_fav_margin",
+    "team_implied_total",
+    "opp_implied_total",
+    "opp_allowed_ypa_3",
+    "opp_allowed_ypa_5",
+    "opp_allowed_ypa_8",
+    "opp_allowed_pass_td_rate_3",
+    "opp_allowed_pass_td_rate_5",
+    "opp_allowed_pass_td_rate_8",
+    "opp_sack_rate_3",
+    "opp_sack_rate_5",
+    "opp_sack_rate_8",
+    "team_ypa_3",
+    "team_ypa_5",
+    "team_ypa_8",
+    "pass_att_trend_3_vs_8",
+    "player_air_yards_per_att_5",
+    "player_yac_share_5",
+    "expected_pass_yards_matchup",
+    "script_x_attempts",
+    "outdoor_wind_risk",
+]
+
+
+def agregar_features_pase_v2(df: pd.DataFrame) -> pd.DataFrame:
+    """Agrega features derivadas de script de partido, matchup aéreo y clima exterior para QBs.
+
+    Se aplica de forma idéntica tanto en entrenamiento como en predicción semanal en vivo.
+    """
+    out = df.copy()
+    is_home = pd.to_numeric(out.get("is_home", 0), errors="coerce").fillna(0.0)
+    spread = pd.to_numeric(out.get("spread_line", 0.0), errors="coerce").fillna(0.0)
+    total = pd.to_numeric(out.get("total_line", 44.0), errors="coerce").fillna(44.0)
+
+    # spread_line > 0 = favorito local -> team_fav_margin < 0 = equipo underdog (lanza más)
+    team_fav_margin = np.where(is_home == 1, spread, -spread)
+    out["team_fav_margin"] = team_fav_margin
+    out["team_implied_total"] = (total + team_fav_margin) / 2.0
+    out["opp_implied_total"] = (total - team_fav_margin) / 2.0
+
+    for w in (3, 5, 8):
+        o_att = pd.to_numeric(out.get(f"opp_allowed_passing_attempts_avg_{w}", 33.0), errors="coerce").fillna(33.0).clip(lower=1.0)
+        o_yds = pd.to_numeric(out.get(f"opp_allowed_passing_yards_avg_{w}", 220.0), errors="coerce").fillna(220.0)
+        o_tds = pd.to_numeric(out.get(f"opp_allowed_passing_tds_avg_{w}", 1.4), errors="coerce").fillna(1.4)
+        o_sck = pd.to_numeric(out.get(f"opp_allowed_sacks_avg_{w}", 2.3), errors="coerce").fillna(2.3)
+        t_att = pd.to_numeric(out.get(f"team_passing_attempts_avg_{w}", 33.0), errors="coerce").fillna(33.0).clip(lower=1.0)
+        t_yds = pd.to_numeric(out.get(f"team_passing_yards_avg_{w}", 220.0), errors="coerce").fillna(220.0)
+        out[f"opp_allowed_ypa_{w}"] = (o_yds / o_att).clip(3.0, 12.0)
+        out[f"opp_allowed_pass_td_rate_{w}"] = (o_tds / o_att).clip(0.0, 0.20)
+        out[f"opp_sack_rate_{w}"] = (o_sck / (o_att + o_sck)).clip(0.0, 0.25)
+        out[f"team_ypa_{w}"] = (t_yds / t_att).clip(3.0, 12.0)
+
+    p_att3 = pd.to_numeric(out.get("player_passing_attempts_avg_3", 30.0), errors="coerce").fillna(30.0)
+    p_att5 = pd.to_numeric(out.get("player_passing_attempts_avg_5", 30.0), errors="coerce").fillna(30.0).clip(lower=1.0)
+    p_att8 = pd.to_numeric(out.get("player_passing_attempts_avg_8", 30.0), errors="coerce").fillna(30.0)
+    p_ypa5 = pd.to_numeric(out.get("player_passing_yards_per_attempt_5", 7.0), errors="coerce").fillna(7.0).clip(3.0, 12.0)
+    p_air5 = pd.to_numeric(out.get("player_passing_air_yards_avg_5", 200.0), errors="coerce").fillna(200.0)
+    p_yac5 = pd.to_numeric(out.get("player_passing_yards_after_catch_avg_5", 100.0), errors="coerce").fillna(100.0)
+    p_yds5 = pd.to_numeric(out.get("player_passing_yards_avg_5", 210.0), errors="coerce").fillna(210.0).clip(lower=1.0)
+
+    out["pass_att_trend_3_vs_8"] = p_att3 - p_att8
+    out["player_air_yards_per_att_5"] = (p_air5 / p_att5).clip(0.0, 20.0)
+    out["player_yac_share_5"] = (p_yac5 / p_yds5).clip(0.0, 1.0)
+    out["expected_pass_yards_matchup"] = p_att5 * ((p_ypa5 + out["opp_allowed_ypa_5"]) / 2.0)
+    out["script_x_attempts"] = (-out["team_fav_margin"]) * p_att5
+
+    roof_up = out.get("roof", pd.Series("", index=out.index)).astype(str).str.lower()
+    es_exterior = roof_up.isin(["outdoors", "open", ""]).astype(float)
+    wind = pd.to_numeric(out.get("wind", 0.0), errors="coerce").fillna(0.0).clip(lower=0.0)
+    out["outdoor_wind_risk"] = es_exterior * np.maximum(wind - 10.0, 0.0)
+    return out
+
+
 FEATURES_PASE = list(dict.fromkeys(
     FEATURES_COMUNES
     + features_rolling(METRICAS_PASE)
@@ -145,6 +219,7 @@ FEATURES_PASE = list(dict.fromkeys(
         "player_passing_td_rate_5",
         "player_interception_rate_5",
     ]
+    + FEATURES_PASE_V2
 ))
 
 FEATURES_CARRERA_V2 = [
@@ -278,6 +353,7 @@ def cargar_datasets():
         (pase["player_games_before"] >= 3)
         & (pase["player_passing_attempts_avg_5"] >= 10.0)
     ].copy()
+    pase = agregar_features_pase_v2(pase)
     carrera = carrera[
         (carrera["player_games_before"] >= 3)
         & (carrera["player_carries_avg_5"] >= 2.0)
@@ -338,11 +414,11 @@ def construir_pipeline(features_numericas, loss):
         }
     else:
         parametros = {
-            "learning_rate": 0.04,
+            "learning_rate": 0.03,
             "max_iter": 350,
-            "max_leaf_nodes": 23 if loss == "squared_error" else 15,
-            "min_samples_leaf": 40 if loss == "squared_error" else 60,
-            "l2_regularization": 3.0 if loss == "squared_error" else 5.0,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 50 if loss == "squared_error" else 60,
+            "l2_regularization": 6.0,
             "early_stopping": False,
             "random_state": 42,
         }

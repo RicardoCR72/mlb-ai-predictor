@@ -612,7 +612,8 @@ def construir_proyecciones(features, pase, carrera, touchdown):
     pred_yds = predecir_modelo(modelo_yardas, features)
     yardas["proyeccion"] = aplicar_inercia_volumen_elite(pred_yds, features, "receiving_yards")
 
-    from nfl.entrenar_props_pase_carrera import agregar_features_carrera_v2
+    from nfl.entrenar_props_pase_carrera import agregar_features_carrera_v2, agregar_features_pase_v2
+    pase = agregar_features_pase_v2(pase)
     carrera = agregar_features_carrera_v2(carrera)
 
     config = json.loads(RUTA_CALIBRACION_PC.read_text(encoding="utf-8"))

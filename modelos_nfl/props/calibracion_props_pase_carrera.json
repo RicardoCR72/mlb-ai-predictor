@@ -6,8 +6,8 @@
       "metodo_punto": "identidad",
       "pendiente": 1.0,
       "intercepto": 0.0,
-      "mae_2025_sin_correccion": 57.27254724150554,
-      "mae_2025_con_correccion_lineal": 58.29239064488257,
+      "mae_2025_sin_correccion": 56.24977173272134,
+      "mae_2025_con_correccion_lineal": 57.53497387179225,
       "probabilidad": "cdf_empirica_error_pred_menos_real_2024",
       "estratos_heterocedasticos": [],
       "n_residuos": 586
@@ -35,24 +35,24 @@
     "lineas": {
       "0.5": {
         "metodo": "poisson",
-        "intercepto": -0.8519518632143094,
-        "coeficiente": 1.4601805062427438,
-        "brier_2025_logistico": 0.17042404740280298,
-        "brier_2025_poisson": 0.16515705783449056
+        "intercepto": -0.9354874239910144,
+        "coeficiente": 1.519629385334104,
+        "brier_2025_logistico": 0.16754985910149486,
+        "brier_2025_poisson": 0.16265828535380955
       },
       "1.5": {
         "metodo": "poisson",
-        "intercepto": -1.7684274754280929,
-        "coeficiente": 1.0814981808728223,
-        "brier_2025_logistico": 0.21947810068143359,
-        "brier_2025_poisson": 0.21899731076852405
+        "intercepto": -1.94525128547749,
+        "coeficiente": 1.2100391962135826,
+        "brier_2025_logistico": 0.21696965140544203,
+        "brier_2025_poisson": 0.21622905334719705
       },
       "2.5": {
         "metodo": "poisson",
-        "intercepto": -4.226780744735868,
-        "coeficiente": 1.7760721912205617,
-        "brier_2025_logistico": 0.12983697675866931,
-        "brier_2025_poisson": 0.12884226800278556
+        "intercepto": -4.358933096862257,
+        "coeficiente": 1.8617124369865274,
+        "brier_2025_logistico": 0.1283499614639337,
+        "brier_2025_poisson": 0.12808344414809658
       }
     }
   },

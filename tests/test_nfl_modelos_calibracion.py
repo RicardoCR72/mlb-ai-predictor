@@ -248,3 +248,48 @@ def test_rushing_yards_v2_features_y_residuos_heterocedasticos():
     assert res_npz["rushing_yards__RB_50_PLUS"].std() > res_npz["rushing_yards__RB_25_50"].std() > res_npz["rushing_yards__RB_0_25"].std()
     assert res_npz["rushing_yards__RB_50_PLUS"].std() > res_npz["rushing_yards__QB_0_25"].std()
 
+
+def test_passing_v2_features_script_clima_y_matchup():
+    """Verifica features V2 de pase (script, implied total, matchup aéreo y riesgo de viento exterior)."""
+    from nfl.entrenar_props_pase_carrera import FEATURES_PASE_V2, agregar_features_pase_v2
+
+    df_in = pd.DataFrame([
+        {
+            "is_home": 0, "spread_line": 6.0, "total_line": 46.0, "roof": "outdoors", "wind": 18.0,
+            "player_passing_attempts_avg_3": 36.0, "player_passing_attempts_avg_5": 34.0, "player_passing_attempts_avg_8": 32.0,
+            "player_passing_yards_per_attempt_5": 7.5, "player_passing_air_yards_avg_5": 280.0,
+            "player_passing_yards_after_catch_avg_5": 110.0, "player_passing_yards_avg_5": 250.0,
+            "opp_allowed_passing_attempts_avg_3": 34.0, "opp_allowed_passing_attempts_avg_5": 34.0, "opp_allowed_passing_attempts_avg_8": 34.0,
+            "opp_allowed_passing_yards_avg_3": 240.0, "opp_allowed_passing_yards_avg_5": 238.0, "opp_allowed_passing_yards_avg_8": 235.0,
+            "opp_allowed_passing_tds_avg_3": 1.6, "opp_allowed_passing_tds_avg_5": 1.5, "opp_allowed_passing_tds_avg_8": 1.4,
+            "opp_allowed_sacks_avg_3": 2.5, "opp_allowed_sacks_avg_5": 2.5, "opp_allowed_sacks_avg_8": 2.5,
+            "team_passing_attempts_avg_3": 35.0, "team_passing_attempts_avg_5": 34.0, "team_passing_attempts_avg_8": 33.0,
+            "team_passing_yards_avg_3": 250.0, "team_passing_yards_avg_5": 245.0, "team_passing_yards_avg_8": 240.0,
+        },
+        {
+            "is_home": 1, "spread_line": 6.0, "total_line": 46.0, "roof": "dome", "wind": 20.0,
+            "player_passing_attempts_avg_3": 30.0, "player_passing_attempts_avg_5": 30.0, "player_passing_attempts_avg_8": 30.0,
+            "player_passing_yards_per_attempt_5": 7.0, "player_passing_air_yards_avg_5": 210.0,
+            "player_passing_yards_after_catch_avg_5": 100.0, "player_passing_yards_avg_5": 210.0,
+            "opp_allowed_passing_attempts_avg_3": 33.0, "opp_allowed_passing_attempts_avg_5": 33.0, "opp_allowed_passing_attempts_avg_8": 33.0,
+            "opp_allowed_passing_yards_avg_3": 220.0, "opp_allowed_passing_yards_avg_5": 220.0, "opp_allowed_passing_yards_avg_8": 220.0,
+            "opp_allowed_passing_tds_avg_3": 1.3, "opp_allowed_passing_tds_avg_5": 1.3, "opp_allowed_passing_tds_avg_8": 1.3,
+            "opp_allowed_sacks_avg_3": 2.0, "opp_allowed_sacks_avg_5": 2.0, "opp_allowed_sacks_avg_8": 2.0,
+            "team_passing_attempts_avg_3": 30.0, "team_passing_attempts_avg_5": 30.0, "team_passing_attempts_avg_8": 30.0,
+            "team_passing_yards_avg_3": 210.0, "team_passing_yards_avg_5": 210.0, "team_passing_yards_avg_8": 210.0,
+        },
+    ])
+    df_out = agregar_features_pase_v2(df_in)
+    for col in FEATURES_PASE_V2:
+        assert col in df_out.columns
+        assert df_out[col].notna().all()
+
+    # Visitante underdog por -6 en estadio abierto con viento 18 mph -> outdoor_wind_risk = 8.0, script_x_attempts > 0
+    assert np.isclose(df_out.iloc[0]["team_fav_margin"], -6.0)
+    assert np.isclose(df_out.iloc[0]["team_implied_total"], 20.0)
+    assert np.isclose(df_out.iloc[0]["outdoor_wind_risk"], 8.0)
+    assert df_out.iloc[0]["script_x_attempts"] > 0.0
+    # Local en domo -> outdoor_wind_risk debe ser 0.0 aunque wind tenga valor
+    assert np.isclose(df_out.iloc[1]["outdoor_wind_risk"], 0.0)
+
+
