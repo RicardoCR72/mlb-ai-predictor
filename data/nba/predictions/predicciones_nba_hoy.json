@@ -897,7 +897,7 @@
     "abbr_visita": "SAC",
     "fecha_cdmx": "2026-12-06",
     "hora_cdmx": "20:00",
-    "estado": "STATUS_HALFTIME",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -14.5,
     "spread_detalles": "DEN -14.5",
@@ -972,8 +972,10 @@
     "confianza": "NEUTRAL",
     "candidatos": [],
     "timestamp": "2026-12-06T15:07:45.898858-06:00",
-    "descripcion_estado": "Halftime",
-    "marcador_local": 58,
-    "marcador_visita": 38
+    "descripcion_estado": "Final",
+    "marcador_local": 115,
+    "marcador_visita": 102,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.108
   }
 ]
