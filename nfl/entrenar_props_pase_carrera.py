@@ -104,7 +104,7 @@ OBJETIVOS = {
         "dataset": "carrera",
         "archivo": "props_rushing_yards.joblib",
         "baseline": "player_rushing_yards_avg_5",
-        "loss": "squared_error",
+        "loss": "absolute_error",
     },
     "rushing_tds": {
         "dataset": "carrera",
@@ -147,6 +147,88 @@ FEATURES_PASE = list(dict.fromkeys(
     ]
 ))
 
+FEATURES_CARRERA_V2 = [
+    "team_fav_margin",
+    "team_implied_total",
+    "opp_implied_total",
+    "player_carry_share_3",
+    "player_carry_share_5",
+    "player_carry_share_8",
+    "team_ypc_3",
+    "team_ypc_5",
+    "team_ypc_8",
+    "opp_allowed_ypc_3",
+    "opp_allowed_ypc_5",
+    "opp_allowed_ypc_8",
+    "carry_trend_3_vs_8",
+    "carry_trend_3_vs_season",
+    "expected_rush_yards_decomp",
+    "expected_rush_yards_matchup",
+    "script_x_carry_share",
+    "es_qb",
+    "es_rb",
+]
+
+
+def agregar_features_carrera_v2(df: pd.DataFrame) -> pd.DataFrame:
+    """Agrega features derivadas de volumen (carry share), script de partido y matchup terrestre.
+
+    Se aplica de forma idéntica tanto en entrenamiento como en predicción semanal en vivo.
+    """
+    out = df.copy()
+    is_home = pd.to_numeric(out.get("is_home", 0), errors="coerce").fillna(0.0)
+    spread = pd.to_numeric(out.get("spread_line", 0.0), errors="coerce").fillna(0.0)
+    total = pd.to_numeric(out.get("total_line", 44.0), errors="coerce").fillna(44.0)
+
+    # En nflverse spread_line > 0 significa favorito el local -> team_fav_margin > 0 = equipo favorito
+    team_fav_margin = np.where(is_home == 1, spread, -spread)
+    out["team_fav_margin"] = team_fav_margin
+    out["team_implied_total"] = (total + team_fav_margin) / 2.0
+    out["opp_implied_total"] = (total - team_fav_margin) / 2.0
+
+    for w in (3, 5, 8):
+        p_car = pd.to_numeric(out.get(f"player_carries_avg_{w}", 0.0), errors="coerce").fillna(0.0)
+        t_car = pd.to_numeric(out.get(f"team_carries_avg_{w}", 25.0), errors="coerce").fillna(25.0).clip(lower=1.0)
+        o_car = pd.to_numeric(out.get(f"opp_allowed_carries_avg_{w}", 25.0), errors="coerce").fillna(25.0).clip(lower=1.0)
+        t_yds = pd.to_numeric(out.get(f"team_rushing_yards_avg_{w}", 100.0), errors="coerce").fillna(100.0)
+        o_yds = pd.to_numeric(out.get(f"opp_allowed_rushing_yards_avg_{w}", 100.0), errors="coerce").fillna(100.0)
+        out[f"player_carry_share_{w}"] = (p_car / t_car).clip(0.0, 1.0)
+        out[f"team_ypc_{w}"] = (t_yds / t_car).clip(0.0, 10.0)
+        out[f"opp_allowed_ypc_{w}"] = (o_yds / o_car).clip(0.0, 10.0)
+
+    ypc_5 = pd.to_numeric(out.get("player_rushing_yards_per_carry_5", 4.0), errors="coerce").fillna(4.0).clip(0.0, 12.0)
+    car_3 = pd.to_numeric(out.get("player_carries_avg_3", 0.0), errors="coerce").fillna(0.0)
+    car_5 = pd.to_numeric(out.get("player_carries_avg_5", 0.0), errors="coerce").fillna(0.0)
+    car_8 = pd.to_numeric(out.get("player_carries_avg_8", 0.0), errors="coerce").fillna(0.0)
+    car_sea = pd.to_numeric(out.get("player_carries_avg_season", car_5), errors="coerce").fillna(car_5)
+
+    out["carry_trend_3_vs_8"] = car_3 - car_8
+    out["carry_trend_3_vs_season"] = car_3 - car_sea
+    out["expected_rush_yards_decomp"] = car_5 * ypc_5
+    opp_car_5 = pd.to_numeric(out.get("opp_allowed_carries_avg_5", 25.0), errors="coerce").fillna(25.0)
+    out["expected_rush_yards_matchup"] = (
+        out["player_carry_share_5"] * opp_car_5 * ((ypc_5 + out["opp_allowed_ypc_5"]) / 2.0)
+    )
+    out["script_x_carry_share"] = out["team_fav_margin"] * out["player_carry_share_5"]
+    pos_up = out.get("position", pd.Series("", index=out.index)).astype(str).str.upper()
+    out["es_qb"] = (pos_up == "QB").astype(int)
+    out["es_rb"] = (pos_up == "RB").astype(int)
+    return out
+
+
+def estrato_rushing_yards(position: object, prediccion: float) -> str:
+    """Devuelve el estrato heterocedástico (posición + rango de proyección) para calibrar probabilidades."""
+    pos_up = str(position or "").strip().upper()
+    pred_val = float(prediccion or 0.0)
+    if pos_up == "RB":
+        if pred_val < 25.0:
+            return "RB_0_25"
+        if pred_val < 50.0:
+            return "RB_25_50"
+        return "RB_50_PLUS"
+    return "QB_0_25" if pred_val < 25.0 else "QB_25_PLUS"
+
+
 FEATURES_CARRERA = list(dict.fromkeys(
     FEATURES_COMUNES
     + features_rolling(METRICAS_CARRERA)
@@ -157,6 +239,7 @@ FEATURES_CARRERA = list(dict.fromkeys(
         "player_rushing_yards_per_carry_5",
         "player_rushing_td_rate_5",
     ]
+    + FEATURES_CARRERA_V2
 ))
 
 FEATURES_LESIONES = [
@@ -199,6 +282,7 @@ def cargar_datasets():
         (carrera["player_games_before"] >= 3)
         & (carrera["player_carries_avg_5"] >= 2.0)
     ].copy()
+    carrera = agregar_features_carrera_v2(carrera)
 
     orden = ["season", "week", "gameday", "game_id", "player_id"]
     return {
@@ -242,15 +326,26 @@ def construir_pipeline(features_numericas, loss):
         remainder="drop",
     )
 
-    parametros = {
-        "learning_rate": 0.04,
-        "max_iter": 350,
-        "max_leaf_nodes": 23 if loss == "squared_error" else 15,
-        "min_samples_leaf": 40 if loss == "squared_error" else 60,
-        "l2_regularization": 3.0 if loss == "squared_error" else 5.0,
-        "early_stopping": False,
-        "random_state": 42,
-    }
+    if loss == "absolute_error":
+        parametros = {
+            "learning_rate": 0.03,
+            "max_iter": 400,
+            "max_leaf_nodes": 20,
+            "min_samples_leaf": 50,
+            "l2_regularization": 5.0,
+            "early_stopping": False,
+            "random_state": 42,
+        }
+    else:
+        parametros = {
+            "learning_rate": 0.04,
+            "max_iter": 350,
+            "max_leaf_nodes": 23 if loss == "squared_error" else 15,
+            "min_samples_leaf": 40 if loss == "squared_error" else 60,
+            "l2_regularization": 3.0 if loss == "squared_error" else 5.0,
+            "early_stopping": False,
+            "random_state": 42,
+        }
     modelo = HistGradientBoostingRegressor(loss=loss, **parametros)
     return Pipeline(
         steps=[

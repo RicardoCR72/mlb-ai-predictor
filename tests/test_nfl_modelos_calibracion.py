@@ -196,3 +196,55 @@ def test_epa_rolling_sin_fuga_entre_temporadas_y_defensivo():
     first_games = df_sorted.groupby(["team", "season"], as_index=False).nth(0)
     assert first_games["roll_pass_epa_8"].isna().all()
     assert first_games["roll_def_pass_epa_8"].isna().all()
+
+
+def test_rushing_yards_v2_features_y_residuos_heterocedasticos():
+    """Verifica features V2 de carrera (script, carry_share) y estratos heterocedásticos calibrados."""
+    from nfl.entrenar_props_pase_carrera import (
+        FEATURES_CARRERA_V2,
+        agregar_features_carrera_v2,
+        estrato_rushing_yards,
+    )
+
+    df_in = pd.DataFrame([
+        {
+            "position": "RB", "is_home": 1, "spread_line": 7.0, "total_line": 48.0,
+            "player_carries_avg_3": 18.0, "player_carries_avg_5": 16.0, "player_carries_avg_8": 14.0,
+            "player_carries_avg_season": 15.0, "player_rushing_yards_per_carry_5": 4.8,
+            "team_carries_avg_3": 28.0, "team_carries_avg_5": 27.0, "team_carries_avg_8": 26.0,
+            "team_rushing_yards_avg_3": 130.0, "team_rushing_yards_avg_5": 125.0, "team_rushing_yards_avg_8": 120.0,
+            "opp_allowed_carries_avg_3": 26.0, "opp_allowed_carries_avg_5": 25.0, "opp_allowed_carries_avg_8": 25.0,
+            "opp_allowed_rushing_yards_avg_3": 120.0, "opp_allowed_rushing_yards_avg_5": 115.0, "opp_allowed_rushing_yards_avg_8": 110.0,
+        },
+        {
+            "position": "QB", "is_home": 0, "spread_line": 7.0, "total_line": 48.0,
+            "player_carries_avg_3": 5.0, "player_carries_avg_5": 5.0, "player_carries_avg_8": 5.0,
+            "player_carries_avg_season": 5.0, "player_rushing_yards_per_carry_5": 5.2,
+            "team_carries_avg_3": 25.0, "team_carries_avg_5": 25.0, "team_carries_avg_8": 25.0,
+            "team_rushing_yards_avg_3": 110.0, "team_rushing_yards_avg_5": 110.0, "team_rushing_yards_avg_8": 110.0,
+            "opp_allowed_carries_avg_3": 24.0, "opp_allowed_carries_avg_5": 24.0, "opp_allowed_carries_avg_8": 24.0,
+            "opp_allowed_rushing_yards_avg_3": 100.0, "opp_allowed_rushing_yards_avg_5": 100.0, "opp_allowed_rushing_yards_avg_8": 100.0,
+        },
+    ])
+    df_out = agregar_features_carrera_v2(df_in)
+    for col in FEATURES_CARRERA_V2:
+        assert col in df_out.columns
+        assert df_out[col].notna().all()
+
+    # Local favorito por +7 -> team_fav_margin = +7, implied_total = 27.5; visitante -> -7, implied = 20.5
+    assert np.isclose(df_out.iloc[0]["team_fav_margin"], 7.0)
+    assert np.isclose(df_out.iloc[0]["team_implied_total"], 27.5)
+    assert np.isclose(df_out.iloc[1]["team_fav_margin"], -7.0)
+    assert np.isclose(df_out.iloc[1]["team_implied_total"], 20.5)
+    assert estrato_rushing_yards("RB", 65.0) == "RB_50_PLUS"
+    assert estrato_rushing_yards("QB", 18.0) == "QB_0_25"
+
+    # Verificar que los residuos heterocedásticos existen y respetan varianza creciente
+    res_npz = np.load(RAIZ / "modelos_nfl" / "props" / "residuos_props_pase_carrera.npz")
+    for est in ("RB_0_25", "RB_25_50", "RB_50_PLUS", "QB_0_25", "QB_25_PLUS"):
+        key = f"rushing_yards__{est}"
+        assert key in res_npz.files
+        assert len(res_npz[key]) >= 50
+    assert res_npz["rushing_yards__RB_50_PLUS"].std() > res_npz["rushing_yards__RB_25_50"].std() > res_npz["rushing_yards__RB_0_25"].std()
+    assert res_npz["rushing_yards__RB_50_PLUS"].std() > res_npz["rushing_yards__QB_0_25"].std()
+

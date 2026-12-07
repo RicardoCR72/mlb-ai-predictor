@@ -9,16 +9,24 @@
       "mae_2025_sin_correccion": 57.27254724150554,
       "mae_2025_con_correccion_lineal": 58.29239064488257,
       "probabilidad": "cdf_empirica_error_pred_menos_real_2024",
+      "estratos_heterocedasticos": [],
       "n_residuos": 586
     },
     "rushing_yards": {
-      "variante": "control",
+      "variante": "lesiones",
       "metodo_punto": "identidad",
       "pendiente": 1.0,
       "intercepto": 0.0,
-      "mae_2025_sin_correccion": 19.71715251236538,
-      "mae_2025_con_correccion_lineal": 19.778396371689524,
-      "probabilidad": "cdf_empirica_error_pred_menos_real_2024",
+      "mae_2025_sin_correccion": 19.06006491425571,
+      "mae_2025_con_correccion_lineal": 19.702544802870015,
+      "probabilidad": "cdf_empirica_heterocedastica_pos_rango_2024",
+      "estratos_heterocedasticos": [
+        "QB_0_25",
+        "QB_25_PLUS",
+        "RB_0_25",
+        "RB_25_50",
+        "RB_50_PLUS"
+      ],
       "n_residuos": 1694
     }
   },

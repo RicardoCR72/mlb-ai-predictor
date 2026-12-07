@@ -139,6 +139,20 @@ def calibrar_yardas(pred, meta, objetivo):
 
     pred_ajuste = np.maximum(aplicar(ajuste["prediccion"]), 0.0)
     residuos = pred_ajuste - ajuste[objetivo].to_numpy()
+    residuos_extra = {}
+    estratos_guardados = []
+    if objetivo == "rushing_yards" and "position" in ajuste.columns:
+        from nfl.entrenar_props_pase_carrera import estrato_rushing_yards
+        estratos = [
+            estrato_rushing_yards(pos, pv)
+            for pos, pv in zip(ajuste["position"], pred_ajuste)
+        ]
+        for est in sorted(set(estratos)):
+            mascara = np.array([e == est for e in estratos])
+            if mascara.sum() >= 50:
+                residuos_extra[f"{objetivo}__{est}"] = residuos[mascara].astype(float)
+                estratos_guardados.append(est)
+
     configuracion = {
         "variante": variante,
         "metodo_punto": metodo,
@@ -146,10 +160,15 @@ def calibrar_yardas(pred, meta, objetivo):
         "intercepto": intercepto,
         "mae_2025_sin_correccion": mae_raw_2025,
         "mae_2025_con_correccion_lineal": mae_cal_2025,
-        "probabilidad": "cdf_empirica_error_pred_menos_real_2024",
+        "probabilidad": (
+            "cdf_empirica_heterocedastica_pos_rango_2024"
+            if estratos_guardados
+            else "cdf_empirica_error_pred_menos_real_2024"
+        ),
+        "estratos_heterocedasticos": estratos_guardados,
         "n_residuos": int(len(residuos)),
     }
-    return configuracion, residuos.astype(float), metricas
+    return configuracion, residuos.astype(float), residuos_extra, metricas
 
 
 def probabilidad_poisson(mu, linea):
@@ -275,9 +294,10 @@ def main():
     print("CALIBRACION DE YARDAS")
     print("=" * 76)
     for objetivo in OBJETIVOS_YARDAS:
-        config, errores, resultados = calibrar_yardas(pred, meta, objetivo)
+        config, errores, errores_extra, resultados = calibrar_yardas(pred, meta, objetivo)
         configuracion["yardas"][objetivo] = config
         residuos[objetivo] = errores
+        residuos.update(errores_extra)
         metricas.extend(resultados)
 
     print("\n" + "=" * 76)

@@ -612,6 +612,9 @@ def construir_proyecciones(features, pase, carrera, touchdown):
     pred_yds = predecir_modelo(modelo_yardas, features)
     yardas["proyeccion"] = aplicar_inercia_volumen_elite(pred_yds, features, "receiving_yards")
 
+    from nfl.entrenar_props_pase_carrera import agregar_features_carrera_v2
+    carrera = agregar_features_carrera_v2(carrera)
+
     config = json.loads(RUTA_CALIBRACION_PC.read_text(encoding="utf-8"))
     adicionales = []
     modelos = [
@@ -740,7 +743,19 @@ def agregar_lineas_y_probabilidades(proyecciones, lineas):
             seleccion = "OVER" if probabilidad >= 0.50 else "UNDER"
             edge = edge_calibrado
 
-        elif fila.tipo_prop in {"passing_yards", "rushing_yards"}:
+        elif fila.tipo_prop == "rushing_yards":
+            from nfl.entrenar_props_pase_carrera import estrato_rushing_yards
+            clave_est = f"rushing_yards__{estrato_rushing_yards(getattr(fila, 'position', ''), proy_cruda)}"
+            if clave_est in residuos_pc and len(residuos_pc[clave_est]) >= 50:
+                residuos = np.asarray(residuos_pc[clave_est], dtype=float)
+            else:
+                residuos = np.asarray(residuos_pc["rushing_yards"], dtype=float)
+            prob_raw = float(np.mean(residuos < diff_cruda))
+            probabilidad = float(np.clip(prob_raw, 0.05, 0.95))
+            seleccion = "OVER" if probabilidad >= 0.50 else "UNDER"
+            edge = edge_calibrado
+
+        elif fila.tipo_prop == "passing_yards":
             residuos = np.asarray(residuos_pc[fila.tipo_prop], dtype=float)
             prob_raw = float(np.mean(residuos < diff_cruda))
             probabilidad = float(np.clip(prob_raw, 0.05, 0.95))
