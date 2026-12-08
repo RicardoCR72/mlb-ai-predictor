@@ -8,7 +8,7 @@
     "abbr_visita": "MIA",
     "fecha_cdmx": "2026-12-07",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "Draft Kings",
     "linea_spread": -1.5,
     "spread_detalles": "IND -1.5",
@@ -108,7 +108,12 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +1.2 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-07T11:22:51.659654-06:00"
+    "timestamp": "2026-12-07T11:22:51.659654-06:00",
+    "descripcion_estado": "Final",
+    "marcador_local": 138,
+    "marcador_visita": 110,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.8
   },
   {
     "id_evento": "401937104",
@@ -119,7 +124,7 @@
     "abbr_visita": "CHA",
     "fecha_cdmx": "2026-12-07",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -6.5,
     "spread_detalles": "TOR -6.5",
@@ -244,7 +249,10 @@
         "detalle": "Margen Proyectado: +8.4 pts (Spread: -6.5)"
       }
     ],
-    "timestamp": "2026-12-07T11:22:51.664672-06:00"
+    "timestamp": "2026-12-07T11:22:51.664672-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 96,
+    "marcador_visita": 93
   },
   {
     "id_evento": "401937105",
@@ -255,7 +263,7 @@
     "abbr_visita": "BKN",
     "fecha_cdmx": "2026-12-07",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_END_PERIOD",
     "provider": "DraftKings",
     "linea_spread": -3.5,
     "spread_detalles": "CHI -3.5",
@@ -366,7 +374,10 @@
         "detalle": "Proyección Calibrada: 230.1 pts vs línea 228.5 (Edge: +6.3%, EV: +12.0%)"
       }
     ],
-    "timestamp": "2026-12-07T11:22:51.669608-06:00"
+    "timestamp": "2026-12-07T11:22:51.669608-06:00",
+    "descripcion_estado": "End of Period",
+    "marcador_local": 67,
+    "marcador_visita": 98
   },
   {
     "id_evento": "401937106",
@@ -377,7 +388,7 @@
     "abbr_visita": "GSW",
     "fecha_cdmx": "2026-12-07",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 2.5,
     "spread_detalles": "GS -2.5",
@@ -514,6 +525,9 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -1.8 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-07T11:22:51.674534-06:00"
+    "timestamp": "2026-12-07T11:22:51.674534-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 65,
+    "marcador_visita": 69
   }
 ]
