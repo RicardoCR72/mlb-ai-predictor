@@ -8,7 +8,7 @@
     "abbr_visita": "BOS",
     "fecha_cdmx": "2026-12-08",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "Draft Kings",
     "linea_spread": 5.5,
     "spread_detalles": "BOS -5.5",
@@ -118,7 +118,12 @@
         "detalle": "Proyección Calibrada: 219.7 pts vs línea 217.5 (Edge: +11.0%, EV: +21.3%)"
       }
     ],
-    "timestamp": "2026-12-08T17:56:23.259414-06:00"
+    "timestamp": "2026-12-08T17:56:23.259414-06:00",
+    "marcador_local": 97,
+    "marcador_visita": 111,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0,
+    "descripcion_estado": "Final"
   },
   {
     "id_evento": "401937080",
@@ -129,7 +134,7 @@
     "abbr_visita": "SAS",
     "fecha_cdmx": "2026-12-08",
     "hora_cdmx": "20:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 9.5,
     "spread_detalles": "SA -9.5",
@@ -312,6 +317,11 @@
         "detalle": "Prob Calibrada: 39.4% vs Book: 23.3% (Edge: +16.1%, EV: +62.3%)"
       }
     ],
-    "timestamp": "2026-12-08T17:56:23.265594-06:00"
+    "timestamp": "2026-12-08T17:56:23.265594-06:00",
+    "marcador_local": 91,
+    "marcador_visita": 109,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0,
+    "descripcion_estado": "Final"
   }
 ]
