@@ -87,11 +87,11 @@
     "pick_mercado": "Totales (OVER)",
     "pick_seleccion": "OVER 208.5",
     "pick_probabilidad": 0.6505,
-    "pick_edge": 0.1358,
-    "pick_ev": 0.2639,
-    "pick_cuota": "-106",
-    "pick_cuota_dec": 1.943,
-    "pick_detalle": "Proyección Calibrada: 211.1 pts vs línea 208.5 (Edge: +13.6%, EV: +26.4%)",
+    "pick_edge": 0.1382,
+    "pick_ev": 0.2698,
+    "pick_cuota": "-105",
+    "pick_cuota_dec": 1.952,
+    "pick_detalle": "Proyección Calibrada: 211.1 pts vs línea 208.5 (Edge: +13.8%, EV: +27.0%)",
     "confianza": "ALTA",
     "candidatos": [
       {
@@ -99,12 +99,12 @@
         "seleccion": "OVER 208.5",
         "probabilidad": 0.6505,
         "probabilidad_cruda": 0.6561,
-        "edge": 0.1358,
-        "ev": 0.2639,
-        "cuota": "-106",
-        "cuota_dec": 1.943,
+        "edge": 0.1382,
+        "ev": 0.2698,
+        "cuota": "-105",
+        "cuota_dec": 1.952,
         "confianza": "ALTA",
-        "detalle": "Proyección Calibrada: 211.1 pts vs línea 208.5 (Edge: +13.6%, EV: +26.4%)"
+        "detalle": "Proyección Calibrada: 211.1 pts vs línea 208.5 (Edge: +13.8%, EV: +27.0%)"
       },
       {
         "mercado": "Moneyline",
@@ -119,7 +119,7 @@
         "detalle": "Prob Calibrada: 71.0% vs Book: 63.7% (Edge: +7.3%, EV: +7.1%)"
       }
     ],
-    "timestamp": "2026-12-09T21:58:35.466984-06:00"
+    "timestamp": "2026-12-10T04:15:08.490829-06:00"
   },
   {
     "id_evento": "401937108",
@@ -134,7 +134,7 @@
     "provider": "DraftKings",
     "linea_spread": -7.5,
     "spread_detalles": "ORL -7.5",
-    "linea_total": 220.5,
+    "linea_total": 221.5,
     "ml_local": "-344",
     "ml_visita": "+276",
     "ml_local_dec": 1.291,
@@ -146,10 +146,10 @@
     "prob_visita_win_cruda": 0.3546,
     "prob_cover_home": 0.3856,
     "prob_cover_away": 0.6144,
-    "total_proyectado": 221.8,
-    "prob_over": 0.5776,
-    "prob_under": 0.4224,
-    "edge_puntos_total": 1.3,
+    "total_proyectado": 222.4,
+    "prob_over": 0.5566,
+    "prob_under": 0.4434,
+    "edge_puntos_total": 0.9,
     "candado_lesion": false,
     "alertas_lesiones": [
       "🚨 Paolo Banchero (ORL) CONFIRMADO OUT (-4.2 pts)"
@@ -255,18 +255,6 @@
         "detalle": "Margen Proyectado Visita: -4.0 pts (Spread: +7.5)"
       },
       {
-        "mercado": "Totales (OVER)",
-        "seleccion": "OVER 220.5",
-        "probabilidad": 0.5747,
-        "probabilidad_cruda": 0.5776,
-        "edge": 0.0399,
-        "ev": 0.0747,
-        "cuota": "-115",
-        "cuota_dec": 1.87,
-        "confianza": "MEDIA",
-        "detalle": "Proyección Calibrada: 221.8 pts vs línea 220.5 (Edge: +4.0%, EV: +7.5%)"
-      },
-      {
         "mercado": "Moneyline",
         "seleccion": "Chicago Bulls ML",
         "probabilidad": 0.3599,
@@ -279,7 +267,7 @@
         "detalle": "Prob Calibrada: 36.0% vs Book: 25.6% (Edge: +10.4%, EV: +35.3%)"
       }
     ],
-    "timestamp": "2026-12-09T21:58:35.472075-06:00"
+    "timestamp": "2026-12-10T04:15:08.498137-06:00"
   },
   {
     "id_evento": "401937109",
@@ -292,20 +280,20 @@
     "hora_cdmx": "18:00",
     "estado": "STATUS_SCHEDULED",
     "provider": "DraftKings",
-    "linea_spread": 5.5,
-    "spread_detalles": "IND -5.5",
+    "linea_spread": 4.5,
+    "spread_detalles": "IND -4.5",
     "linea_total": 232.5,
-    "ml_local": "+171",
-    "ml_visita": "-205",
-    "ml_local_dec": 2.71,
-    "ml_visita_dec": 1.488,
-    "margen_local_esperado": -2.66,
-    "prob_local_win": 0.4064,
-    "prob_visita_win": 0.5936,
-    "prob_local_win_cruda": 0.4027,
-    "prob_visita_win_cruda": 0.5973,
-    "prob_cover_home": 0.595,
-    "prob_cover_away": 0.405,
+    "ml_local": "+164",
+    "ml_visita": "-197",
+    "ml_local_dec": 2.64,
+    "ml_visita_dec": 1.508,
+    "margen_local_esperado": -2.16,
+    "prob_local_win": 0.4236,
+    "prob_visita_win": 0.5764,
+    "prob_local_win_cruda": 0.4206,
+    "prob_visita_win_cruda": 0.5794,
+    "prob_cover_home": 0.5788,
+    "prob_cover_away": 0.4212,
     "total_proyectado": 231.5,
     "prob_over": 0.4394,
     "prob_under": 0.5606,
@@ -403,41 +391,41 @@
       }
     ],
     "pick_mercado": "Spread",
-    "pick_seleccion": "Washington Wizards +5.5",
-    "pick_probabilidad": 0.595,
-    "pick_edge": 0.0712,
-    "pick_ev": 0.1359,
-    "pick_cuota": "-110",
-    "pick_cuota_dec": 1.909,
-    "pick_detalle": "Margen Proyectado: -2.7 pts (Spread: +5.5)",
+    "pick_seleccion": "Washington Wizards +4.5",
+    "pick_probabilidad": 0.5788,
+    "pick_edge": 0.0665,
+    "pick_ev": 0.1298,
+    "pick_cuota": "-105",
+    "pick_cuota_dec": 1.952,
+    "pick_detalle": "Margen Proyectado: -2.2 pts (Spread: +4.5)",
     "confianza": "ALTA",
     "candidatos": [
       {
         "mercado": "Spread",
-        "seleccion": "Washington Wizards +5.5",
-        "probabilidad": 0.595,
-        "probabilidad_cruda": 0.5987,
-        "edge": 0.0712,
-        "ev": 0.1359,
-        "cuota": "-110",
-        "cuota_dec": 1.909,
+        "seleccion": "Washington Wizards +4.5",
+        "probabilidad": 0.5788,
+        "probabilidad_cruda": 0.5819,
+        "edge": 0.0665,
+        "ev": 0.1298,
+        "cuota": "-105",
+        "cuota_dec": 1.952,
         "confianza": "ALTA",
-        "detalle": "Margen Proyectado: -2.7 pts (Spread: +5.5)"
+        "detalle": "Margen Proyectado: -2.2 pts (Spread: +4.5)"
       },
       {
         "mercado": "Moneyline",
         "seleccion": "Washington Wizards ML",
-        "probabilidad": 0.4064,
-        "probabilidad_cruda": 0.4027,
-        "edge": 0.0519,
-        "ev": 0.1013,
-        "cuota": "+171",
-        "cuota_dec": 2.71,
+        "probabilidad": 0.4236,
+        "probabilidad_cruda": 0.4206,
+        "edge": 0.06,
+        "ev": 0.1183,
+        "cuota": "+164",
+        "cuota_dec": 2.64,
         "confianza": "MEDIA",
-        "detalle": "Prob Calibrada: 40.6% vs Book: 35.4% (Edge: +5.2%, EV: +10.1%)"
+        "detalle": "Prob Calibrada: 42.4% vs Book: 36.4% (Edge: +6.0%, EV: +11.8%)"
       }
     ],
-    "timestamp": "2026-12-09T21:58:35.476966-06:00"
+    "timestamp": "2026-12-10T04:15:08.505332-06:00"
   },
   {
     "id_evento": "401938680",
@@ -452,7 +440,7 @@
     "provider": "DraftKings",
     "linea_spread": -5.5,
     "spread_detalles": "PHI -5.5",
-    "linea_total": 215.5,
+    "linea_total": 213.5,
     "ml_local": "-205",
     "ml_visita": "+171",
     "ml_local_dec": 1.488,
@@ -464,10 +452,10 @@
     "prob_visita_win_cruda": 0.4075,
     "prob_cover_home": 0.4008,
     "prob_cover_away": 0.5992,
-    "total_proyectado": 217.6,
-    "prob_over": 0.6277,
-    "prob_under": 0.3723,
-    "edge_puntos_total": 2.1,
+    "total_proyectado": 216.3,
+    "prob_over": 0.6674,
+    "prob_under": 0.3326,
+    "edge_puntos_total": 2.8,
     "candado_lesion": false,
     "alertas_lesiones": [
       "🚨 Cade Cunningham (DET) CONFIRMADO OUT (-3.6 pts)",
@@ -588,37 +576,37 @@
       }
     ],
     "pick_mercado": "Totales (OVER)",
-    "pick_seleccion": "OVER 215.5",
-    "pick_probabilidad": 0.623,
-    "pick_edge": 0.1038,
-    "pick_ev": 0.1999,
-    "pick_cuota": "-108",
-    "pick_cuota_dec": 1.926,
-    "pick_detalle": "Proyección Calibrada: 217.6 pts vs línea 215.5 (Edge: +10.4%, EV: +20.0%)",
+    "pick_seleccion": "OVER 213.5",
+    "pick_probabilidad": 0.6614,
+    "pick_edge": 0.1286,
+    "pick_ev": 0.2414,
+    "pick_cuota": "-114",
+    "pick_cuota_dec": 1.877,
+    "pick_detalle": "Proyección Calibrada: 216.3 pts vs línea 213.5 (Edge: +12.9%, EV: +24.1%)",
     "confianza": "ALTA",
     "candidatos": [
       {
         "mercado": "Totales (OVER)",
-        "seleccion": "OVER 215.5",
-        "probabilidad": 0.623,
-        "probabilidad_cruda": 0.6277,
-        "edge": 0.1038,
-        "ev": 0.1999,
-        "cuota": "-108",
-        "cuota_dec": 1.926,
+        "seleccion": "OVER 213.5",
+        "probabilidad": 0.6614,
+        "probabilidad_cruda": 0.6674,
+        "edge": 0.1286,
+        "ev": 0.2414,
+        "cuota": "-114",
+        "cuota_dec": 1.877,
         "confianza": "ALTA",
-        "detalle": "Proyección Calibrada: 217.6 pts vs línea 215.5 (Edge: +10.4%, EV: +20.0%)"
+        "detalle": "Proyección Calibrada: 216.3 pts vs línea 213.5 (Edge: +12.9%, EV: +24.1%)"
       },
       {
         "mercado": "Spread",
         "seleccion": "Detroit Pistons +5.5",
         "probabilidad": 0.5992,
         "probabilidad_cruda": 0.6031,
-        "edge": 0.0709,
-        "ev": 0.1343,
-        "cuota": "-112",
-        "cuota_dec": 1.893,
-        "confianza": "ALTA",
+        "edge": 0.0557,
+        "ev": 0.1025,
+        "cuota": "-119",
+        "cuota_dec": 1.84,
+        "confianza": "MEDIA",
         "detalle": "Margen Proyectado Visita: -2.5 pts (Spread: +5.5)"
       },
       {
@@ -634,7 +622,7 @@
         "detalle": "Prob Calibrada: 41.1% vs Book: 35.4% (Edge: +5.7%, EV: +11.4%)"
       }
     ],
-    "timestamp": "2026-12-09T21:58:35.482251-06:00"
+    "timestamp": "2026-12-10T04:15:08.512346-06:00"
   },
   {
     "id_evento": "401937110",
@@ -650,10 +638,10 @@
     "linea_spread": -1.5,
     "spread_detalles": "BKN -1.5",
     "linea_total": 231.5,
-    "ml_local": "-116",
-    "ml_visita": "-102",
-    "ml_local_dec": 1.862,
-    "ml_visita_dec": 1.98,
+    "ml_local": "-111",
+    "ml_visita": "-107",
+    "ml_local_dec": 1.901,
+    "ml_visita_dec": 1.935,
     "margen_local_esperado": 0.02,
     "prob_local_win": 0.5007,
     "prob_visita_win": 0.4993,
@@ -736,14 +724,14 @@
     "pick_mercado": "Moneyline",
     "pick_seleccion": "Brooklyn Nets ML",
     "pick_probabilidad": 0.5007,
-    "pick_edge": -0.0147,
-    "pick_ev": -0.0677,
-    "pick_cuota": "-116",
-    "pick_cuota_dec": 1.862,
+    "pick_edge": -0.0037,
+    "pick_ev": -0.0482,
+    "pick_cuota": "-111",
+    "pick_cuota_dec": 1.901,
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +0.0 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-09T21:58:35.487095-06:00"
+    "timestamp": "2026-12-10T04:15:08.519279-06:00"
   },
   {
     "id_evento": "401937111",
@@ -759,10 +747,10 @@
     "linea_spread": -1.5,
     "spread_detalles": "MIA -1.5",
     "linea_total": 235.5,
-    "ml_local": "-130",
-    "ml_visita": "+110",
-    "ml_local_dec": 1.769,
-    "ml_visita_dec": 2.1,
+    "ml_local": "-125",
+    "ml_visita": "+106",
+    "ml_local_dec": 1.8,
+    "ml_visita_dec": 2.06,
     "margen_local_esperado": 0.52,
     "prob_local_win": 0.5184,
     "prob_visita_win": 0.4816,
@@ -871,14 +859,14 @@
     "pick_mercado": "Moneyline",
     "pick_seleccion": "Miami Heat ML",
     "pick_probabilidad": 0.5184,
-    "pick_edge": -0.0244,
-    "pick_ev": -0.083,
-    "pick_cuota": "-130",
-    "pick_cuota_dec": 1.769,
+    "pick_edge": -0.0153,
+    "pick_ev": -0.0669,
+    "pick_cuota": "-125",
+    "pick_cuota_dec": 1.8,
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +0.5 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-09T21:58:35.491884-06:00"
+    "timestamp": "2026-12-10T04:15:08.526294-06:00"
   },
   {
     "id_evento": "401937112",
@@ -893,7 +881,7 @@
     "provider": "DraftKings",
     "linea_spread": 6.5,
     "spread_detalles": "TOR -6.5",
-    "linea_total": 225.5,
+    "linea_total": 226.5,
     "ml_local": "+227",
     "ml_visita": "-277",
     "ml_local_dec": 3.27,
@@ -905,10 +893,10 @@
     "prob_visita_win_cruda": 0.726,
     "prob_cover_home": 0.4971,
     "prob_cover_away": 0.5029,
-    "total_proyectado": 223.8,
-    "prob_over": 0.3999,
-    "prob_under": 0.6001,
-    "edge_puntos_total": -1.7,
+    "total_proyectado": 224.5,
+    "prob_over": 0.3794,
+    "prob_under": 0.6206,
+    "edge_puntos_total": -2.0,
     "candado_lesion": false,
     "alertas_lesiones": [
       "🚨 Kawhi Leonard (TOR) CONFIRMADO OUT (-4.0 pts)"
@@ -968,29 +956,29 @@
       }
     ],
     "pick_mercado": "Totales (UNDER)",
-    "pick_seleccion": "UNDER 225.5",
-    "pick_probabilidad": 0.5963,
-    "pick_edge": 0.084,
-    "pick_ev": 0.164,
-    "pick_cuota": "-105",
-    "pick_cuota_dec": 1.952,
-    "pick_detalle": "Proyección Calibrada: 223.8 pts vs línea 225.5 (Edge: +8.4%, EV: +16.4%)",
+    "pick_seleccion": "UNDER 226.5",
+    "pick_probabilidad": 0.6161,
+    "pick_edge": 0.0923,
+    "pick_ev": 0.1761,
+    "pick_cuota": "-110",
+    "pick_cuota_dec": 1.909,
+    "pick_detalle": "Proyección Calibrada: 224.5 pts vs línea 226.5 (Edge: +9.2%, EV: +17.6%)",
     "confianza": "ALTA",
     "candidatos": [
       {
         "mercado": "Totales (UNDER)",
-        "seleccion": "UNDER 225.5",
-        "probabilidad": 0.5963,
-        "probabilidad_cruda": 0.6001,
-        "edge": 0.084,
-        "ev": 0.164,
-        "cuota": "-105",
-        "cuota_dec": 1.952,
+        "seleccion": "UNDER 226.5",
+        "probabilidad": 0.6161,
+        "probabilidad_cruda": 0.6206,
+        "edge": 0.0923,
+        "ev": 0.1761,
+        "cuota": "-110",
+        "cuota_dec": 1.909,
         "confianza": "ALTA",
-        "detalle": "Proyección Calibrada: 223.8 pts vs línea 225.5 (Edge: +8.4%, EV: +16.4%)"
+        "detalle": "Proyección Calibrada: 224.5 pts vs línea 226.5 (Edge: +9.2%, EV: +17.6%)"
       }
     ],
-    "timestamp": "2026-12-09T21:58:35.496677-06:00"
+    "timestamp": "2026-12-10T04:15:08.533471-06:00"
   },
   {
     "id_evento": "401938765",
@@ -1161,7 +1149,7 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +0.8 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-09T21:58:35.501392-06:00"
+    "timestamp": "2026-12-10T04:15:08.540749-06:00"
   },
   {
     "id_evento": "401937113",
@@ -1177,10 +1165,10 @@
     "linea_spread": 3.5,
     "spread_detalles": "OKC -3.5",
     "linea_total": 220.5,
-    "ml_local": "+141",
-    "ml_visita": "-169",
-    "ml_local_dec": 2.41,
-    "ml_visita_dec": 1.592,
+    "ml_local": "+136",
+    "ml_visita": "-161",
+    "ml_local_dec": 2.36,
+    "ml_visita_dec": 1.621,
     "margen_local_esperado": 1.41,
     "prob_local_win": 0.55,
     "prob_visita_win": 0.45,
@@ -1314,15 +1302,15 @@
         "seleccion": "Phoenix Suns ML",
         "probabilidad": 0.55,
         "probabilidad_cruda": 0.552,
-        "edge": 0.1522,
-        "ev": 0.3255,
-        "cuota": "+141",
-        "cuota_dec": 2.41,
+        "edge": 0.1428,
+        "ev": 0.298,
+        "cuota": "+136",
+        "cuota_dec": 2.36,
         "confianza": "ALTA",
-        "detalle": "Prob Calibrada: 55.0% vs Book: 39.8% (Edge: +15.2%, EV: +32.6%)"
+        "detalle": "Prob Calibrada: 55.0% vs Book: 40.7% (Edge: +14.3%, EV: +29.8%)"
       }
     ],
-    "timestamp": "2026-12-09T21:58:35.506192-06:00"
+    "timestamp": "2026-12-10T04:15:08.548353-06:00"
   },
   {
     "id_evento": "401937114",
@@ -1426,11 +1414,11 @@
     "pick_mercado": "Totales (UNDER)",
     "pick_seleccion": "UNDER 231.5",
     "pick_probabilidad": 0.7196,
-    "pick_edge": 0.2073,
-    "pick_ev": 0.4047,
-    "pick_cuota": "-105",
-    "pick_cuota_dec": 1.952,
-    "pick_detalle": "Proyección Calibrada: 227.5 pts vs línea 231.5 (Edge: +20.7%, EV: +40.5%)",
+    "pick_edge": 0.1958,
+    "pick_ev": 0.3737,
+    "pick_cuota": "-110",
+    "pick_cuota_dec": 1.909,
+    "pick_detalle": "Proyección Calibrada: 227.5 pts vs línea 231.5 (Edge: +19.6%, EV: +37.4%)",
     "confianza": "ALTA",
     "candidatos": [
       {
@@ -1438,12 +1426,12 @@
         "seleccion": "UNDER 231.5",
         "probabilidad": 0.7196,
         "probabilidad_cruda": 0.7271,
-        "edge": 0.2073,
-        "ev": 0.4047,
-        "cuota": "-105",
-        "cuota_dec": 1.952,
+        "edge": 0.1958,
+        "ev": 0.3737,
+        "cuota": "-110",
+        "cuota_dec": 1.909,
         "confianza": "ALTA",
-        "detalle": "Proyección Calibrada: 227.5 pts vs línea 231.5 (Edge: +20.7%, EV: +40.5%)"
+        "detalle": "Proyección Calibrada: 227.5 pts vs línea 231.5 (Edge: +19.6%, EV: +37.4%)"
       },
       {
         "mercado": "Moneyline",
@@ -1458,7 +1446,7 @@
         "detalle": "Prob Calibrada: 56.7% vs Book: 51.3% (Edge: +5.4%, EV: +6.0%)"
       }
     ],
-    "timestamp": "2026-12-09T21:58:35.510965-06:00"
+    "timestamp": "2026-12-10T04:15:08.555602-06:00"
   },
   {
     "id_evento": "401937115",
@@ -1473,7 +1461,7 @@
     "provider": "DraftKings",
     "linea_spread": -6.5,
     "spread_detalles": "LAL -6.5",
-    "linea_total": 223.5,
+    "linea_total": 222.5,
     "ml_local": "-239",
     "ml_visita": "+198",
     "ml_local_dec": 1.418,
@@ -1485,10 +1473,10 @@
     "prob_visita_win_cruda": 0.2195,
     "prob_cover_home": 0.5701,
     "prob_cover_away": 0.4299,
-    "total_proyectado": 223.1,
-    "prob_over": 0.476,
-    "prob_under": 0.524,
-    "edge_puntos_total": -0.4,
+    "total_proyectado": 222.5,
+    "prob_over": 0.4973,
+    "prob_under": 0.5027,
+    "edge_puntos_total": -0.0,
     "candado_lesion": false,
     "alertas_lesiones": [
       "🚨 Jaren Jackson Jr. (UTA) CONFIRMADO OUT (-3.2 pts)",
@@ -1607,7 +1595,7 @@
         "detalle": "Margen Proyectado: +8.6 pts (Spread: -6.5)"
       }
     ],
-    "timestamp": "2026-12-09T21:58:35.515731-06:00"
+    "timestamp": "2026-12-10T04:15:08.562921-06:00"
   },
   {
     "id_evento": "401937116",
@@ -1622,7 +1610,7 @@
     "provider": "DraftKings",
     "linea_spread": 9.5,
     "spread_detalles": "MIN -9.5",
-    "linea_total": 218.5,
+    "linea_total": 216.5,
     "ml_local": "+331",
     "ml_visita": "-424",
     "ml_local_dec": 4.31,
@@ -1634,10 +1622,10 @@
     "prob_visita_win_cruda": 0.7787,
     "prob_cover_home": 0.5341,
     "prob_cover_away": 0.4659,
-    "total_proyectado": 220.8,
-    "prob_over": 0.6358,
-    "prob_under": 0.3642,
-    "edge_puntos_total": 2.3,
+    "total_proyectado": 219.5,
+    "prob_over": 0.6751,
+    "prob_under": 0.3249,
+    "edge_puntos_total": 3.0,
     "candado_lesion": false,
     "alertas_lesiones": [
       "🚨 LaMelo Ball (MIN) CONFIRMADO OUT (-3.6 pts)",
@@ -1746,29 +1734,29 @@
       }
     ],
     "pick_mercado": "Totales (OVER)",
-    "pick_seleccion": "OVER 218.5",
-    "pick_probabilidad": 0.6308,
-    "pick_edge": 0.1161,
-    "pick_ev": 0.2256,
-    "pick_cuota": "-106",
-    "pick_cuota_dec": 1.943,
-    "pick_detalle": "Proyección Calibrada: 220.8 pts vs línea 218.5 (Edge: +11.6%, EV: +22.6%)",
+    "pick_seleccion": "OVER 216.5",
+    "pick_probabilidad": 0.6689,
+    "pick_edge": 0.1451,
+    "pick_ev": 0.2769,
+    "pick_cuota": "-110",
+    "pick_cuota_dec": 1.909,
+    "pick_detalle": "Proyección Calibrada: 219.5 pts vs línea 216.5 (Edge: +14.5%, EV: +27.7%)",
     "confianza": "ALTA",
     "candidatos": [
       {
         "mercado": "Totales (OVER)",
-        "seleccion": "OVER 218.5",
-        "probabilidad": 0.6308,
-        "probabilidad_cruda": 0.6358,
-        "edge": 0.1161,
-        "ev": 0.2256,
-        "cuota": "-106",
-        "cuota_dec": 1.943,
+        "seleccion": "OVER 216.5",
+        "probabilidad": 0.6689,
+        "probabilidad_cruda": 0.6751,
+        "edge": 0.1451,
+        "ev": 0.2769,
+        "cuota": "-110",
+        "cuota_dec": 1.909,
         "confianza": "ALTA",
-        "detalle": "Proyección Calibrada: 220.8 pts vs línea 218.5 (Edge: +11.6%, EV: +22.6%)"
+        "detalle": "Proyección Calibrada: 219.5 pts vs línea 216.5 (Edge: +14.5%, EV: +27.7%)"
       }
     ],
-    "timestamp": "2026-12-09T21:58:35.520521-06:00"
+    "timestamp": "2026-12-10T04:15:08.570205-06:00"
   },
   {
     "id_evento": "401937117",
@@ -1781,24 +1769,24 @@
     "hora_cdmx": "21:30",
     "estado": "STATUS_SCHEDULED",
     "provider": "DraftKings",
-    "linea_spread": 8.5,
-    "spread_detalles": "HOU -8.5",
-    "linea_total": 221.5,
-    "ml_local": "+322",
-    "ml_visita": "-410",
-    "ml_local_dec": 4.22,
-    "ml_visita_dec": 1.244,
-    "margen_local_esperado": -6.82,
-    "prob_local_win": 0.2747,
-    "prob_visita_win": 0.7253,
-    "prob_local_win_cruda": 0.267,
-    "prob_visita_win_cruda": 0.733,
-    "prob_cover_home": 0.557,
-    "prob_cover_away": 0.443,
-    "total_proyectado": 224.4,
-    "prob_over": 0.6722,
-    "prob_under": 0.3278,
-    "edge_puntos_total": 2.9,
+    "linea_spread": 9.5,
+    "spread_detalles": "HOU -9.5",
+    "linea_total": 220.5,
+    "ml_local": "+319",
+    "ml_visita": "-405",
+    "ml_local_dec": 4.19,
+    "ml_visita_dec": 1.247,
+    "margen_local_esperado": -7.32,
+    "prob_local_win": 0.2608,
+    "prob_visita_win": 0.7392,
+    "prob_local_win_cruda": 0.2528,
+    "prob_visita_win_cruda": 0.7472,
+    "prob_cover_home": 0.5736,
+    "prob_cover_away": 0.4264,
+    "total_proyectado": 223.8,
+    "prob_over": 0.6913,
+    "prob_under": 0.3087,
+    "edge_puntos_total": 3.3,
     "candado_lesion": false,
     "alertas_lesiones": [],
     "ajuste_spread_lesiones": 0.0,
@@ -1806,40 +1794,40 @@
     "lesiones_visita": [],
     "lesiones_local": [],
     "pick_mercado": "Totales (OVER)",
-    "pick_seleccion": "OVER 221.5",
-    "pick_probabilidad": 0.6661,
-    "pick_edge": 0.1356,
-    "pick_ev": 0.2556,
-    "pick_cuota": "-113",
-    "pick_cuota_dec": 1.885,
-    "pick_detalle": "Proyección Calibrada: 224.4 pts vs línea 221.5 (Edge: +13.6%, EV: +25.6%)",
+    "pick_seleccion": "OVER 220.5",
+    "pick_probabilidad": 0.6846,
+    "pick_edge": 0.1654,
+    "pick_ev": 0.3185,
+    "pick_cuota": "-108",
+    "pick_cuota_dec": 1.926,
+    "pick_detalle": "Proyección Calibrada: 223.8 pts vs línea 220.5 (Edge: +16.5%, EV: +31.9%)",
     "confianza": "ALTA",
     "candidatos": [
       {
         "mercado": "Totales (OVER)",
-        "seleccion": "OVER 221.5",
-        "probabilidad": 0.6661,
-        "probabilidad_cruda": 0.6722,
-        "edge": 0.1356,
-        "ev": 0.2556,
-        "cuota": "-113",
-        "cuota_dec": 1.885,
+        "seleccion": "OVER 220.5",
+        "probabilidad": 0.6846,
+        "probabilidad_cruda": 0.6913,
+        "edge": 0.1654,
+        "ev": 0.3185,
+        "cuota": "-108",
+        "cuota_dec": 1.926,
         "confianza": "ALTA",
-        "detalle": "Proyección Calibrada: 224.4 pts vs línea 221.5 (Edge: +13.6%, EV: +25.6%)"
+        "detalle": "Proyección Calibrada: 223.8 pts vs línea 220.5 (Edge: +16.5%, EV: +31.9%)"
       },
       {
         "mercado": "Spread",
-        "seleccion": "Los Angeles Clippers +8.5",
-        "probabilidad": 0.557,
-        "probabilidad_cruda": 0.5593,
-        "edge": 0.0447,
-        "ev": 0.0873,
-        "cuota": "-105",
-        "cuota_dec": 1.952,
+        "seleccion": "Los Angeles Clippers +9.5",
+        "probabilidad": 0.5736,
+        "probabilidad_cruda": 0.5765,
+        "edge": 0.0388,
+        "ev": 0.0726,
+        "cuota": "-115",
+        "cuota_dec": 1.87,
         "confianza": "MEDIA",
-        "detalle": "Margen Proyectado: -6.8 pts (Spread: +8.5)"
+        "detalle": "Margen Proyectado: -7.3 pts (Spread: +9.5)"
       }
     ],
-    "timestamp": "2026-12-09T21:58:35.525323-06:00"
+    "timestamp": "2026-12-10T04:15:08.577457-06:00"
   }
 ]
