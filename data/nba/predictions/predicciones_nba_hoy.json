@@ -9,14 +9,14 @@
     "fecha_cdmx": "2026-12-11",
     "hora_cdmx": "19:00",
     "estado": "STATUS_SCHEDULED",
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "linea_spread": 2.5,
     "spread_detalles": "SA -2.5",
     "linea_total": 213.5,
-    "ml_local": "+114",
-    "ml_visita": "-135",
-    "ml_local_dec": 2.14,
-    "ml_visita_dec": 1.741,
+    "ml_local": "+110",
+    "ml_visita": "-130",
+    "ml_local_dec": 2.1,
+    "ml_visita_dec": 1.769,
     "margen_local_esperado": 1.68,
     "prob_local_win": 0.5595,
     "prob_visita_win": 0.4405,
@@ -136,12 +136,12 @@
         "seleccion": "Boston Celtics ML",
         "probabilidad": 0.5595,
         "probabilidad_cruda": 0.5619,
-        "edge": 0.1109,
-        "ev": 0.1973,
-        "cuota": "+114",
-        "cuota_dec": 2.14,
+        "edge": 0.1023,
+        "ev": 0.1749,
+        "cuota": "+110",
+        "cuota_dec": 2.1,
         "confianza": "ALTA",
-        "detalle": "Prob Calibrada: 56.0% vs Book: 44.9% (Edge: +11.1%, EV: +19.7%)"
+        "detalle": "Prob Calibrada: 56.0% vs Book: 45.7% (Edge: +10.2%, EV: +17.5%)"
       },
       {
         "mercado": "Totales (OVER)",
@@ -156,6 +156,6 @@
         "detalle": "Proyección Calibrada: 215.1 pts vs línea 213.5 (Edge: +6.6%, EV: +12.7%)"
       }
     ],
-    "timestamp": "2026-12-11T05:27:56.182480-06:00"
+    "timestamp": "2026-12-11T06:16:35.690585-06:00"
   }
 ]
