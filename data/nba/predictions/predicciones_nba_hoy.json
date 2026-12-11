@@ -9,7 +9,7 @@
     "fecha_cdmx": "2026-12-11",
     "hora_cdmx": "19:00",
     "estado": "STATUS_SCHEDULED",
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "linea_spread": 2.5,
     "spread_detalles": "SA -2.5",
     "linea_total": 213.5,
@@ -30,11 +30,35 @@
     "edge_puntos_total": 1.6,
     "candado_lesion": true,
     "alertas_lesiones": [
-      "⚠️ Victor Wembanyama (SAS) EN DUDA (QUESTIONABLE)"
+      "⚠️ Victor Wembanyama (SAS) EN DUDA (DAY-TO-DAY)"
     ],
     "ajuste_spread_lesiones": 3.36,
     "ajuste_totales_lesiones": -2.69,
     "lesiones_visita": [
+      {
+        "jugador": "Dylan Harper",
+        "posicion": "G",
+        "estado_raw": "Day-To-Day",
+        "estado": "DAY-TO-DAY",
+        "tipo_lesion": "Ankle",
+        "comentario": "ESPN's Shams Charania reports Friday that Harper (ankle) is expected to play in the NBA Cup Final against the Celtics.",
+        "impacto_spread": 0.25,
+        "impacto_total": 0.2,
+        "tier": 4,
+        "es_estrella": false
+      },
+      {
+        "jugador": "Victor Wembanyama",
+        "posicion": "F",
+        "estado_raw": "Day-To-Day",
+        "estado": "DAY-TO-DAY",
+        "tipo_lesion": "Knee",
+        "comentario": "ESPN's Shams Charania reports Friday that Wembanyama (knee) is expected to play in the NBA Cup Final versus Boston.",
+        "impacto_spread": 5.0,
+        "impacto_total": 4.0,
+        "tier": 1,
+        "es_estrella": true
+      },
       {
         "jugador": "Luke Kornet",
         "posicion": "C",
@@ -58,30 +82,6 @@
         "impacto_total": 0.2,
         "tier": 4,
         "es_estrella": false
-      },
-      {
-        "jugador": "Dylan Harper",
-        "posicion": "G",
-        "estado_raw": "Day-To-Day",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Ankle",
-        "comentario": "Harper (ankle) is listed as questionable for Friday's game against Boston.",
-        "impacto_spread": 0.25,
-        "impacto_total": 0.2,
-        "tier": 4,
-        "es_estrella": false
-      },
-      {
-        "jugador": "Victor Wembanyama",
-        "posicion": "F",
-        "estado_raw": "Day-To-Day",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Knee",
-        "comentario": "Wembanyama is questionable for Friday's NBA Cup championship game against Boston due to a left knee contusion.",
-        "impacto_spread": 5.0,
-        "impacto_total": 4.0,
-        "tier": 1,
-        "es_estrella": true
       },
       {
         "jugador": "Keldon Johnson",
@@ -112,10 +112,10 @@
     "pick_mercado": "Spread",
     "pick_seleccion": "Boston Celtics +2.5",
     "pick_probabilidad": 0.6362,
-    "pick_edge": 0.1014,
-    "pick_ev": 0.1897,
-    "pick_cuota": "-115",
-    "pick_cuota_dec": 1.87,
+    "pick_edge": 0.0991,
+    "pick_ev": 0.1846,
+    "pick_cuota": "-116",
+    "pick_cuota_dec": 1.862,
     "pick_detalle": "Margen Proyectado: +1.7 pts (Spread: +2.5) (⚠️ Candado Lesión: Monitorear estatus previo al juego)",
     "confianza": "MEDIA",
     "candidatos": [
@@ -124,12 +124,24 @@
         "seleccion": "Boston Celtics +2.5",
         "probabilidad": 0.6362,
         "probabilidad_cruda": 0.6414,
-        "edge": 0.1014,
-        "ev": 0.1897,
-        "cuota": "-115",
-        "cuota_dec": 1.87,
+        "edge": 0.0991,
+        "ev": 0.1846,
+        "cuota": "-116",
+        "cuota_dec": 1.862,
         "confianza": "MEDIA",
         "detalle": "Margen Proyectado: +1.7 pts (Spread: +2.5) (⚠️ Candado Lesión: Monitorear estatus previo al juego)"
+      },
+      {
+        "mercado": "Totales (OVER)",
+        "seleccion": "OVER 213.5",
+        "probabilidad": 0.5903,
+        "probabilidad_cruda": 0.5938,
+        "edge": 0.078,
+        "ev": 0.1523,
+        "cuota": "-105",
+        "cuota_dec": 1.952,
+        "confianza": "ALTA",
+        "detalle": "Proyección Calibrada: 215.1 pts vs línea 213.5 (Edge: +7.8%, EV: +15.2%)"
       },
       {
         "mercado": "Moneyline",
@@ -142,20 +154,8 @@
         "cuota_dec": 2.1,
         "confianza": "ALTA",
         "detalle": "Prob Calibrada: 56.0% vs Book: 45.7% (Edge: +10.2%, EV: +17.5%)"
-      },
-      {
-        "mercado": "Totales (OVER)",
-        "seleccion": "OVER 213.5",
-        "probabilidad": 0.5903,
-        "probabilidad_cruda": 0.5938,
-        "edge": 0.0665,
-        "ev": 0.1269,
-        "cuota": "-110",
-        "cuota_dec": 1.909,
-        "confianza": "ALTA",
-        "detalle": "Proyección Calibrada: 215.1 pts vs línea 213.5 (Edge: +6.6%, EV: +12.7%)"
       }
     ],
-    "timestamp": "2026-12-11T06:16:35.690585-06:00"
+    "timestamp": "2026-12-11T16:13:26.199095-06:00"
   }
 ]
