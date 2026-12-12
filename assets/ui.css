@@ -1,190 +1,448 @@
-.nfl-shell{
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: .78rem .95rem;
-        border: 1px solid #202938;
-        border-radius: 13px;
-        background: #111720;
-        margin-bottom: .75rem;
-    }
-.nfl-brand{
-        display: flex;
-        align-items: center;
-        gap: .65rem;
-        font-weight: 800;
-        letter-spacing: .02em;
-    }
-.nfl-logo{
-        width: 34px;
-        height: 34px;
-        display: inline-grid;
-        place-items: center;
-        border-radius: 10px;
-        background: #b7ff3c;
-        color: #071006;
-        font-weight: 900;
-    }
-.nfl-accent{ color: #b7ff3c; }
-.nfl-status{ color: #8e99a9; font-size: .78rem; }
-.nfl-view-hero{
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 1rem;
-        margin: .9rem 0 1rem;
-    }
-.nfl-eyebrow{
-        color: #b7ff3c;
-        font-size: .72rem;
-        font-weight: 800;
-        letter-spacing: .12em;
-    }
-.nfl-view-hero h1{
-        margin: .22rem 0 .15rem;
-        color: #f5f8fb;
-        font-size: clamp(1.75rem, 3vw, 2.45rem);
-    }
-.nfl-subtitle{ color: #8994a5; font-size: .88rem; }
-.nfl-status{ display: none; }
-.nfl-view-hero{ align-items: flex-start; flex-direction: column; }
-.soccer-shell{
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: .78rem .95rem;
-        border: 1px solid #202938;
-        border-radius: 13px;
-        background: #111720;
-        margin-bottom: .75rem;
-    }
-.soccer-brand{
-        display: flex;
-        align-items: center;
-        gap: .65rem;
-        font-weight: 800;
-        letter-spacing: .02em;
-    }
-.soccer-logo{
-        width: 34px;
-        height: 34px;
-        display: inline-grid;
-        place-items: center;
-        border-radius: 10px;
-        background: #b7ff3c;
-        color: #071006;
-        font-weight: 900;
-    }
-.soccer-accent{ color: #b7ff3c; }
-.soccer-status{ color: #8e99a9; font-size: .78rem; font-weight: 700; }
-.soccer-view-hero{
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 1rem;
-        margin: .9rem 0 1.25rem;
-    }
-.soccer-eyebrow{
-        color: #b7ff3c;
-        font-size: .72rem;
-        font-weight: 800;
-        letter-spacing: .12em;
-    }
-.soccer-view-hero h1{
-        margin: .22rem 0 .15rem;
-        color: #f5f8fb;
-        font-size: clamp(1.75rem, 3vw, 2.45rem);
-    }
-.soccer-subtitle{ color: #8994a5; font-size: .88rem; }
-.prop-card{
-        border: 1px solid #30363d;
-        border-radius: 14px;
-        padding: 1rem 1.1rem;
-        margin-bottom: 0.9rem;
-        background: rgba(17, 24, 39, 0.30);
-    }
-.badge-candidato{
-        display: inline-block;
-        background: #0f9d58;
-        color: white;
-        font-weight: 700;
-        padding: .22rem .65rem;
-        border-radius: 999px;
-    }
-.badge-no-pick{
-        display: inline-block;
-        background: #5f6368;
-        color: white;
-        font-weight: 700;
-        padding: .22rem .65rem;
-        border-radius: 999px;
-    }
-.badge-sin-linea{
-        display: inline-block;
-        background: #d97706;
-        color: white;
-        font-weight: 700;
-        padding: .22rem .65rem;
-        border-radius: 999px;
-    }
-.badge-revisar{
-        display: inline-block;
-        background: #b45309;
-        color: white;
-        font-weight: 700;
-        padding: .22rem .65rem;
-        border-radius: 999px;
-    }
-.pick-over{ color: #ef4444; font-weight: 750; }
-.pick-under{ color: #3b82f6; font-weight: 750; }
-.pick-anota{ color: #22c55e; font-weight: 750; }
-.injury-card::before{ background: #f2b84b; }
-.injury-context{
-        margin-top: .6rem;
-        color: #aab4c2;
-        font-size: .73rem;
-        line-height: 1.45;
-    }
-.pick-badge{
-        display: inline-block;
-        background-color: #0f9d58;
-        color: white;
-        font-weight: 700;
-        padding: 0.25rem 0.65rem;
-        border-radius: 999px;
-    }
+/* ============================================================================
+   OVERDOG SPORTS AI — OBSIDIAN QUANT TERMINAL DESIGN SYSTEM (v3.0)
+   Clean, modular, token-driven dark interface for quantitative sports analytics
+   ============================================================================ */
 
-.oracle-pick{background:#111720;border:1px solid #273245;border-top:3px solid #b7ff3c;border-radius:14px;padding:1rem;margin:.4rem 0;overflow-wrap:anywhere;color:#eef3f8}
-.oracle-pick .context{color:#a8b4c5;font-size:.82rem;line-height:1.5}
-.oracle-pick h3{font-size:1.15rem;margin:.35rem 0 .6rem;color:#eef3f8}
-.oracle-selection{display:flex;justify-content:space-between;gap:1rem;font-size:1.1rem;font-weight:800;margin:.65rem 0}
-.oracle-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
-.oracle-values span{display:block;color:#a8b4c5;font-size:.72rem}.oracle-values strong{font-size:.95rem;color:#eef3f8}
-.oracle-bar{height:5px;background:#273245;border-radius:5px;margin:.8rem 0}.oracle-bar i{display:block;height:5px;background:#b7ff3c;border-radius:5px}
-.oracle-odds{background:#1c2634;border-radius:7px;padding:.2rem .55rem;white-space:nowrap}
-.oracle-result{font-size:.78rem;font-weight:750;color:#a8b4c5;margin:.3rem 0}
-.oracle-details{border-top:1px solid #273245;padding-top:.65rem;margin-top:.65rem}
-.oracle-details summary{cursor:pointer;color:#b7ff3c;min-height:44px;font-size:.8rem;list-style:revert}
-.oracle-details summary:focus-visible{outline:2px solid #b7ff3c;outline-offset:3px}
-.oracle-detail{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;font-size:.78rem}
-.oracle-detail span{color:#a8b4c5}.oracle-detail strong{font-weight:500;text-align:right}
-.oracle-pick.lost{border-top-color:#ff6b76}.oracle-pick.push{border-top-color:#f6c761}.oracle-pick.pending{border-top-color:#8994a5}
-@media(max-width:760px){.oracle-values{grid-template-columns:repeat(2,minmax(0,1fr))}.oracle-selection{flex-wrap:wrap}}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap');
 
+:root {
+    /* Surfaces */
+    --bg-base: #090B10;
+    --bg-elevated: #0E1118;
+    --bg-surface: #12161F;
+    --bg-surface-2: #181E2B;
+    --bg-hover: #1D2434;
+    --bg-glass: rgba(18, 22, 31, 0.78);
 
-[data-testid="stButton"] button:hover,[data-testid="stDownloadButton"] button:hover,[data-testid="stFormSubmitButton"] button:hover,[data-testid="stPageLink"] a:hover{
- background:#b7ff3c!important;color:#071006!important
+    /* Borders */
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-default: rgba(255, 255, 255, 0.10);
+    --border-strong: rgba(255, 255, 255, 0.18);
+
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --text-primary: #F3F5F9;
+    --text-secondary: #9AA4B2;
+    --text-muted: #687385;
+
+    /* Primary & Semantic Accents */
+    --accent: #10B981;
+    --accent-bright: #34D399;
+    --accent-soft: rgba(16, 185, 129, 0.12);
+    --accent-border: rgba(16, 185, 129, 0.35);
+
+    --win: #22C55E;
+    --win-soft: rgba(34, 197, 94, 0.12);
+    --win-border: rgba(34, 197, 94, 0.32);
+
+    --loss: #F43F5E;
+    --loss-soft: rgba(244, 63, 94, 0.12);
+    --loss-border: rgba(244, 63, 94, 0.32);
+
+    --warn: #F59E0B;
+    --warn-soft: rgba(245, 158, 11, 0.12);
+    --warn-border: rgba(245, 158, 11, 0.32);
+
+    --info: #38BDF8;
+    --info-soft: rgba(56, 189, 248, 0.12);
+    --info-border: rgba(56, 189, 248, 0.32);
+
+    /* Sport Accents (balanced, high-legibility) */
+    --sport-nba: #F97316;
+    --sport-nba-soft: rgba(249, 115, 22, 0.13);
+    --sport-nba-border: rgba(249, 115, 22, 0.35);
+
+    --sport-nfl: #84CC16;
+    --sport-nfl-soft: rgba(132, 204, 22, 0.13);
+    --sport-nfl-border: rgba(132, 204, 22, 0.35);
+
+    --sport-futbol: #10B981;
+    --sport-futbol-soft: rgba(16, 185, 129, 0.13);
+    --sport-futbol-border: rgba(16, 185, 129, 0.35);
+
+    --sport-mlb: #38BDF8;
+    --sport-mlb-soft: rgba(56, 189, 248, 0.13);
+    --sport-mlb-border: rgba(56, 189, 248, 0.35);
+
+    --sport-perf: #A78BFA;
+    --sport-perf-soft: rgba(167, 139, 250, 0.13);
+    --sport-perf-border: rgba(167, 139, 250, 0.35);
+
+    /* Legacy variable aliases for backward compatibility */
+    --oracle-bg: var(--bg-base);
+    --oracle-surface: var(--bg-surface);
+    --oracle-text: var(--text-primary);
+    --oracle-muted: var(--text-secondary);
+    --oracle-accent: var(--accent);
+    --oracle-border: var(--border-default);
+
+    /* Radii & Shadows */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 16px;
+    --radius-pill: 999px;
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.48);
 }
-[data-testid="stButton"] button:focus-visible,[data-testid="stDownloadButton"] button:focus-visible,[data-testid="stFormSubmitButton"] button:focus-visible,[data-testid="stPageLink"] a:focus-visible{
- outline:2px solid #b7ff3c!important;outline-offset:3px
+
+/* ============================================================================
+   1. BASE & TYPOGRAPHY
+   ============================================================================ */
+html, body, .stApp, [data-testid="stAppViewContainer"] {
+    background-color: var(--bg-base) !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-sans) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
-[data-testid="stButton"] button:disabled,[data-testid="stDownloadButton"] button:disabled,[data-testid="stFormSubmitButton"] button:disabled{opacity:.5}
-.block-container{max-width:1450px;padding-bottom:2rem}
-h1{letter-spacing:-.035em}h2,h3{letter-spacing:-.02em}
-[data-testid="stMetric"]{border:1px solid #263143;border-radius:12px;padding:.65rem .8rem;background:#111720}
-/* Ocultar el círculo nativo/custom de Streamlit Radio completamente en todos los niveles */
+
+[data-testid="stAppViewContainer"] {
+    background:
+        radial-gradient(ellipse 80% 45% at 50% -12%, rgba(16, 185, 129, 0.065), transparent 65%),
+        var(--bg-base) !important;
+}
+
+[data-testid="stHeader"] {
+    background: rgba(9, 11, 16, 0.72) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.block-container {
+    max-width: 1420px !important;
+    padding-top: 1.4rem !important;
+    padding-bottom: 3rem !important;
+}
+
+h1, h2, h3, h4 {
+    color: var(--text-primary) !important;
+    font-family: var(--font-sans) !important;
+    letter-spacing: -0.025em !important;
+}
+h1 { font-size: 1.85rem !important; font-weight: 800 !important; line-height: 1.2 !important; }
+h2 { font-size: 1.35rem !important; font-weight: 750 !important; line-height: 1.25 !important; }
+h3 { font-size: 1.08rem !important; font-weight: 700 !important; line-height: 1.3 !important; }
+
+.oq-mono,
+[data-testid="stMetricValue"],
+.top-pick-prob,
+.oq-num {
+    font-family: var(--font-mono) !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: #232B3B; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #334059; }
+
+/* ============================================================================
+   2. SIDEBAR & MULTIPAGE NAVIGATION
+   ============================================================================ */
+[data-testid="stSidebar"] {
+    background: var(--bg-elevated) !important;
+    border-right: 1px solid var(--border-subtle) !important;
+}
+
+[data-testid="stSidebarNav"] {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.75rem !important;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 0.75rem;
+}
+
+[data-testid="stSidebarNav"] ul {
+    padding: 0 0.5rem !important;
+    gap: 2px;
+}
+
+[data-testid="stSidebarNav"] a {
+    border-radius: var(--radius-md) !important;
+    padding: 0.52rem 0.75rem !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    font-size: 0.87rem !important;
+    transition: background 0.15s ease, color 0.15s ease !important;
+}
+
+[data-testid="stSidebarNav"] a:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+    background: var(--accent-soft) !important;
+    color: var(--accent-bright) !important;
+    border: 1px solid var(--accent-border) !important;
+    font-weight: 700 !important;
+}
+
+/* Polish first nav item ("dashboard") cleanly */
+[data-testid="stSidebarNav"] li:first-child a span {
+    text-transform: capitalize;
+}
+
+/* Sidebar Command Center widgets */
+.sidebar-header-box {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.8rem;
+    margin: 0.25rem 0 0.75rem 0;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+}
+
+.sidebar-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    animation: oqPulse 2.2s infinite ease-in-out;
+}
+
+@keyframes oqPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.sidebar-header-title {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--text-secondary);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+[data-testid="stSidebar"] [data-testid="stExpander"] {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-lg) !important;
+    margin-bottom: 0.75rem !important;
+    overflow: hidden !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stExpander"]:hover {
+    border-color: var(--border-strong) !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stExpander"] summary {
+    padding: 0.7rem 0.9rem !important;
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover {
+    background: rgba(255, 255, 255, 0.03) !important;
+    color: var(--accent-bright) !important;
+}
+
+.sidebar-alert-card {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 0.8rem;
+    margin-bottom: 0.7rem;
+}
+
+.sidebar-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--accent-bright);
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid var(--accent-border);
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-pill);
+}
+
+.sidebar-footer-card {
+    margin-top: 1.25rem;
+    padding: 0.8rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.sidebar-sports-pills {
+    display: flex;
+    justify-content: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.45rem;
+}
+
+.sidebar-sport-tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.18rem 0.48rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+}
+
+.sidebar-footer-caption {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.09em;
+    font-family: var(--font-mono);
+}
+
+/* ============================================================================
+   3. UNIFIED PAGE HEADER (OBSIDIAN SHELL) + LEGACY SHELL ALIASES
+   ============================================================================ */
+.oq-shell,
+.nfl-shell, .nba-shell, .mlb-shell, .futbol-shell, .soccer-shell, .calib-shell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.15rem;
+    border: 1px solid var(--border-default);
+    border-left: 3px solid var(--sport-accent, var(--accent));
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--bg-surface) 0%, #0D1017 100%);
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.nba-shell { --sport-accent: var(--sport-nba); }
+.nfl-shell { --sport-accent: var(--sport-nfl); }
+.futbol-shell, .soccer-shell { --sport-accent: var(--sport-futbol); }
+.mlb-shell { --sport-accent: var(--sport-mlb); }
+.calib-shell { --sport-accent: var(--sport-perf); }
+
+.oq-shell-brand,
+.nfl-brand, .nba-brand, .mlb-brand, .futbol-brand, .soccer-brand, .calib-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+}
+
+.oq-shell-icon,
+.nfl-logo, .nba-logo, .mlb-logo, .futbol-logo, .soccer-logo, .calib-logo {
+    width: 38px;
+    height: 38px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: var(--radius-md);
+    background: var(--sport-soft, var(--accent-soft));
+    border: 1px solid var(--sport-border, var(--accent-border));
+    color: var(--sport-accent, var(--accent));
+    font-size: 1.18rem;
+    flex-shrink: 0;
+}
+
+.oq-shell-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.oq-shell-accent { color: var(--sport-accent, var(--accent)); }
+.nba-accent { color: var(--sport-nba); }
+.nfl-accent { color: var(--sport-nfl); }
+.futbol-accent, .soccer-accent { color: var(--sport-futbol); }
+.mlb-accent { color: var(--sport-mlb); }
+.calib-accent { color: var(--sport-perf); }
+
+.oq-shell-sub,
+.nfl-status, .nba-status, .mlb-status, .futbol-status, .soccer-status, .calib-status {
+    display: block !important;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 500;
+    margin-top: 0.12rem;
+}
+
+.oq-clock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-default);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ============================================================================
+   4. STREAMLIT CORE CONTROLS (BUTTONS, RADIOS, TABS, METRICS, INPUTS, TABLES)
+   ============================================================================ */
+
+/* Buttons */
+.stApp [data-testid="stButton"] button,
+.stApp [data-testid="stDownloadButton"] button,
+.stApp [data-testid="stFormSubmitButton"] button,
+.stApp [data-testid="stPageLink"] a,
+.stApp [data-testid="stLinkButton"] a {
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-md) !important;
+    min-height: 40px !important;
+    font-weight: 650 !important;
+    font-size: 0.86rem !important;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease !important;
+}
+
+.stApp [data-testid="stButton"] button:hover,
+.stApp [data-testid="stDownloadButton"] button:hover,
+.stApp [data-testid="stFormSubmitButton"] button:hover,
+.stApp [data-testid="stPageLink"] a:hover,
+.stApp [data-testid="stLinkButton"] a:hover {
+    background: var(--bg-hover) !important;
+    border-color: var(--border-strong) !important;
+    color: #FFFFFF !important;
+}
+
+.stApp [data-testid="stButton"] button[kind="primary"],
+.stApp [data-testid="stFormSubmitButton"] button[kind="primary"] {
+    background: var(--accent) !important;
+    color: #04130D !important;
+    border-color: var(--accent) !important;
+    font-weight: 750 !important;
+}
+
+.stApp [data-testid="stButton"] button[kind="primary"]:hover,
+.stApp [data-testid="stFormSubmitButton"] button[kind="primary"]:hover {
+    background: var(--accent-bright) !important;
+    border-color: var(--accent-bright) !important;
+    color: #04130D !important;
+}
+
+.stApp button:focus-visible,
+.stApp a:focus-visible {
+    outline: 2px solid var(--accent) !important;
+    outline-offset: 2px !important;
+}
+
+.stApp [data-testid="stButton"] button:disabled {
+    opacity: 0.45 !important;
+    cursor: not-allowed !important;
+}
+
+/* Segmented Pill Radios (Zero radio-circle artifacts) */
 [data-testid="stRadio"] [role="radiogroup"] [role="radio"],
 [data-testid="stRadio"] [role="radiogroup"] label div:has(+ [data-testid="stMarkdownContainer"]),
 [data-testid="stRadio"] [role="radiogroup"] label div:has(> input[type="radio"]),
@@ -194,1748 +452,776 @@ h1{letter-spacing:-.035em}h2,h3{letter-spacing:-.02em}
 [data-testid="stRadio"] input[type="radio"] + div,
 [data-testid="stRadio"] input[type="radio"] ~ div,
 [data-testid="stRadio"] [role="radiogroup"] svg {
- display: none !important;
- width: 0 !important;
- height: 0 !important;
- margin: 0 !important;
- padding: 0 !important;
- opacity: 0 !important;
- visibility: hidden !important;
- pointer-events: none !important;
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
 }
-[data-testid="stRadio"] [role="radiogroup"]{
- display: flex !important;
- flex-wrap: nowrap !important;
- gap: .4rem !important;
- width: fit-content !important;
- max-width: 100% !important;
- padding: .32rem !important;
- margin-bottom: .85rem !important;
- border: 1px solid #1c2b42 !important;
- border-radius: 11px !important;
- background: #09121f !important;
+
+[data-testid="stRadio"] [role="radiogroup"] {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    padding: 4px !important;
+    margin-bottom: 0.85rem !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: 11px !important;
+    background: var(--bg-elevated) !important;
 }
-[data-testid="stRadio"] [role="radiogroup"] label{
- flex: 1 0 auto !important;
- white-space: nowrap !important;
- display: inline-flex !important;
- align-items: center !important;
- justify-content: center !important;
- text-align: center !important;
- padding: .42rem 1.15rem !important;
- border-radius: 8px !important;
- cursor: pointer !important;
- color: #8295b3 !important;
- font-weight: 650 !important;
- transition: all 0.15s ease !important;
+
+[data-testid="stRadio"] [role="radiogroup"] label {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0.42rem 0.95rem !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    transition: background 0.15s ease, color 0.15s ease !important;
 }
-[data-testid="stRadio"] [role="radiogroup"] label [data-testid="stMarkdownContainer"]{
- width: 100% !important;
- text-align: center !important;
- white-space: nowrap !important;
+
+[data-testid="stRadio"] [role="radiogroup"] label [data-testid="stMarkdownContainer"] p {
+    margin: 0 !important;
+    font-size: 0.84rem !important;
+    line-height: 1.3 !important;
 }
-[data-testid="stRadio"] [role="radiogroup"] label [data-testid="stMarkdownContainer"] p{
- margin: 0 !important;
- font-size: 0.88rem !important;
- line-height: 1.3 !important;
- white-space: nowrap !important;
+
+[data-testid="stRadio"] [role="radiogroup"] label:hover {
+    color: var(--text-primary) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
 }
-[data-testid="stRadio"] [role="radiogroup"] label:hover{color:#f1f5f9;background:rgba(255,255,255,0.06)}
-[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked){background:#00e5ff;color:#040d1a;font-weight:850;box-shadow:0 0 14px rgba(0,229,255,0.45)}
-.st-key-mlb_section [role="radiogroup"] label:has(input:checked),
-.st-key-mlb_mercado_principal [role="radiogroup"] label:has(input:checked),
-.st-key-mlb_today_market_sel [role="radiogroup"] label:has(input:checked),
-.st-key-mlb_hist_market_sel [role="radiogroup"] label:has(input:checked){
- background:#00e5ff!important;color:#040d1a!important;font-weight:850!important;box-shadow:0 0 14px rgba(0,229,255,0.45)!important
+
+[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {
+    background: var(--bg-surface-2) !important;
+    color: var(--accent-bright) !important;
+    border: 1px solid var(--accent-border) !important;
+    font-weight: 750 !important;
 }
-.st-key-mlb_section [role="radiogroup"] label:has(input:checked) p,
-.st-key-mlb_mercado_principal [role="radiogroup"] label:has(input:checked) p,
-.st-key-mlb_today_market_sel [role="radiogroup"] label:has(input:checked) p,
-.st-key-mlb_hist_market_sel [role="radiogroup"] label:has(input:checked) p {
- color:#040d1a!important;font-weight:850!important
+
+[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) p {
+    color: var(--accent-bright) !important;
+    font-weight: 750 !important;
 }
-[class*="st-key-nfl_"] [role="radiogroup"] label:has(input:checked),
-.st-key-nfl_vista_principal [role="radiogroup"] label:has(input:checked),
-.st-key-nfl_ml_subvista [role="radiogroup"] label:has(input:checked),
-.st-key-nfl_totales_seccion [role="radiogroup"] label:has(input:checked),
-.st-key-nfl_props_seccion [role="radiogroup"] label:has(input:checked){
- background:#b7ff3c!important;color:#071006!important;font-weight:850!important;box-shadow:0 0 14px rgba(183,255,60,0.45)!important
-}
-[class*="st-key-nfl_"] [role="radiogroup"] label:has(input:checked) p,
-.st-key-nfl_vista_principal [role="radiogroup"] label:has(input:checked) p,
-.st-key-nfl_ml_subvista [role="radiogroup"] label:has(input:checked) p,
-.st-key-nfl_totales_seccion [role="radiogroup"] label:has(input:checked) p,
-.st-key-nfl_props_seccion [role="radiogroup"] label:has(input:checked) p {
- color:#071006!important;font-weight:850!important
-}
+
+/* Sport-specific active segmented pills */
 [class*="st-key-nba_"] [role="radiogroup"] label:has(input:checked),
 .st-key-nba_mercado_principal [role="radiogroup"] label:has(input:checked),
-.st-key-nba_seccion [role="radiogroup"] label:has(input:checked){
- background:#ff6b35!important;color:#ffffff!important;font-weight:850!important;box-shadow:0 0 14px rgba(255,107,53,0.5)!important
+.st-key-nba_seccion [role="radiogroup"] label:has(input:checked) {
+    background: var(--sport-nba-soft) !important;
+    border: 1px solid var(--sport-nba-border) !important;
+    color: var(--sport-nba) !important;
 }
 [class*="st-key-nba_"] [role="radiogroup"] label:has(input:checked) p,
 .st-key-nba_mercado_principal [role="radiogroup"] label:has(input:checked) p,
 .st-key-nba_seccion [role="radiogroup"] label:has(input:checked) p {
- color:#ffffff!important;font-weight:850!important
+    color: var(--sport-nba) !important;
 }
-.stApp .st-key-btn_act_res_nba button:hover,
-.stApp .st-key-btn_act_cuotas_nba button:hover {
- background:#1a2535!important;color:#fff4f0!important;border-color:#ff6b35!important;box-shadow:0 0 10px rgba(255,107,53,0.3)!important
+
+[class*="st-key-nfl_"] [role="radiogroup"] label:has(input:checked),
+.st-key-nfl_vista_principal [role="radiogroup"] label:has(input:checked) {
+    background: var(--sport-nfl-soft) !important;
+    border: 1px solid var(--sport-nfl-border) !important;
+    color: var(--sport-nfl) !important;
 }
+[class*="st-key-nfl_"] [role="radiogroup"] label:has(input:checked) p,
+.st-key-nfl_vista_principal [role="radiogroup"] label:has(input:checked) p {
+    color: var(--sport-nfl) !important;
+}
+
 [class*="st-key-futbol_"] [role="radiogroup"] label:has(input:checked),
-.st-key-futbol_mercado_principal [role="radiogroup"] label:has(input:checked),
-.st-key-futbol_seccion [role="radiogroup"] label:has(input:checked){
- background:#00e676!important;color:#03140a!important;font-weight:850!important;box-shadow:0 0 14px rgba(0,230,118,0.45)!important
+.st-key-futbol_mercado_principal [role="radiogroup"] label:has(input:checked) {
+    background: var(--sport-futbol-soft) !important;
+    border: 1px solid var(--sport-futbol-border) !important;
+    color: var(--sport-futbol) !important;
 }
 [class*="st-key-futbol_"] [role="radiogroup"] label:has(input:checked) p,
-.st-key-futbol_mercado_principal [role="radiogroup"] label:has(input:checked) p,
-.st-key-futbol_seccion [role="radiogroup"] label:has(input:checked) p {
- color:#03140a!important;font-weight:850!important
-}
-.stApp .st-key-btn_liq_futbol button:hover,
-.stApp .st-key-btn_act_cuotas_futbol button:hover {
- background:#122b1e!important;color:#f0fff4!important;border-color:#00e676!important;box-shadow:0 0 10px rgba(0,230,118,0.3)!important
-}
-@media(max-width:760px){
- .block-container{padding-left:.8rem!important;padding-right:.8rem!important;padding-top:.8rem!important}
- [data-testid="stHorizontalBlock"]{flex-direction:column!important;gap:.7rem!important}
- [data-testid="stColumn"]{width:100%!important;flex:1 1 100%!important;min-width:0!important}
- [data-testid="stMetricValue"]{font-size:1.6rem!important;overflow-wrap:anywhere;white-space:normal!important}
- [data-testid="stMetricLabel"]{white-space:normal!important}
- [data-testid="stButton"] button,[data-testid="stDownloadButton"] button,[data-testid="stFormSubmitButton"] button,[data-testid="stPageLink"] a{width:100%;min-height:44px}
- [data-testid="stRadio"] [role="radiogroup"]{flex-wrap:wrap!important;gap:.5rem!important}
- [data-baseweb="tab-list"]{overflow-x:auto!important;gap:.6rem!important}
- [data-baseweb="tab"]{min-height:44px!important;white-space:nowrap}
- .bankroll-shell{flex-direction:column;align-items:flex-start!important}
- .bankroll-status{line-height:1.5;overflow-wrap:anywhere}
- .oracle-pick{padding:.85rem!important}.oracle-pick h3{font-size:1.05rem!important}
- .oracle-values{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] [data-testid="stMetric"]):not(:has([data-testid="stVerticalBlockBorderWrapper"])):not(:has([data-testid="stVerticalBlock"][data-border="true"])):not(:has([data-testid="stVerticalBlock"] [data-testid="stPageLink"])){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem!important}
- [data-testid="stMetric"]{padding:.5rem .6rem}
- .oracle-details summary{min-height:44px;display:flex;align-items:center}
- .oracle-detail{flex-direction:column;gap:.15rem}.oracle-detail strong{text-align:left}
- .oracle-values strong{overflow-wrap:anywhere}.oracle-selection{flex-wrap:wrap}
+.st-key-futbol_mercado_principal [role="radiogroup"] label:has(input:checked) p {
+    color: var(--sport-futbol) !important;
 }
 
-.stApp h1,.stApp .mlb-hero h1,.stApp .oracle-hero h1,.stApp .soccer-view-hero h1,.stApp .nfl-view-hero h1,.stApp .parlay-hero h1{
- font-size:2rem!important;line-height:1.2!important;font-weight:800!important;letter-spacing:-.035em!important;margin:.35rem 0!important;overflow-wrap:anywhere
+[class*="st-key-mlb_"] [role="radiogroup"] label:has(input:checked),
+.st-key-mlb_section [role="radiogroup"] label:has(input:checked) {
+    background: var(--sport-mlb-soft) !important;
+    border: 1px solid var(--sport-mlb-border) !important;
+    color: var(--sport-mlb) !important;
 }
-.stApp .mlb-hero,.stApp .oracle-hero,.stApp .soccer-view-hero,.stApp .nfl-view-hero,.stApp .parlay-hero,.stApp .bankroll-hero{
- padding:1.15rem!important;border:1px solid #273245!important;border-radius:14px!important;background:#111720!important;margin:.6rem 0 1rem!important
-}
-.stApp .mlb-eyebrow{
- font-size:.72rem!important;letter-spacing:.12em!important;font-weight:800!important;color:#00e5ff!important
-}
-.stApp .oracle-eyebrow,.stApp .soccer-eyebrow,.stApp .nfl-eyebrow,.stApp .parlay-kicker,.stApp .bankroll-eyebrow{
- font-size:.72rem!important;letter-spacing:.12em!important;font-weight:800!important;color:#b7ff3c!important
-}
-.stApp .mlb-subtitle,.stApp .oracle-subtitle,.stApp .soccer-subtitle,.stApp .nfl-subtitle,.stApp .parlay-hero p,.stApp .bankroll-hero p{
- font-size:.94rem!important;line-height:1.5!important;color:#a8b4c5!important;margin:.4rem 0 0!important
-}
-.stApp [data-testid="stButton"] button,.stApp [data-testid="stDownloadButton"] button,.stApp [data-testid="stFormSubmitButton"] button,.stApp [data-testid="stPageLink"] a{
- background:#111720!important;color:#c6d1df!important;border:1px solid #45546a!important;border-radius:9px!important;min-height:44px; font-weight:650!important;margin-top:0!important
-}
-.stApp [data-testid="stColumn"] > div > [data-testid="stButton"]{margin-top:0!important;padding-top:0!important}
-.stApp .st-key-parlay_reload button,.stApp .st-key-comparison_refresh button,.stApp [data-testid="stFormSubmitButton"] button[kind="primary"]{
- background:#b7ff3c!important;color:#071006!important;border-color:#b7ff3c!important
-}
-.stApp [class*="st-key-actualizacion_manual_liga_mx"] button {
- background:#00e676!important;color:#04150b!important;border-color:#00e676!important;box-shadow:0 4px 14px rgba(0, 230, 118, 0.4)!important
-}
-.stApp [class*="st-key-actualizacion_manual_liga_mx"] button * {
- color:#04150b!important;font-weight:850!important
-}
-.stApp [class*="st-key-actualizacion_manual_liga_mx"] button:hover {
- background:#26f089!important;color:#04150b!important;border-color:#26f089!important;box-shadow:0 6px 20px rgba(0, 230, 118, 0.6)!important
-}
-.stApp .st-key-mlb_generate button:hover,
-.stApp [class*="st-key-actualizacion_manual_mlb"] button:hover {
- background:#1a2535!important;color:#eef3f8!important;border-color:#00e5ff!important;box-shadow:0 0 10px rgba(0, 229, 255, 0.25)!important
-}
-.stApp [data-testid="stButton"] button:hover,.stApp [data-testid="stDownloadButton"] button:hover,.stApp [data-testid="stFormSubmitButton"] button:hover,.stApp [data-testid="stPageLink"] a:hover{
- background:#1a2535!important;color:#eef3f8!important;border-color:#b7ff3c!important
-}
-.stApp button:focus-visible,.stApp a:focus-visible{outline:2px solid #b7ff3c!important;outline-offset:3px}
-.stApp [data-testid="stExpander"]{border-radius:12px!important;border-color:#273245!important}
-.stApp .oracle-pick{min-height:19rem;background:#111720;border:1px solid #273245;border-top:3px solid #8994a5;border-radius:14px;padding:1rem;margin:.4rem 0;box-sizing:border-box}
-.stApp .oracle-pick.mlb-card{
- min-height:auto!important;
- background:linear-gradient(145deg, #0b1524, #060c18)!important;
- border:1px solid #16263d!important;
- border-top:1px solid #16263d!important;
- border-radius:18px!important;
- padding:1.5rem 1.6rem 1.8rem 1.6rem!important;
- margin-bottom:1.5rem!important;
- box-shadow:0 4px 22px rgba(0, 0, 0, 0.35)!important;
- color:#eef3f8!important;
-}
-.stApp .oracle-pick.mlb-card:hover{
- border-color:rgba(0, 229, 255, 0.5)!important;
- border-top-color:rgba(0, 229, 255, 0.5)!important;
- box-shadow:0 6px 26px rgba(0, 229, 255, 0.12)!important;
-}
-.stApp .oracle-pick.nfl-card{
- min-height:auto!important;
- background:linear-gradient(145deg, #0e2218, #07140e)!important;
- border:1px solid #1a382a!important;
- border-top:1px solid #1a382a!important;
- border-radius:18px!important;
- padding:1.5rem 1.6rem 1.8rem 1.6rem!important;
- margin-bottom:1.5rem!important;
- box-shadow:0 4px 22px rgba(0, 0, 0, 0.35)!important;
- color:#eef3f8!important;
-}
-.stApp .oracle-pick.nfl-card:hover{
- border-color:rgba(183, 255, 60, 0.5)!important;
- border-top-color:rgba(183, 255, 60, 0.5)!important;
- box-shadow:0 6px 26px rgba(183, 255, 60, 0.12)!important;
-}
-.stApp .oracle-pick.ligamx-card{
- min-height:auto!important;
- background:linear-gradient(145deg, #0b1f15, #06140d)!important;
- border:1px solid #143523!important;
- border-top:1px solid #143523!important;
- border-radius:18px!important;
- padding:1.5rem 1.6rem 1.8rem 1.6rem!important;
- margin-bottom:1.5rem!important;
- box-shadow:0 4px 22px rgba(0, 0, 0, 0.35)!important;
- color:#eef3f8!important;
-}
-.stApp .oracle-pick.ligamx-card:hover{
- border-color:rgba(0, 230, 118, 0.5)!important;
- border-top-color:rgba(0, 230, 118, 0.5)!important;
- box-shadow:0 6px 26px rgba(0, 230, 118, 0.12)!important;
-}
-.stApp .oracle-pick h3{min-height:2.8em;line-height:1.4}
-.stApp .oracle-selection{min-height:3rem;align-items:flex-start}
-.stApp .oracle-values{min-height:2.6rem}
-.stApp .oracle-result{display:inline-flex;align-items:center;min-height:28px;padding:.2rem .6rem;border-radius:999px;background:#202b3b;color:#c6d1df;font-size:.76rem;max-width:100%;overflow-wrap:anywhere}
-.stApp .oracle-result:empty{display:none}
-.stApp .oracle-pick.won .oracle-result{background:#143529;color:#8aefb8}
-.stApp .oracle-pick.lost .oracle-result{background:#3a2028;color:#ff9da5}
-.stApp .oracle-pick.push .oracle-result{background:#352e1f;color:#f6d78e}
-.stApp .oracle-pick.won{border-top-color:#6ee7a1}.stApp .oracle-pick.lost{border-top-color:#ff6b76}
-.stApp .oracle-pick.pending{border-top-color:#8994a5}.stApp .oracle-pick.push{border-top-color:#f6c761}
-@media(min-width:761px){
- .stApp [data-testid="stHorizontalBlock"]:has(.oracle-pick)>[data-testid="stColumn"]{display:flex;flex-direction:column}
- .stApp [data-testid="stColumn"]:has(.oracle-pick)>[data-testid="stVerticalBlock"]{height:100%}
- .stApp [data-testid="stColumn"] [data-testid="stElementContainer"]:has(.oracle-pick){flex:1;display:flex;flex-direction:column}
- .stApp [data-testid="stColumn"] [data-testid="stMarkdown"]:has(.oracle-pick),.stApp [data-testid="stColumn"] [data-testid="stMarkdownContainer"]:has(.oracle-pick){flex:1;display:flex;flex-direction:column}
- .stApp [data-testid="stColumn"] .oracle-pick{flex:1}
-}
-@media(max-width:760px){
- .stApp .block-container{padding:.65rem .8rem 1.4rem!important}
- .stApp [data-testid="stVerticalBlock"]{gap:.65rem!important}
- .stApp [data-testid="stHorizontalBlock"]{gap:.55rem!important}
- .stApp h1,.stApp .mlb-hero h1,.stApp .oracle-hero h1,.stApp .soccer-view-hero h1,.stApp .nfl-view-hero h1,.stApp .parlay-hero h1{font-size:1.65rem!important}
- .stApp h2{font-size:1.3rem!important;line-height:1.3!important;padding:.35rem 0!important}
- .stApp .mlb-hero,.stApp .oracle-hero,.stApp .soccer-view-hero,.stApp .nfl-view-hero,.stApp .parlay-hero,.stApp .bankroll-hero{padding:.85rem!important;margin:.4rem 0 .65rem!important}
- .stApp .oracle-pick{padding:.85rem!important;margin:.25rem 0;min-height:18rem}
- .stApp [data-testid="stRadio"] [role="radiogroup"]{margin-bottom:.5rem!important}
+[class*="st-key-mlb_"] [role="radiogroup"] label:has(input:checked) p,
+.st-key-mlb_section [role="radiogroup"] label:has(input:checked) p {
+    color: var(--sport-mlb) !important;
 }
 
-:root{--oracle-bg:#080c13;--oracle-surface:#111720;--oracle-text:#eef3f8;--oracle-muted:#a8b4c5;--oracle-accent:#b7ff3c;--oracle-border:#273245}
-[data-testid="stAppViewContainer"]{background:var(--oracle-bg);color:var(--oracle-text)}
-[data-testid="stSidebar"]{background:#0d131d;border-right:1px solid var(--oracle-border)}
-[data-testid="stHeader"]{background:transparent}
-.oracle-sport-header{padding:1rem;border:1px solid var(--oracle-border);border-radius:14px;background:var(--oracle-surface);margin:.5rem 0 1rem}
-.oracle-sport-header p{color:var(--oracle-muted);margin:.25rem 0}
-[data-testid="stSlider"] [role="slider"]{background:var(--oracle-accent)!important}
-[data-baseweb="select"]>div{border-radius:9px!important;background:var(--oracle-surface)!important}
-.stApp [data-testid="stButton"] button:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:760px){.oracle-sport-header{padding:.8rem}.oracle-back-top{bottom:calc(4.5rem + env(safe-area-inset-bottom))}}
-
-.oracle-job-status{padding:.5rem .65rem;border-left:3px solid var(--oracle-accent);background:var(--oracle-surface);color:var(--oracle-muted);font-size:.8rem;overflow-wrap:anywhere}
-
-/* Modern Tabs styling */
+/* Tabs */
 .stTabs [data-baseweb="tab-list"] {
-    gap: 8px;
-    background-color: #0d1522;
-    padding: 6px;
-    border-radius: 12px;
-    border: 1px solid #1c2b42;
+    gap: 6px;
+    background: var(--bg-elevated);
+    padding: 4px;
+    border-radius: 11px;
+    border: 1px solid var(--border-default);
 }
+
 .stTabs [data-baseweb="tab"] {
-    height: 42px;
+    height: 38px;
     border-radius: 8px;
-    color: #8295b3;
-    font-weight: 700;
-    font-size: 0.9rem;
-    border: none;
-    background-color: transparent;
-    padding: 0 1.2rem;
-    transition: all 0.2s ease;
-}
-.stTabs [aria-selected="true"] {
-    background-color: rgba(0, 229, 255, 0.12) !important;
-    color: #00e5ff !important;
-    border: 1px solid rgba(0, 229, 255, 0.4) !important;
-    box-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
-}
-.stTabs [data-baseweb="tab-highlight"] { display: none; }
-
-/* MLB Diamond Cyan Styles */
-.mlb-shell {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: .78rem .95rem;
-    border: 1px solid #1c2b42;
-    border-radius: 13px;
-    background: #0b1424;
-    margin-bottom: .75rem;
-}
-.mlb-brand {
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-    font-weight: 800;
-    letter-spacing: .02em;
-}
-.mlb-logo {
-    width: 34px;
-    height: 34px;
-    display: inline-grid;
-    place-items: center;
-    border-radius: 10px;
-    background: #00e5ff;
-    color: #040d1a;
-    font-weight: 900;
-    font-size: 1.15rem;
-}
-.mlb-accent { color: #00e5ff; }
-.mlb-status { color: #8295b3; font-size: .78rem; font-weight: 700; }
-.mlb-view-hero {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 1rem;
-    margin: .9rem 0 1.25rem;
-    padding: 1.15rem;
-    border: 1px solid #1c2b42;
-    border-radius: 14px;
-    background: #0b1424;
-}
-.mlb-eyebrow {
-    color: #00e5ff;
-    font-size: .72rem;
-    font-weight: 800;
-    letter-spacing: .12em;
-}
-.mlb-view-hero h1 {
-    margin: .22rem 0 .15rem;
-    color: #f5f8fb;
-    font-size: clamp(1.75rem, 3vw, 2.45rem);
-}
-.mlb-subtitle { color: #8295b3; font-size: .88rem; }
-
-/* NBA Orange Glow Styles */
-.nba-shell {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: .78rem .95rem;
-    border: 1px solid #2d1810;
-    border-radius: 13px;
-    background: #140b08;
-    margin-bottom: .75rem;
-}
-.nba-brand {
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-    font-weight: 800;
-    letter-spacing: .02em;
-}
-.nba-logo {
-    width: 34px;
-    height: 34px;
-    display: inline-grid;
-    place-items: center;
-    border-radius: 10px;
-    background: #ff6b35;
-    color: #ffffff;
-    font-weight: 900;
-    font-size: 1.15rem;
-}
-.nba-accent { color: #ff6b35; }
-.nba-status { color: #b38b7d; font-size: .78rem; font-weight: 700; }
-.nba-view-hero {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 1rem;
-    margin: .9rem 0 1.25rem;
-    padding: 1.15rem;
-    border: 1px solid #2d1810;
-    border-radius: 14px;
-    background: #140b08;
-}
-.nba-eyebrow {
-    color: #ff6b35;
-    font-size: .72rem;
-    font-weight: 800;
-    letter-spacing: .12em;
-}
-.nba-view-hero h1 {
-    margin: .22rem 0 .15rem;
-    color: #fff4f0;
-    font-size: clamp(1.75rem, 3vw, 2.45rem);
-}
-.nba-subtitle { color: #b38b7d; font-size: .88rem; }
-.nba-card {
-    background: linear-gradient(145deg, #140b08, #0a0604) !important;
-    border: 1px solid #2d1810 !important;
-    border-radius: 16px !important;
-    padding: 1.4rem !important;
-    margin-bottom: 1.25rem !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
-    transition: transform 0.15s ease, border-color 0.15s ease !important;
-}
-.nba-card:hover {
-    border-color: rgba(255, 107, 53, 0.45) !important;
-    box-shadow: 0 6px 24px rgba(255, 107, 53, 0.15) !important;
-}
-.nba-rec-box {
-    background: linear-gradient(145deg, #241108, #140b08) !important;
-    border: 1px solid rgba(255, 107, 53, 0.45) !important;
-    border-radius: 12px;
-    padding: 0.85rem 1.15rem;
-    margin-top: 0.85rem;
-    margin-bottom: 0.6rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 4px 18px rgba(255, 107, 53, 0.15) !important;
-}
-.nba-rec-title {
-    color: #ff6b35;
-    font-size: 0.72rem;
-    font-weight: 850;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-.nba-rec-sel {
-    color: #ffffff;
-    font-size: 1.05rem;
-    font-weight: 800;
-}
-.nba-stat-pill {
-    background: #1c0e09;
-    padding: 0.35rem 0.65rem;
-    border-radius: 8px;
-    font-size: 0.82rem;
-    color: #e0a38f;
-    border: 1px solid #3d1c10;
-}
-
-/* Fútbol Pitch Emerald Styles */
-.futbol-shell {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: .78rem .95rem;
-    border: 1px solid #143522;
-    border-radius: 13px;
-    background: #091710;
-    margin-bottom: .75rem;
-}
-.futbol-brand {
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-    font-weight: 800;
-    letter-spacing: .02em;
-}
-.futbol-logo {
-    width: 34px;
-    height: 34px;
-    display: inline-grid;
-    place-items: center;
-    border-radius: 10px;
-    background: #00e676;
-    color: #03140a;
-    font-weight: 900;
-    font-size: 1.15rem;
-}
-.futbol-accent { color: #00e676; }
-.futbol-status { color: #8ba797; font-size: .78rem; font-weight: 700; }
-
-/* ==========================================================================
-   Home & Dashboard Styles (Oráculo Sports AI)
-   ========================================================================== */
-.home-hero-card {
-    background: linear-gradient(135deg, rgba(16, 24, 38, 0.95), rgba(8, 12, 19, 0.98));
-    border: 1px solid #1e2c3f;
-    border-radius: 16px;
-    padding: 1.25rem 1.4rem;
-    margin-bottom: 1.2rem;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-    position: relative;
-    overflow: hidden;
-}
-.home-hero-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #00e5ff 0%, #b7ff3c 33%, #00e676 66%, #ff6b35 100%);
-}
-.home-hero-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-}
-.home-hero-title {
-    font-size: 1.65rem;
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    color: #ffffff;
-    margin: 0.2rem 0;
-}
-.home-hero-sub {
+    color: var(--text-secondary);
+    font-weight: 600;
     font-size: 0.85rem;
-    color: #94a3b8;
-    margin: 0;
-}
-.home-sport-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.75rem;
-    font-weight: 750;
-    padding: 0.25rem 0.55rem;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.home-live-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.7rem;
-    font-weight: 850;
-    letter-spacing: 0.08em;
-    padding: 0.3rem 0.7rem;
-    border-radius: 20px;
-    background: rgba(0, 230, 118, 0.12);
-    color: #00e676;
-    border: 1px solid rgba(0, 230, 118, 0.35);
-}
-.home-pulse-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #00e676;
-    box-shadow: 0 0 8px #00e676;
-}
-
-/* Top Picks Cards */
-.top-pick-card {
-    background: linear-gradient(145deg, #101826, #090e17);
-    border: 1px solid #1e2c3f;
-    border-radius: 14px;
-    padding: 1.15rem;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-.top-pick-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
-}
-.top-pick-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.25rem 0.65rem;
-    border-radius: 20px;
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-}
-.top-pick-match {
-    font-size: 0.98rem;
-    font-weight: 800;
-    color: #f1f5f9;
-    margin: 0.45rem 0;
-    line-height: 1.35;
-    min-height: 2.7rem;
-}
-.top-pick-box {
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 10px;
-    padding: 0.75rem 0.9rem;
-    margin: 0.5rem 0;
-}
-.top-pick-sel {
-    color: #ffffff;
-    font-size: 1.18rem;
-    font-weight: 900;
-    letter-spacing: -0.01em;
-    margin: 0.2rem 0 0.35rem;
-}
-.top-pick-prob {
-    font-size: 1.65rem;
-    font-weight: 900;
-    line-height: 1;
-    font-family: monospace;
-    letter-spacing: -0.02em;
-}
-.top-pick-btn {
-    display: block;
-    text-align: center;
-    padding: 0.5rem 0.8rem;
-    border-radius: 9px;
-    font-size: 0.82rem;
-    font-weight: 800;
-    text-decoration: none !important;
-    transition: all 0.2s ease;
-    margin-top: 0.6rem;
     border: 1px solid transparent;
-}
-.top-pick-btn:hover {
-    filter: brightness(1.15);
-    transform: scale(1.01);
+    padding: 0 1rem;
+    transition: all 0.15s ease;
 }
 
-/* Tus deportes card highlights */
-.st-key-home_sport_mlb [data-testid="stVerticalBlockBorderWrapper"] {
-    border-top: 3px solid #475569 !important;
-    opacity: 0.88;
-    border-radius: 14px !important;
-    transition: box-shadow 0.2s ease;
-}
-.st-key-home_sport_mlb [data-testid="stVerticalBlockBorderWrapper"]:hover {
-    box-shadow: 0 4px 20px rgba(0, 229, 255, 0.15) !important;
+.stTabs [data-baseweb="tab"]:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
 }
 
-.st-key-home_sport_nfl_totales [data-testid="stVerticalBlockBorderWrapper"] {
-    border-top: 3px solid #b7ff3c !important;
-    border-radius: 14px !important;
-    transition: box-shadow 0.2s ease;
-}
-.st-key-home_sport_nfl_totales [data-testid="stVerticalBlockBorderWrapper"]:hover {
-    box-shadow: 0 4px 20px rgba(183, 255, 60, 0.15) !important;
-}
-
-.st-key-home_sport_liga_mx [data-testid="stVerticalBlockBorderWrapper"] {
-    border-top: 3px solid #00e676 !important;
-    border-radius: 14px !important;
-    transition: box-shadow 0.2s ease;
-}
-.st-key-home_sport_liga_mx [data-testid="stVerticalBlockBorderWrapper"]:hover {
-    box-shadow: 0 4px 20px rgba(0, 230, 118, 0.15) !important;
-}
-
-.st-key-home_sport_nba [data-testid="stVerticalBlockBorderWrapper"] {
-    border-top: 3px solid #ff6b35 !important;
-    border-radius: 14px !important;
-    transition: box-shadow 0.2s ease;
-}
-.st-key-home_sport_nba [data-testid="stVerticalBlockBorderWrapper"]:hover {
-    box-shadow: 0 4px 20px rgba(255, 107, 53, 0.15) !important;
-}
-
-.st-key-home_performance_card [data-testid="stVerticalBlockBorderWrapper"] {
-    border-top: 3px solid #a78bfa !important;
-    border-radius: 14px !important;
-    transition: box-shadow 0.2s ease;
-}
-.st-key-home_performance_card [data-testid="stVerticalBlockBorderWrapper"]:hover {
-    box-shadow: 0 4px 20px rgba(167, 139, 250, 0.15) !important;
-}
-
-/* Metric Cards in Dashboard */
-[data-testid="stMetric"] {
-    background: linear-gradient(135deg, #101826, #090e17) !important;
-    border: 1px solid #1e2c3f !important;
-    border-radius: 12px !important;
-    padding: 0.85rem 1.1rem !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2) !important;
-}
-[data-testid="stMetricLabel"] {
-    color: #94a3b8 !important;
-    font-size: 0.8rem !important;
+.stTabs [aria-selected="true"] {
+    background: var(--accent-soft) !important;
+    color: var(--accent-bright) !important;
+    border: 1px solid var(--accent-border) !important;
     font-weight: 700 !important;
 }
+
+.stTabs [data-baseweb="tab-highlight"],
+.stTabs [data-baseweb="tab-border"] {
+    display: none !important;
+}
+
+/* Metric KPI Tiles */
+[data-testid="stMetric"] {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 0.85rem 1.05rem !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--text-secondary) !important;
+    font-size: 0.76rem !important;
+    font-weight: 650 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+}
+
 [data-testid="stMetricValue"] {
-    color: #ffffff !important;
+    color: var(--text-primary) !important;
     font-size: 1.55rem !important;
-    font-weight: 850 !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.02em !important;
 }
 
-/* Agenda Matches Sport Accents */
-.agenda-match.nba { border-left-color: #ff6b35 !important; }
-.agenda-match.nba .agenda-sport { color: #ff6b35 !important; }
-.agenda-match.futbol { border-left-color: #00e676 !important; }
-.agenda-match.futbol .agenda-sport { color: #00e676 !important; }
-.agenda-match.mlb { border-left-color: #00e5ff !important; }
-.agenda-match.mlb .agenda-sport { color: #00e5ff !important; }
-.agenda-match.nfl { border-left-color: #b7ff3c !important; }
-.agenda-match.nfl .agenda-sport { color: #b7ff3c !important; }
-
-/* Sport Hub Market Chips */
-.sport-market-chip {
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    padding: 0.65rem 0.8rem;
-    margin: 0.45rem 0;
-}
-.sport-chip-badge {
-    background: rgba(255, 255, 255, 0.08);
-    color: #e2e8f0;
-    font-size: 0.72rem;
-    font-weight: 850;
-    padding: 0.2rem 0.5rem;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-}
-.perf-tag-badge {
-    background: rgba(167, 139, 250, 0.14);
-    color: #a78bfa;
-    border: 1px solid rgba(167, 139, 250, 0.35);
-    font-size: 0.7rem;
-    font-weight: 850;
-    letter-spacing: 0.08em;
-    padding: 0.22rem 0.65rem;
-    border-radius: 20px;
+/* Expanders & Bordered Containers */
+.stApp [data-testid="stExpander"] {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-lg) !important;
 }
 
-/* Sport Buttons in Home Dashboard */
-.st-key-home_sport_mlb [data-testid="stPageLink"] a {
-    background: rgba(0, 229, 255, 0.08) !important;
-    border: 1px solid rgba(0, 229, 255, 0.35) !important;
-    color: #00e5ff !important;
-    font-weight: 850 !important;
-    border-radius: 9px !important;
-    justify-content: center !important;
-    transition: all 0.2s ease !important;
-}
-.st-key-home_sport_mlb [data-testid="stPageLink"] a:hover {
-    background: #00e5ff !important;
-    color: #040d1a !important;
-    box-shadow: 0 0 16px rgba(0, 229, 255, 0.45) !important;
+.stApp [data-testid="stExpander"] summary {
+    color: var(--text-primary) !important;
+    font-weight: 650 !important;
+    font-size: 0.88rem !important;
 }
 
-.st-key-home_sport_nfl_totales [data-testid="stPageLink"] a {
-    background: rgba(183, 255, 60, 0.08) !important;
-    border: 1px solid rgba(183, 255, 60, 0.35) !important;
-    color: #b7ff3c !important;
-    font-weight: 850 !important;
-    border-radius: 9px !important;
-    justify-content: center !important;
-    transition: all 0.2s ease !important;
-}
-.st-key-home_sport_nfl_totales [data-testid="stPageLink"] a:hover {
-    background: #b7ff3c !important;
-    color: #071006 !important;
-    box-shadow: 0 0 16px rgba(183, 255, 60, 0.45) !important;
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-lg) !important;
 }
 
-.st-key-home_sport_liga_mx [data-testid="stPageLink"] a {
-    background: rgba(0, 230, 118, 0.08) !important;
-    border: 1px solid rgba(0, 230, 118, 0.35) !important;
-    color: #00e676 !important;
-    font-weight: 850 !important;
-    border-radius: 9px !important;
-    justify-content: center !important;
-    transition: all 0.2s ease !important;
-}
-.st-key-home_sport_liga_mx [data-testid="stPageLink"] a:hover {
-    background: #00e676 !important;
-    color: #03140a !important;
-    box-shadow: 0 0 16px rgba(0, 230, 118, 0.45) !important;
+/* Inputs & Selects */
+[data-baseweb="select"] > div,
+[data-baseweb="input"] > div {
+    border-radius: var(--radius-md) !important;
+    background: var(--bg-elevated) !important;
+    border-color: var(--border-default) !important;
 }
 
-.st-key-home_sport_nba [data-testid="stPageLink"] a {
-    background: rgba(255, 107, 53, 0.08) !important;
-    border: 1px solid rgba(255, 107, 53, 0.35) !important;
-    color: #ff6b35 !important;
-    font-weight: 850 !important;
-    border-radius: 9px !important;
-    justify-content: center !important;
-    transition: all 0.2s ease !important;
-}
-.st-key-home_sport_nba [data-testid="stPageLink"] a:hover {
-    background: #ff6b35 !important;
-    color: #ffffff !important;
-    box-shadow: 0 0 16px rgba(255, 107, 53, 0.45) !important;
-}
-
-.st-key-home_performance_card [data-testid="stPageLink"] a {
-    background: rgba(167, 139, 250, 0.08) !important;
-    border: 1px solid rgba(167, 139, 250, 0.35) !important;
-    color: #a78bfa !important;
-    font-weight: 850 !important;
-    border-radius: 9px !important;
-    justify-content: center !important;
-    transition: all 0.2s ease !important;
-}
-.st-key-home_performance_card [data-testid="stPageLink"] a:hover {
-    background: #a78bfa !important;
-    color: #0f0a1c !important;
-    box-shadow: 0 0 16px rgba(167, 139, 250, 0.45) !important;
-}
-
-/* Top Picks Action Buttons */
-.stApp [class*="st-key-btn_top_pick_"] button {
-    border-radius: 9px !important;
-    min-height: 42px !important;
-    font-weight: 850 !important;
-    font-size: 0.85rem !important;
-    transition: all 0.2s ease !important;
-    letter-spacing: 0.02em !important;
-}
-
-.stApp [class*="st-key-btn_top_pick_nba"] button {
-    background: rgba(255, 107, 53, 0.1) !important;
-    color: #ff6b35 !important;
-    border: 1px solid rgba(255, 107, 53, 0.45) !important;
-}
-.stApp [class*="st-key-btn_top_pick_nba"] button:hover {
-    background: #ff6b35 !important;
-    color: #ffffff !important;
-    box-shadow: 0 0 16px rgba(255, 107, 53, 0.5) !important;
-    border-color: #ff6b35 !important;
-}
-
-.stApp [class*="st-key-btn_top_pick_nfl"] button {
-    background: rgba(183, 255, 60, 0.1) !important;
-    color: #b7ff3c !important;
-    border: 1px solid rgba(183, 255, 60, 0.45) !important;
-}
-.stApp [class*="st-key-btn_top_pick_nfl"] button:hover {
-    background: #b7ff3c !important;
-    color: #071006 !important;
-    box-shadow: 0 0 16px rgba(183, 255, 60, 0.5) !important;
-    border-color: #b7ff3c !important;
-}
-
-.stApp [class*="st-key-btn_top_pick_futbol"] button {
-    background: rgba(0, 230, 118, 0.1) !important;
-    color: #00e676 !important;
-    border: 1px solid rgba(0, 230, 118, 0.45) !important;
-}
-.stApp [class*="st-key-btn_top_pick_futbol"] button:hover {
-    background: #00e676 !important;
-    color: #03140a !important;
-    box-shadow: 0 0 16px rgba(0, 230, 118, 0.5) !important;
-    border-color: #00e676 !important;
-}
-
-.stApp [class*="st-key-btn_top_pick_mlb"] button {
-    background: rgba(0, 229, 255, 0.1) !important;
-    color: #00e5ff !important;
-    border: 1px solid rgba(0, 229, 255, 0.45) !important;
-}
-.stApp [class*="st-key-btn_top_pick_mlb"] button:hover {
-    background: #00e5ff !important;
-    color: #040d1a !important;
-    box-shadow: 0 0 16px rgba(0, 229, 255, 0.5) !important;
-    border-color: #00e5ff !important;
-}
-
-/* ==========================================================================
-   Tarjetas de Partidos NBA (pages/4_🏀_NBA.py)
-   ========================================================================== */
-.card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.8rem;
-    color: #a4978e;
-    margin-bottom: 0.85rem;
-    border-bottom: 1px solid #23160e;
-    padding-bottom: 0.55rem;
-}
-
-.badge-time {
-    background: #23160e;
-    color: #ff8c33;
-    border: 1px solid #3d2415;
-    padding: 0.25rem 0.65rem;
-    border-radius: 6px;
-    font-weight: 750;
-    font-size: 0.8rem;
-}
-
-.badge-conf-alta {
-    background: rgba(255, 107, 0, 0.22);
-    color: #ff8c33;
-    border: 1px solid rgba(255, 107, 0, 0.65);
-    padding: 0.25rem 0.7rem;
-    border-radius: 6px;
-    font-weight: 850;
-    font-size: 0.78rem;
-    white-space: nowrap;
-}
-
-.badge-conf-media {
-    background: rgba(255, 140, 51, 0.12);
-    color: #ffaa66;
-    border: 1px solid rgba(255, 140, 51, 0.4);
-    padding: 0.25rem 0.7rem;
-    border-radius: 6px;
-    font-weight: 750;
-    font-size: 0.78rem;
-    white-space: nowrap;
-}
-
-.teams-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.85rem;
-    border-bottom: 1px solid #23160e;
-}
-
-.team-name {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: #ffffff;
-}
-
-.team-sub {
-    color: #a4978e;
-    font-size: 0.82rem;
-    margin-top: 0.15rem;
-}
-
-.pick-box {
-    background: linear-gradient(145deg, rgba(255, 107, 0, 0.12), rgba(255, 60, 0, 0.05)) !important;
-    border: 1px solid rgba(255, 140, 51, 0.5) !important;
-    border-radius: 12px;
-    padding: 0.85rem 1.15rem;
-    margin-top: 0.85rem;
-    margin-bottom: 0.65rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 4px 18px rgba(255, 107, 0, 0.15);
-}
-
-.pick-title {
-    color: #ff8c33;
-    font-size: 0.72rem;
-    font-weight: 850;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.pick-sel {
-    color: #ffffff;
-    font-size: 1.18rem;
-    font-weight: 900;
-    margin: 0.15rem 0;
-}
-
-.stat-pill {
-    display: inline-block;
-    background: #1e150e;
-    padding: 0.35rem 0.65rem;
-    border-radius: 8px;
-    font-size: 0.82rem;
-    color: #d8c6b8;
-    border: 1px solid #382518;
-    margin-top: 0.35rem;
-}
-
-/* ==========================================================================
-   Encabezados Shell de Marca por Deporte (MLB, Fútbol, NBA)
-   ========================================================================== */
-.mlb-shell {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: .78rem .95rem;
-    border: 1px solid #16263d;
-    border-radius: 13px;
-    background: #091524;
-    margin-bottom: .75rem;
-}
-.mlb-brand {
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-    font-weight: 800;
-    letter-spacing: .02em;
-}
-.mlb-logo {
-    width: 34px;
-    height: 34px;
-    display: inline-grid;
-    place-items: center;
-    border-radius: 10px;
-    background: #00e5ff;
-    color: #031422;
-    font-weight: 900;
-}
-.mlb-accent { color: #00e5ff; }
-.mlb-status { color: #8295b3; font-size: .78rem; font-weight: 600; }
-
-.futbol-shell {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: .78rem .95rem;
-    border: 1px solid #143523;
-    border-radius: 13px;
-    background: #0b1f15;
-    margin-bottom: .75rem;
-}
-.futbol-brand {
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-    font-weight: 800;
-    letter-spacing: .02em;
-}
-.futbol-logo {
-    width: 34px;
-    height: 34px;
-    display: inline-grid;
-    place-items: center;
-    border-radius: 10px;
-    background: #00e676;
-    color: #04150b;
-    font-weight: 900;
-}
-.futbol-accent { color: #00e676; }
-.futbol-status { color: #8ba797; font-size: .78rem; font-weight: 600; }
-
-.nba-shell {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: .78rem .95rem;
-    border: 1px solid #352114;
-    border-radius: 13px;
-    background: #140e09;
-    margin-bottom: .75rem;
-}
-.nba-brand {
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-    font-weight: 800;
-    letter-spacing: .02em;
-}
-.nba-logo {
-    width: 34px;
-    height: 34px;
-    display: inline-grid;
-    place-items: center;
-    border-radius: 10px;
-    background: #ff6b00;
-    color: #ffffff;
-    font-weight: 900;
-}
-.nba-accent { color: #ff8c33; }
-.nba-status { color: #a4978e; font-size: .78rem; font-weight: 600; }
-
-.calib-shell {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: .78rem .95rem;
-    border: 1px solid #2e1a47;
-    border-radius: 13px;
-    background: #130a21;
-    margin-bottom: .75rem;
-}
-.calib-brand {
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-    font-weight: 800;
-    letter-spacing: .02em;
-}
-.calib-logo {
-    width: 34px;
-    height: 34px;
-    display: inline-grid;
-    place-items: center;
-    border-radius: 10px;
-    background: #a855f7;
-    color: #ffffff;
-    font-weight: 900;
-}
-.calib-accent { color: #c084fc; }
-.calib-status { color: #a89bc2; font-size: .78rem; font-weight: 600; }
-
-.badge-ev {
-    background: rgba(34, 197, 94, 0.18);
-    color: #4ade80;
-    border: 1px solid rgba(34, 197, 94, 0.6);
-    padding: 0.2rem 0.55rem;
-    border-radius: 6px;
-    font-weight: 850;
-    font-size: 0.78rem;
-    letter-spacing: 0.03em;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    box-shadow: 0 0 10px rgba(74, 222, 128, 0.25);
-}
-
-.badge-league {
-    background: #113322;
-    color: #00e676;
-    border: 1px solid #1b4d33;
-    padding: 0.25rem 0.6rem;
-    border-radius: 6px;
-    font-weight: 800;
-    font-size: 0.78rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-}
-
-/* ==========================================================================
-   ESTILOS PREMIUM PARA TABLAS Y DATAFRAMES (STREAMLIT DATA GRIDS)
-   ========================================================================== */
-[data-testid="stDataFrame"] {
-    border: 1px solid rgba(255, 255, 255, 0.09) !important;
-    border-radius: 12px !important;
-    overflow: hidden !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28) !important;
-    background: rgba(14, 20, 32, 0.65) !important;
-    backdrop-filter: blur(8px) !important;
-    margin-top: 0.4rem !important;
-    margin-bottom: 1.1rem !important;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
-}
-
-[data-testid="stDataFrame"]:hover {
-    border-color: rgba(0, 229, 255, 0.3) !important;
-    box-shadow: 0 8px 28px rgba(0, 229, 255, 0.08), 0 4px 20px rgba(0, 0, 0, 0.35) !important;
-}
-
+/* DataFrames & Tables */
+[data-testid="stDataFrame"],
 [data-testid="stTable"] {
-    border: 1px solid rgba(255, 255, 255, 0.09) !important;
-    border-radius: 12px !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-lg) !important;
     overflow: hidden !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28) !important;
-    background: rgba(14, 20, 32, 0.65) !important;
-    backdrop-filter: blur(8px) !important;
-    margin-top: 0.4rem !important;
-    margin-bottom: 1.1rem !important;
+    background: var(--bg-surface) !important;
+    box-shadow: var(--shadow-sm) !important;
 }
 
 [data-testid="stTable"] table {
     width: 100% !important;
     border-collapse: separate !important;
     border-spacing: 0 !important;
-    color: #e2e8f0 !important;
-    font-size: 0.88rem !important;
+    font-size: 0.85rem !important;
+    font-variant-numeric: tabular-nums;
 }
 
 [data-testid="stTable"] th {
-    background: rgba(22, 31, 48, 0.9) !important;
-    color: #94a3b8 !important;
+    background: var(--bg-elevated) !important;
+    color: var(--text-secondary) !important;
     font-weight: 700 !important;
     text-transform: uppercase !important;
-    font-size: 0.76rem !important;
+    font-size: 0.72rem !important;
     letter-spacing: 0.05em !important;
-    padding: 0.75rem 1rem !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 0.7rem 0.9rem !important;
+    border-bottom: 1px solid var(--border-default) !important;
 }
 
 [data-testid="stTable"] td {
-    padding: 0.7rem 1rem !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+    padding: 0.65rem 0.9rem !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    color: var(--text-primary) !important;
 }
 
 [data-testid="stTable"] tr:hover td {
-    background: rgba(255, 255, 255, 0.03) !important;
+    background: rgba(255, 255, 255, 0.025) !important;
 }
 
-
-
-
-
-
-
-
-
-/* ============================================================
-   PREMIUM SIDEBAR & EXPANDER DESIGN SYSTEM
-   ============================================================ */
-[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #070c14 0%, #0a111c 100%) !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+/* ============================================================================
+   5. HOME DASHBOARD (HERO, KPI STRIP, SPORT HUBS, TOP PICKS, AGENDA)
+   ============================================================================ */
+.home-hero-card {
+    background: linear-gradient(135deg, #121722 0%, #0B0E15 100%);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-xl);
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.15rem;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
 }
 
-/* Sidebar Section Header */
-.sidebar-header-box {
+.home-hero-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--sport-nba) 45%, var(--sport-nfl) 75%, var(--sport-mlb) 100%);
+}
+
+.home-hero-header {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.6rem 0.85rem;
-    margin: 0.5rem 0 0.85rem 0;
-    border-radius: 10px;
-    background: rgba(0, 229, 255, 0.06);
-    border: 1px solid rgba(0, 229, 255, 0.18);
+    flex-wrap: wrap;
+    gap: 0.9rem;
 }
-.sidebar-live-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #00e5ff;
-    box-shadow: 0 0 10px #00e5ff;
-    animation: sidebarPulse 2s infinite ease-in-out;
-}
-@keyframes sidebarPulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.85); }
-}
-.sidebar-header-title {
-    font-size: 0.74rem;
+
+.home-hero-title {
+    font-size: 1.65rem;
     font-weight: 850;
-    color: #e2e8f0;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin: 0.25rem 0 0.15rem;
 }
 
-/* Premium Expander Styling in Sidebar */
-[data-testid="stSidebar"] [data-testid="stExpander"] {
-    background: linear-gradient(145deg, #0d1522 0%, #080d16 100%) !important;
-    border: 1px solid #1a283e !important;
-    border-radius: 14px !important;
-    margin-bottom: 0.85rem !important;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4) !important;
-    overflow: hidden !important;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+.home-hero-sub {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    margin: 0;
 }
 
-[data-testid="stSidebar"] [data-testid="stExpander"]:hover {
-    border-color: rgba(0, 229, 255, 0.45) !important;
-    box-shadow: 0 6px 24px rgba(0, 229, 255, 0.1) !important;
+.home-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    padding: 0.24rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+    border: 1px solid var(--accent-border);
 }
 
-[data-testid="stSidebar"] [data-testid="stExpander"] summary {
-    background: transparent !important;
-    color: #f1f5f9 !important;
-    font-weight: 800 !important;
-    font-size: 0.90rem !important;
-    letter-spacing: 0.01em !important;
-    padding: 0.75rem 0.95rem !important;
-    border-radius: 13px !important;
-    transition: background 0.2s ease !important;
+.home-pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    animation: oqPulse 2.2s infinite ease-in-out;
 }
 
-[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover {
-    background: rgba(255, 255, 255, 0.04) !important;
-    color: #00e5ff !important;
-}
-
-[data-testid="stSidebar"] [data-testid="stExpander"] summary svg {
-    color: #00e5ff !important;
-    transition: transform 0.2s ease !important;
-}
-
-[data-testid="stSidebar"] [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
-    background: rgba(0, 0, 0, 0.2) !important;
-    padding: 0.75rem 0.85rem !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
-}
-
-/* Telegram / Alerts Card in Sidebar */
-.sidebar-alert-card {
-    background: rgba(0, 230, 118, 0.05);
-    border: 1px solid rgba(0, 230, 118, 0.2);
-    border-radius: 10px;
-    padding: 0.6rem 0.75rem;
-    margin-bottom: 0.75rem;
-}
-.sidebar-status-pill {
+.home-sport-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.28rem 0.62rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-default);
+}
+
+/* Section Headers */
+.oq-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin: 1.25rem 0 0.65rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.oq-section-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.oq-section-sub {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Top Picks Cards */
+.top-pick-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.05rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.top-pick-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+}
+
+.top-pick-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.7rem;
+    font-weight: 750;
+}
+
+.top-pick-match {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0.45rem 0 0.35rem;
+    line-height: 1.35;
+}
+
+.top-pick-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 0.8rem;
+    margin: 0.35rem 0 0.55rem;
+}
+
+.top-pick-sel {
+    color: #FFFFFF;
+    font-size: 1.04rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    margin: 0.15rem 0 0.3rem;
+}
+
+.top-pick-prob {
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* Sport Hub Cards in Home */
+.st-key-home_sports [data-testid="stHorizontalBlock"] { align-items: stretch; }
+.st-key-home_sports [data-testid="stColumn"] > [data-testid="stVerticalBlock"] { height: 100%; flex: 1; }
+.st-key-home_sports [data-testid="stElementContainer"]:has(> [data-testid="stPageLink"]) { margin-top: auto; }
+
+.st-key-home_sport_nba [data-testid="stVerticalBlockBorderWrapper"] { border-top: 2px solid var(--sport-nba) !important; }
+.st-key-home_sport_nfl_totales [data-testid="stVerticalBlockBorderWrapper"] { border-top: 2px solid var(--sport-nfl) !important; }
+.st-key-home_sport_liga_mx [data-testid="stVerticalBlockBorderWrapper"] { border-top: 2px solid var(--sport-futbol) !important; }
+.st-key-home_sport_mlb [data-testid="stVerticalBlockBorderWrapper"] { border-top: 2px solid #475569 !important; opacity: 0.86; }
+.st-key-home_performance_card [data-testid="stVerticalBlockBorderWrapper"] { border-top: 2px solid var(--sport-perf) !important; }
+
+.sport-market-chip {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.6rem 0.75rem;
+    margin: 0.4rem 0;
+}
+
+.sport-chip-badge {
+    background: var(--bg-surface-2);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.16rem 0.48rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+}
+
+.perf-tag-badge {
+    background: var(--sport-perf-soft);
+    color: var(--sport-perf);
+    border: 1px solid var(--sport-perf-border);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+}
+
+/* ============================================================================
+   6. UNIVERSAL PICK CARD (OBSIDIAN QUANT — FLAT HIERARCHY, ZERO DOUBLE BORDERS)
+   ============================================================================ */
+.oq-pick-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 0.75rem;
+}
+
+.oq-pick-title {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+}
+
+.oq-pick-market-tag {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.12rem 0.48rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-default);
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 650;
+    vertical-align: middle;
+}
+
+.oq-pick-sub {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-top: 0.22rem;
+}
+
+.oq-pick-badges {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.oq-tier-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.16rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--warn-soft);
+    color: #FBBF24;
+    border: 1px solid var(--warn-border);
     font-size: 0.72rem;
     font-weight: 800;
-    color: #4ade80;
-    background: rgba(74, 222, 128, 0.12);
-    border: 1px solid rgba(74, 222, 128, 0.3);
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.25rem;
 }
 
-/* Action button inside sidebar expander */
-.stApp [data-testid="stSidebar"] .stButton button[kind="primary"],
-.stApp [data-testid="stSidebar"] .st-key-btn_alerta_sidebar button {
-    background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%) !important;
-    color: #ffffff !important;
-    font-weight: 850 !important;
-    letter-spacing: 0.02em !important;
-    border: none !important;
-    border-radius: 10px !important;
-    box-shadow: 0 4px 16px rgba(0, 114, 255, 0.35) !important;
-    transition: all 0.2s ease !important;
-}
-
-.stApp [data-testid="stSidebar"] .stButton button[kind="primary"]:hover,
-.stApp [data-testid="stSidebar"] .st-key-btn_alerta_sidebar button:hover {
-    transform: translateY(-1px) !important;
-    box-shadow: 0 6px 20px rgba(0, 198, 255, 0.55) !important;
-}
-
-/* Sidebar Footer Badge */
-.sidebar-footer-card {
-    margin-top: 1.5rem;
-    padding: 0.85rem;
-    background: rgba(13, 21, 34, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 12px;
-    text-align: center;
-}
-.sidebar-sports-pills {
-    display: flex;
-    justify-content: center;
-    gap: 0.35rem;
-    flex-wrap: wrap;
-    margin-bottom: 0.45rem;
-}
-.sidebar-sport-tag {
-    font-size: 0.68rem;
-    font-weight: 750;
-    padding: 0.18rem 0.45rem;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #94a3b8;
-}
-.sidebar-footer-caption {
-    font-size: 0.70rem;
+.oq-ev-value {
+    font-family: var(--font-mono);
+    font-size: 0.96rem;
     font-weight: 800;
-    color: #64748b;
-    letter-spacing: 0.08em;
+    line-height: 1.2;
 }
 
+.oq-prob-meta {
+    font-size: 0.73rem;
+    color: var(--text-secondary);
+    margin-top: 0.1rem;
+    font-family: var(--font-mono);
+}
 
-/* ==========================================================================
-   SISTEMA DE DISEÑO 100% RESPONSIVO (MOBILE & TABLET BREAKPOINTS)
-   Adaptabilidad universal para Dashboard, MLB, NFL, Fútbol, NBA, Rendimiento y Calibración
-   ========================================================================== */
+.oq-pick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.35fr;
+    gap: 0.65rem;
+    margin-bottom: 0.65rem;
+}
 
-/* 1. Reset de overflow y contenedores globales para móviles y tablets */
+.oq-stat-tile {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.oq-stat-label {
+    font-size: 0.69rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.22rem;
+}
+
+.oq-stat-val {
+    font-family: var(--font-mono);
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.15;
+}
+
+.oq-sel-tile {
+    border-radius: var(--radius-md);
+    padding: 0.65rem 0.85rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.oq-sel-main {
+    font-size: 1.04rem;
+    font-weight: 850;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.oq-sel-odds {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    margin-top: 0.18rem;
+}
+
+.oq-sel-imp {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    margin-top: 0.1rem;
+}
+
+.oq-trend-bar {
+    font-size: 0.79rem;
+    color: var(--text-secondary);
+    padding: 0.42rem 0.65rem;
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.55rem;
+    line-height: 1.4;
+}
+
+.oq-alert-bar {
+    background: var(--loss-soft);
+    color: #FDA4AF;
+    border: 1px solid var(--loss-border);
+    padding: 0.42rem 0.7rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 0.55rem;
+}
+
+/* ============================================================================
+   7. AGENDA & LEGACY CARD COMPATIBILITY (NBA, NFL, MLB, FÚTBOL)
+   ============================================================================ */
+.agenda-kicker { font-size: 0.68rem; letter-spacing: 0.14em; color: var(--accent-bright); font-weight: 800; text-transform: uppercase; }
+.agenda-heading { display: flex; justify-content: space-between; align-items: center; gap: 0.7rem; margin-bottom: 0.4rem; }
+.agenda-heading strong { font-size: 1.02rem; color: var(--text-primary); font-weight: 800; }
+.agenda-note { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.45; }
+.agenda-count { color: var(--accent-bright); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 0.2rem 0.6rem; border-radius: var(--radius-pill); font-size: 0.72rem; font-weight: 750; font-family: var(--font-mono); }
+.agenda-day { display: flex; gap: 0.6rem; align-items: center; margin: 1rem 0 0.5rem; color: var(--text-primary); font-size: 0.86rem; font-weight: 750; }
+.agenda-day::after { content: ""; height: 1px; background: var(--border-subtle); flex: 1; }
+
+.agenda-match {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    margin: 0.45rem 0;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-md);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.agenda-match:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.agenda-date { border-right: 1px solid var(--border-subtle); padding-right: 0.7rem; text-align: center; }
+.agenda-date b { display: block; font-size: 1.25rem; line-height: 1.1; color: var(--text-primary); font-weight: 800; font-family: var(--font-mono); }
+.agenda-date span { color: var(--text-muted); font-size: 0.66rem; text-transform: uppercase; font-weight: 700; }
+.agenda-teams { font-size: 0.94rem; font-weight: 700; color: var(--text-primary); margin-top: 0.15rem; }
+.agenda-sport { display: inline-block; font-size: 0.67rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.agenda-time { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-secondary); background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.35rem 0.65rem; font-weight: 600; }
+
+.agenda-match.nba { border-left-color: var(--sport-nba) !important; }
+.agenda-match.nba .agenda-sport { color: var(--sport-nba) !important; }
+.agenda-match.nfl { border-left-color: var(--sport-nfl) !important; }
+.agenda-match.nfl .agenda-sport { color: var(--sport-nfl) !important; }
+.agenda-match.futbol, .agenda-match.liga { border-left-color: var(--sport-futbol) !important; }
+.agenda-match.futbol .agenda-sport, .agenda-match.liga .agenda-sport { color: var(--sport-futbol) !important; }
+.agenda-match.mlb { border-left-color: var(--sport-mlb) !important; }
+.agenda-match.mlb .agenda-sport { color: var(--sport-mlb) !important; }
+
+/* Legacy Sport Cards (compatibilidad con páginas NBA/Fútbol/MLB/NFL) */
+.oracle-pick, .nba-card, .prop-card {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-default) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 1.1rem 1.25rem !important;
+    margin-bottom: 1rem !important;
+    box-shadow: var(--shadow-sm) !important;
+    color: var(--text-primary) !important;
+    transition: border-color 0.15s ease !important;
+}
+
+.oracle-pick:hover, .nba-card:hover, .prop-card:hover {
+    border-color: var(--border-strong) !important;
+}
+
+.oracle-pick.won { border-top: 2px solid var(--win) !important; }
+.oracle-pick.lost { border-top: 2px solid var(--loss) !important; }
+.oracle-pick.push { border-top: 2px solid var(--warn) !important; }
+.oracle-pick.pending { border-top: 2px solid var(--border-strong) !important; }
+
+.card-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.5rem; }
+.teams-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-subtle); }
+.team-name { font-size: 1.12rem; font-weight: 800; color: var(--text-primary); }
+.team-sub { color: var(--text-secondary); font-size: 0.78rem; margin-top: 0.12rem; }
+.pick-box, .nba-rec-box { background: var(--bg-elevated) !important; border: 1px solid var(--border-default) !important; border-radius: var(--radius-md); padding: 0.8rem 1rem; margin: 0.7rem 0 0.5rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.pick-title, .nba-rec-title { color: var(--accent-bright); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.pick-sel, .nba-rec-sel { color: #FFFFFF; font-size: 1.08rem; font-weight: 850; margin: 0.12rem 0; }
+.stat-pill, .nba-stat-pill { display: inline-block; background: var(--bg-surface-2); padding: 0.28rem 0.6rem; border-radius: var(--radius-sm); font-size: 0.78rem; color: var(--text-secondary); border: 1px solid var(--border-subtle); font-family: var(--font-mono); }
+.badge-time { background: var(--bg-surface-2); color: var(--text-primary); border: 1px solid var(--border-default); padding: 0.22rem 0.6rem; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.76rem; font-family: var(--font-mono); }
+.badge-ev { background: var(--win-soft); color: var(--win); border: 1px solid var(--win-border); padding: 0.2rem 0.55rem; border-radius: var(--radius-sm); font-weight: 800; font-size: 0.76rem; font-family: var(--font-mono); }
+.badge-league { background: var(--sport-futbol-soft); color: var(--sport-futbol); border: 1px solid var(--sport-futbol-border); padding: 0.22rem 0.55rem; border-radius: var(--radius-sm); font-weight: 750; font-size: 0.75rem; }
+.badge-conf-alta { background: var(--sport-nba-soft); color: var(--sport-nba); border: 1px solid var(--sport-nba-border); padding: 0.22rem 0.6rem; border-radius: var(--radius-sm); font-weight: 800; font-size: 0.75rem; }
+.badge-conf-media { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); padding: 0.22rem 0.6rem; border-radius: var(--radius-sm); font-weight: 750; font-size: 0.75rem; }
+
+.pick-over { color: var(--win); font-weight: 750; }
+.pick-under { color: var(--info); font-weight: 750; }
+.pick-anota { color: var(--accent-bright); font-weight: 750; }
+
+.oracle-job-status { padding: 0.5rem 0.75rem; border-left: 3px solid var(--accent); background: var(--bg-surface); color: var(--text-secondary); font-size: 0.8rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+
+/* ============================================================================
+   8. RESPONSIVE BREAKPOINTS (TABLET & MOBILE FIRST POLISH)
+   ============================================================================ */
 @media (max-width: 900px) {
-    /* Evitar cualquier scroll horizontal indeseado */
-    html, body, .stApp {
-        overflow-x: hidden !important;
-        max-width: 100vw !important;
-    }
-
-    /* Tablas y DataFrames con scroll táctil suave */
-    [data-testid="stDataFrame"],
-    [data-testid="stTable"] {
-        max-width: 100% !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-    }
-
-    /* Reducción suave de espaciado en bloques verticales */
-    .stApp [data-testid="stVerticalBlock"] {
-        gap: 0.75rem !important;
-    }
+    html, body, .stApp { overflow-x: hidden !important; max-width: 100vw !important; }
+    [data-testid="stDataFrame"], [data-testid="stTable"] { max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }
 }
 
-/* 2. Breakpoint Tablet & Móvil (<= 768px) */
 @media (max-width: 768px) {
-    /* Padding amigable para pantallas táctiles */
-    .block-container,
-    .stApp .block-container {
-        padding-left: 0.65rem !important;
-        padding-right: 0.65rem !important;
-        padding-top: 0.65rem !important;
-        padding-bottom: 2.5rem !important;
-        max-width: 100% !important;
+    .block-container, .stApp .block-container {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+        padding-top: 0.8rem !important;
+        padding-bottom: 3rem !important;
     }
 
-    /* ==========================================================================
-       Encabezados Shell de Marca por Deporte (MLB, NFL, Fútbol, NBA, Calibración)
-       ========================================================================== */
-    .mlb-shell,
-    .nfl-shell,
-    .futbol-shell,
-    .nba-shell,
-    .calib-shell {
+    .oq-shell, .nfl-shell, .nba-shell, .mlb-shell, .futbol-shell, .calib-shell {
         flex-direction: column !important;
-        align-items: stretch !important;
+        align-items: flex-start !important;
         gap: 0.6rem !important;
-        padding: 0.75rem 0.85rem !important;
-        border-radius: 12px !important;
-        margin-bottom: 0.75rem !important;
+        padding: 0.85rem 0.95rem !important;
     }
 
-    .mlb-brand,
-    .nfl-brand,
-    .futbol-brand,
-    .nba-brand,
-    .calib-brand {
-        display: flex !important;
-        align-items: center !important;
-        gap: 0.65rem !important;
-        width: 100% !important;
+    .oq-pick-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+    .oq-pick-grid .oq-sel-tile {
+        grid-column: 1 / -1 !important;
     }
 
-    .mlb-logo,
-    .nfl-logo,
-    .futbol-logo,
-    .nba-logo,
-    .calib-logo {
-        width: 32px !important;
-        height: 32px !important;
-        min-width: 32px !important;
-        font-size: 1.05rem !important;
-        border-radius: 8px !important;
-        flex-shrink: 0 !important;
+    .oq-pick-head {
+        flex-direction: column !important;
+        gap: 0.45rem !important;
     }
-
-    .mlb-status,
-    .nfl-status,
-    .futbol-status,
-    .nba-status,
-    .calib-status {
-        font-size: 0.72rem !important;
-        line-height: 1.35 !important;
-        word-break: break-word !important;
-        margin-top: 0.15rem !important;
-    }
-
-    .mlb-shell > div:last-child,
-    .nfl-shell > div:last-child,
-    .futbol-shell > div:last-child,
-    .nba-shell > div:last-child,
-    .calib-shell > div:last-child {
-        width: 100% !important;
+    .oq-pick-badges {
         text-align: left !important;
         display: flex !important;
-        justify-content: flex-start !important;
-        margin-top: 0.15rem !important;
-    }
-
-    /* ==========================================================================
-       Hero Card del Dashboard (Inicio)
-       ========================================================================== */
-    .home-hero-card {
-        padding: 0.85rem 1rem !important;
-        border-radius: 12px !important;
-        margin-bottom: 0.85rem !important;
-    }
-
-    .home-hero-header {
-        flex-direction: column !important;
-        align-items: stretch !important;
-        gap: 0.65rem !important;
-    }
-
-    .home-hero-title {
-        font-size: clamp(1.25rem, 5vw, 1.55rem) !important;
-        line-height: 1.25 !important;
-        margin: 0.2rem 0 !important;
-    }
-
-    .home-hero-sub {
-        font-size: 0.78rem !important;
-        line-height: 1.4 !important;
-    }
-
-    .home-hero-header > div:last-child {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 0.35rem !important;
-        width: 100% !important;
-    }
-
-    .home-sport-pill {
-        font-size: 0.72rem !important;
-        padding: 0.22rem 0.55rem !important;
-        border-radius: 6px !important;
-    }
-
-    /* ==========================================================================
-       Tarjetas de Partidos y Marcadores (Fútbol, NBA, MLB, NFL)
-       ========================================================================== */
-    .card-top {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        justify-content: space-between !important;
         align-items: center !important;
-        gap: 0.45rem !important;
-        margin-bottom: 0.65rem !important;
-    }
-
-    .card-top > div {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: center !important;
-        gap: 0.35rem !important;
-    }
-
-    .badge-time,
-    .badge-league,
-    .badge-conf-alta,
-    .badge-conf-media,
-    .badge-ev {
-        font-size: 0.72rem !important;
-        padding: 0.2rem 0.5rem !important;
-        border-radius: 6px !important;
-        white-space: nowrap !important;
-    }
-
-    .teams-row {
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        gap: 0.45rem !important;
-        padding: 0.55rem 0.65rem !important;
-        margin-bottom: 0.65rem !important;
-    }
-
-    .team-name {
-        font-size: clamp(0.92rem, 3.4vw, 1.15rem) !important;
-        font-weight: 850 !important;
-        line-height: 1.25 !important;
-        word-break: break-word !important;
-    }
-
-    .team-sub,
-    .team-abbr {
-        font-size: 0.72rem !important;
-        margin-top: 0.15rem !important;
-    }
-
-    /* ==========================================================================
-       Cajas de Recomendación (Picks Oficiales & Historial Auditado)
-       ========================================================================== */
-    .pick-box {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: stretch !important;
         gap: 0.6rem !important;
-        padding: 0.75rem 0.85rem !important;
-        border-radius: 10px !important;
-        margin-top: 0.65rem !important;
-        margin-bottom: 0.55rem !important;
-    }
-
-    .pick-box > div:first-child {
-        width: 100% !important;
-        min-width: 0 !important;
-    }
-
-    .pick-title {
-        font-size: 0.72rem !important;
-        letter-spacing: 0.05em !important;
-        line-height: 1.3 !important;
-    }
-
-    .pick-sel {
-        font-size: clamp(1.02rem, 3.8vw, 1.18rem) !important;
-        font-weight: 900 !important;
-        line-height: 1.25 !important;
-        margin: 0.2rem 0 !important;
-        word-break: break-word !important;
-    }
-
-    /* Fila del resultado auditado o probabilidad en la parte inferior de la caja */
-    .pick-box > div:last-child,
-    .pick-box .pick-result-col {
-        width: 100% !important;
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        text-align: left !important;
-        border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
-        padding-top: 0.5rem !important;
-        margin-top: 0.2rem !important;
-        margin-left: 0 !important;
-    }
-
-    .stat-pill {
-        font-size: 0.75rem !important;
-        padding: 0.25rem 0.5rem !important;
-        border-radius: 6px !important;
-    }
-
-    /* ==========================================================================
-       Sección Top Picks del Día en Dashboard
-       ========================================================================== */
-    .top-pick-card {
-        padding: 0.85rem !important;
-        margin-bottom: 0.75rem !important;
-        min-height: auto !important;
-        border-radius: 12px !important;
-    }
-
-    .top-pick-match {
-        min-height: auto !important;
-        font-size: 0.92rem !important;
-        margin: 0.35rem 0 !important;
-        line-height: 1.35 !important;
-    }
-
-    .top-pick-box {
-        padding: 0.65rem 0.75rem !important;
-        margin: 0.4rem 0 !important;
-    }
-
-    .top-pick-sel {
-        font-size: 1.05rem !important;
-    }
-
-    .top-pick-prob {
-        font-size: 1.45rem !important;
-    }
-
-    /* ==========================================================================
-       Controles Interactivos, Botones, Radios y Métricas de Streamlit
-       ========================================================================== */
-    /* Target táctil mínimo de 44px para accesibilidad móvil */
-    [data-testid="stButton"] button,
-    [data-testid="stDownloadButton"] button,
-    [data-testid="stFormSubmitButton"] button,
-    [data-testid="stPageLink"] a {
-        min-height: 44px !important;
-        font-size: 0.88rem !important;
-        width: 100% !important;
-        border-radius: 10px !important;
-        touch-action: manipulation !important;
-    }
-
-    /* Selectores de Radio (Mercados y Secciones) */
-    [data-testid="stRadio"] [role="radiogroup"] {
-        display: flex !important;
         flex-wrap: wrap !important;
-        gap: 0.45rem !important;
-        width: 100% !important;
-    }
-
-    [data-testid="stRadio"] [role="radiogroup"] label {
-        padding: 0.45rem 0.75rem !important;
-        font-size: 0.82rem !important;
-        min-height: 42px !important;
-        flex: 1 1 auto !important;
-        text-align: center !important;
-        border-radius: 8px !important;
-    }
-
-    /* Métricas Responsivas */
-    [data-testid="stMetric"] {
-        padding: 0.65rem 0.75rem !important;
-        min-width: 0 !important;
-    }
-
-    [data-testid="stMetricValue"] {
-        font-size: clamp(1.25rem, 4.5vw, 1.6rem) !important;
-        word-break: break-word !important;
-    }
-
-    [data-testid="stMetricLabel"] {
-        font-size: 0.75rem !important;
-        white-space: normal !important;
-        line-height: 1.25 !important;
-    }
-
-    /* Tabs con scroll táctil horizontal suave */
-    .stTabs [data-baseweb="tab-list"] {
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        flex-wrap: nowrap !important;
-        white-space: nowrap !important;
-        gap: 6px !important;
-        padding: 4px 6px !important;
-        border-radius: 10px !important;
-    }
-
-    .stTabs [data-baseweb="tab"] {
-        padding: 0.45rem 0.8rem !important;
-        font-size: 0.82rem !important;
-        white-space: nowrap !important;
-        flex-shrink: 0 !important;
-    }
-
-    /* Expanders colapsables */
-    [data-testid="stExpander"] {
-        border-radius: 10px !important;
-        margin-bottom: 0.65rem !important;
-    }
-
-    /* Chips de Deportes y Agenda */
-    .sport-market-chip {
-        padding: 0.55rem 0.7rem !important;
     }
 
     .agenda-match {
-        padding: 0.65rem 0.8rem !important;
+        grid-template-columns: 44px minmax(0, 1fr) !important;
+        gap: 0.65rem !important;
+        padding: 0.75rem !important;
+    }
+    .agenda-time {
+        grid-column: 2 !important;
+        justify-self: start !important;
+    }
+
+    [data-testid="stRadio"] [role="radiogroup"] {
+        width: 100% !important;
+    }
+    [data-testid="stRadio"] [role="radiogroup"] label {
+        flex: 1 1 auto !important;
+        min-height: 40px !important;
+    }
+
+    [data-testid="stButton"] button,
+    [data-testid="stDownloadButton"] button,
+    [data-testid="stPageLink"] a {
+        min-height: 44px !important;
+        width: 100% !important;
+    }
+
+    .pick-box, .nba-rec-box {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .stTabs [data-baseweb="tab-list"] {
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    .stTabs [data-baseweb="tab"] {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
     }
 }
 
-/* 3. Breakpoint Pantallas Extra Pequeñas (<= 480px, e.g. iPhone SE / mini) */
 @media (max-width: 480px) {
-    .block-container,
-    .stApp .block-container {
-        padding-left: 0.45rem !important;
-        padding-right: 0.45rem !important;
-        padding-top: 0.5rem !important;
+    .block-container, .stApp .block-container {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
     }
-
-    .card-top {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 0.35rem !important;
-    }
-
-    .card-top > div {
-        width: 100% !important;
-        justify-content: space-between !important;
-    }
-
-    .teams-row {
-        padding: 0.45rem 0.45rem !important;
-        gap: 0.25rem !important;
-    }
-
-    .teams-row > div:first-child,
-    .teams-row > div:last-child {
-        flex: 1 1 0 !important;
-        min-width: 0 !important;
-    }
-
-    .teams-row > div:nth-child(2) {
-        flex-shrink: 0 !important;
-        margin: 0 0.15rem !important;
-    }
-
-    .team-name {
-        font-size: 0.92rem !important;
-    }
-
-    .pick-box {
-        padding: 0.65rem 0.75rem !important;
-    }
-
-    .pick-sel {
-        font-size: 1.02rem !important;
-    }
+    .home-hero-title { font-size: 1.35rem !important; }
+    [data-testid="stMetricValue"] { font-size: 1.3rem !important; }
 }

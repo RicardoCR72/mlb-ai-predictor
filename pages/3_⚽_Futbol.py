@@ -27,7 +27,7 @@ st.set_page_config(
     layout="wide",
 )
 
-from core.ui_diseno import apply_design
+from core.ui_diseno import apply_design, render_page_header
 apply_design()
 
 from core.ui_navegacion_movil import install_navigation
@@ -826,25 +826,11 @@ def render_cartelera_futbol(predicciones: list[dict], mercado_activo: str):
 # ESTRUCTURA PRINCIPAL HOMOLOGADA A MLB, NFL Y NBA
 # ==========================================================
 
-hora_actual_cdmx = datetime.now(ZONA_CDMX).strftime("%H:%M")
-
-# Header de navegación y marca (Tarjeta Shell)
-st.markdown(
-    f"""<div class="futbol-shell">
-<div class="futbol-brand">
-<span class="futbol-logo">⚽</span>
-<div>
-<div style="font-size: 1.05rem; font-weight: 900; color: #ffffff;">OVERDOG <span class="futbol-accent">FÚTBOL AI V2</span></div>
-<div class="futbol-status">8 Ligas Mundiales · Cuotas DraftKings · Modelo Dixon-Coles Bivariado Calibrado</div>
-</div>
-</div>
-<div style="text-align: right;">
-<span style="background: #092416; color: #00e676; padding: 0.3rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 800; border: 1px solid #00e676;">
-🕒 {hora_actual_cdmx} CDMX
-</span>
-</div>
-</div>""",
-    unsafe_allow_html=True,
+render_page_header(
+    sport_key="futbol",
+    title="OVERDOG",
+    accent_label="FÚTBOL AI V2",
+    subtitle="8 Ligas Mundiales · Cuotas DraftKings · Modelo Dixon-Coles Bivariado Calibrado",
 )
 
 # Carga de datos de partidos

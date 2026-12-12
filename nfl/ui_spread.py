@@ -137,35 +137,35 @@ def render_cartelera():
         badge_txt = f"{etiqueta_top(idx + 1)} · +EV"
 
         card_html = f"""
-        <div style="background:#101e17; border:1px solid #b7ff3c; border-radius:12px; padding:1.1rem 1.4rem; margin-bottom:1rem;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <div style="background:#12161F; border:1px solid rgba(255,255,255,0.10); border-left:3px solid #84CC16; border-radius:14px; padding:1.05rem 1.25rem; margin-bottom:0.85rem; box-shadow:0 2px 10px rgba(0,0,0,0.28);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; gap:0.75rem;">
                 <div>
-                    <span style="font-size:0.75rem; font-weight:800; color:#64748b;">PARTIDO</span>
-                    <h3 style="color:#ffffff; margin:0; font-size:1.2rem; font-weight:800;">{p['away_team']} @ {p['home_team']}</h3>
+                    <span style="font-size:0.68rem; font-weight:750; color:#687385; letter-spacing:0.08em;">PARTIDO</span>
+                    <h3 style="color:#F3F5F9; margin:0.1rem 0 0; font-size:1.12rem; font-weight:800;">{p['away_team']} @ {p['home_team']}</h3>
                 </div>
                 <div style="text-align:right;">
-                    <span style="background:#b7ff3c; color:#000000; font-weight:900; font-size:0.72rem; padding:0.25rem 0.6rem; border-radius:6px;">
+                    <span style="background:rgba(132,204,22,0.14); color:#84CC16; border:1px solid rgba(132,204,22,0.35); font-weight:800; font-size:0.72rem; padding:0.22rem 0.6rem; border-radius:999px; font-family:var(--font-mono);">
                         {badge_txt}
                     </span>
-                    <div style="color:#94a3b8; font-size:0.78rem; margin-top:0.2rem;">Línea Local: {p['spread_line_raw']:+g}</div>
+                    <div style="color:#9AA4B2; font-size:0.75rem; margin-top:0.25rem; font-family:var(--font-mono);">Línea Local: {p['spread_line_raw']:+g}</div>
                 </div>
             </div>
-            <div style="display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:0.75rem; background:#080f0c; padding:0.8rem 1rem; border-radius:8px; align-items:center;">
+            <div style="display:grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap:0.75rem; background:#0E1118; border:1px solid rgba(255,255,255,0.06); padding:0.75rem 1rem; border-radius:10px; align-items:center;">
                 <div>
-                    <div style="font-size:0.72rem; color:#64748b; font-weight:700;">SELECCIÓN MODELO</div>
-                    <div style="font-size:1.1rem; color:#b7ff3c; font-weight:900;">{pick_txt}</div>
+                    <div style="font-size:0.68rem; color:#687385; font-weight:700; letter-spacing:0.05em;">SELECCIÓN MODELO</div>
+                    <div style="font-size:1.08rem; color:#84CC16; font-weight:850; font-family:var(--font-mono);">{pick_txt}</div>
                 </div>
                 <div>
-                    <div style="font-size:0.72rem; color:#64748b; font-weight:700;">PROB COBERTURA</div>
-                    <div style="font-size:1.05rem; color:#ffffff; font-weight:800;">{prob_txt}</div>
+                    <div style="font-size:0.68rem; color:#687385; font-weight:700; letter-spacing:0.05em;">PROB COBERTURA</div>
+                    <div style="font-size:1.02rem; color:#F3F5F9; font-weight:800; font-family:var(--font-mono);">{prob_txt}</div>
                 </div>
                 <div>
-                    <div style="font-size:0.72rem; color:#64748b; font-weight:700;">VALOR ESPERADO (EV)</div>
-                    <div style="font-size:1.05rem; color:#b7ff3c; font-weight:800;">{ev_txt}</div>
+                    <div style="font-size:0.68rem; color:#687385; font-weight:700; letter-spacing:0.05em;">VALOR ESPERADO</div>
+                    <div style="font-size:1.02rem; color:#22C55E; font-weight:800; font-family:var(--font-mono);">{ev_txt}</div>
                 </div>
                 <div>
-                    <div style="font-size:0.72rem; color:#64748b; font-weight:700;">ROL</div>
-                    <div style="font-size:0.95rem; color:#cbd5e1; font-weight:700;">{p.get('rol', 'Neutral')}</div>
+                    <div style="font-size:0.68rem; color:#687385; font-weight:700; letter-spacing:0.05em;">ROL</div>
+                    <div style="font-size:0.9rem; color:#CBD5E1; font-weight:650;">{p.get('rol', 'Neutral')}</div>
                 </div>
             </div>
         </div>

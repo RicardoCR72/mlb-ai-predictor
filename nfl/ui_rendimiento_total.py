@@ -562,7 +562,7 @@ def render():
                         </div>
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
                         <div style="font-weight: 800; font-size: 1rem; color: #ffffff;">{titulo_partido}</div>
-                        <div style="font-weight: 900; font-size: 0.92rem; color: #b7ff3c; background: #0d2618; padding: 0.2rem 0.55rem; border-radius: 6px; border: 1px solid #00e676;">{m_fin}</div>
+                        <div style="font-weight: 800; font-size: 0.88rem; color: #84CC16; background: rgba(132,204,22,0.12); padding: 0.22rem 0.6rem; border-radius: 6px; border: 1px solid rgba(132,204,22,0.35); font-family: var(--font-mono);">{m_fin}</div>
                         </div>""",
                         unsafe_allow_html=True,
                     )
@@ -590,7 +590,7 @@ def render():
                             <div>
                             <span style="background: #0f2419; color: {color_badge}; border: 1px solid {color_badge}; font-size: 0.72rem; font-weight: 800; padding: 0.15rem 0.45rem; border-radius: 4px; margin-right: 0.4rem;">{mkt_txt}</span>
                             <span style="font-weight: 700; color: #ffffff; font-size: 0.9rem;">{sel_txt}</span>
-                            <span style="color: #b7ff3c; font-size: 0.8rem; font-weight: 800; margin-left: 0.4rem;">{badge_rank} ({ev_val:+.1f}% EV)</span>
+                            <span style="color: #84CC16; font-size: 0.78rem; font-weight: 750; margin-left: 0.4rem; font-family: var(--font-mono);">{badge_rank} ({ev_val:+.1f}% EV)</span>
                             <span style="color: #94a3b8; font-size: 0.78rem; margin-left: 0.4rem;">(Cuota: {cuota_dec_val:.2f} · Prob: {prob_val:.1f}%)</span>
                             </div>
                             <div style="font-weight: 900; font-size: 0.92rem; color: {color_res};">

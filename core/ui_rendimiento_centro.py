@@ -239,7 +239,7 @@ def render_liga_validation():
     coverage=report.get('coverage',{})
     if coverage:
         table=pd.DataFrame(list(coverage.items()),columns=['Temporada','Partidos'])
-        st.bar_chart(table.set_index('Temporada'),color='#b7ff3c')
+        st.bar_chart(table.set_index('Temporada'),color='#10B981')
         cov_cfg = {
             'Temporada': st.column_config.TextColumn('Temporada', width='medium'),
             'Partidos': st.column_config.NumberColumn('Partidos Analizados', format='%d')
@@ -268,11 +268,15 @@ def render_liga_validation():
 
 
 def render_center():
-    from core.ui_diseno import apply_design
+    from core.ui_diseno import apply_design, render_page_header
     apply_design()
-    st.title('Rendimiento')
-    st.caption('Evolución, comparación de mercados y diagnóstico de modelos guardados.')
-    if st.button('Actualizar rendimiento',key='center_refresh',type='primary'):
+    render_page_header(
+        sport_key="perf",
+        title="OVERDOG",
+        accent_label="RENDIMIENTO",
+        subtitle="Evolución de bankroll, comparación de mercados, CLV y auditoría de modelos guardados",
+    )
+    if st.button('🔄 Actualizar rendimiento',key='center_refresh',type='primary'):
         load_comparison.clear();nfl_games.clear();audit_history.clear()
     view=st.radio('Análisis',['Panorama','Comparación de Mercados','Auditoría NFL'],horizontal=True,key='center_view',label_visibility='collapsed')
     if view=='Panorama':render_overview()

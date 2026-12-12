@@ -14,7 +14,7 @@ st.set_page_config(
     layout="wide",
 )
 
-from core.ui_diseno import apply_design
+from core.ui_diseno import apply_design, render_page_header
 apply_design()
 
 from core.ui_navegacion_movil import install_navigation
@@ -32,39 +32,12 @@ from core.asesor_ia import (
 hora_actual_cdmx = datetime.now(ZONA_CDMX).strftime("%H:%M")
 fecha_hoy_cdmx = datetime.now(ZONA_CDMX).strftime("%d/%m/%Y")
 
-# ==============================================================================
-# ENCABEZADO Y BRANDING OVERDOG AI
-# ==============================================================================
-st.markdown(
-    f"""
-    <div style="background: linear-gradient(135deg, #0d1b14 0%, #07100b 100%); 
-                border: 1px solid #1a382a; border-radius: 14px; padding: 1.2rem 1.5rem; 
-                margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;
-                box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
-        <div style="display: flex; align-items: center; gap: 14px;">
-            <div style="background: rgba(183, 255, 60, 0.12); border: 1px solid #b7ff3c; 
-                        border-radius: 12px; width: 48px; height: 48px; display: flex; 
-                        align-items: center; justify-content: center; font-size: 1.8rem;">
-                🤖
-            </div>
-            <div>
-                <div style="font-size: 1.35rem; font-weight: 900; letter-spacing: 0.5px; color: #ffffff;">
-                    OVERDOG <span style="color: #b7ff3c;">ASESOR AI</span>
-                </div>
-                <div style="font-size: 0.82rem; color: #8ba396; font-weight: 500;">
-                    Supervisor de Varianza · Doble Filtro Cuantitativo (Shrinkage + Veto de Blowout) · Ensamble Estadístico
-                </div>
-            </div>
-        </div>
-        <div style="text-align: right;">
-            <span style="background: #112a1f; color: #b7ff3c; padding: 0.35rem 0.85rem; 
-                         border-radius: 8px; font-size: 0.8rem; font-weight: 800; border: 1px solid #1a382a;">
-                🕒 {hora_actual_cdmx} CDMX · {fecha_hoy_cdmx}
-            </span>
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True
+render_page_header(
+    sport_key="ai",
+    title="OVERDOG",
+    accent_label="ASESOR AI",
+    subtitle="Supervisor de Varianza · Doble Filtro Cuantitativo (Shrinkage + Veto de Blowout) · Ensamble Estadístico",
+    status_badge=f"🕒 {hora_actual_cdmx} CDMX · {fecha_hoy_cdmx}",
 )
 
 # ==============================================================================
@@ -205,14 +178,16 @@ with st.expander("🔍 Ver desglose de candidatos calificados del día (Auditor�
     else:
         tab_nba, tab_nfl = st.tabs(["🏀 NBA Calificados", "🏈 NFL Calificados"])
         
+        cols_req = ["jugador", "mercado", "seleccion", "linea", "proyeccion", "probabilidad", "cuota", "estrellas"]
+
         with tab_nba:
             nba_p = candidatos.get("nba_props", [])
             if nba_p:
                 import pandas as pd
-                df_view_nba = pd.DataFrame(nba_p)[[
-                    "jugador", "mercado", "seleccion", "linea", "proyeccion", "probabilidad", "cuota", "estrellas"
-                ]]
-                df_view_nba["probabilidad"] = df_view_nba["probabilidad"].apply(lambda x: f"{x*100:.1f}%")
+                df_raw_nba = pd.DataFrame(nba_p)
+                df_view_nba = df_raw_nba[[c for c in cols_req if c in df_raw_nba.columns]].copy()
+                if "probabilidad" in df_view_nba.columns:
+                    df_view_nba["probabilidad"] = df_view_nba["probabilidad"].apply(lambda x: f"{float(x)*100:.1f}%")
                 st.dataframe(df_view_nba, use_container_width=True)
             else:
                 st.caption("No hay props de NBA en el pool calificado.")
@@ -221,10 +196,10 @@ with st.expander("🔍 Ver desglose de candidatos calificados del día (Auditor�
             nfl_p = candidatos.get("nfl_props", [])
             if nfl_p:
                 import pandas as pd
-                df_view_nfl = pd.DataFrame(nfl_p)[[
-                    "jugador", "mercado", "seleccion", "linea", "proyeccion", "probabilidad", "cuota", "estrellas"
-                ]]
-                df_view_nfl["probabilidad"] = df_view_nfl["probabilidad"].apply(lambda x: f"{x*100:.1f}%")
+                df_raw_nfl = pd.DataFrame(nfl_p)
+                df_view_nfl = df_raw_nfl[[c for c in cols_req if c in df_raw_nfl.columns]].copy()
+                if "probabilidad" in df_view_nfl.columns:
+                    df_view_nfl["probabilidad"] = df_view_nfl["probabilidad"].apply(lambda x: f"{float(x)*100:.1f}%")
                 st.dataframe(df_view_nfl, use_container_width=True)
             else:
                 st.caption("No hay props de NFL en el pool calificado.")

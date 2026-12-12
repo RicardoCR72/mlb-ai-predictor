@@ -118,11 +118,11 @@ def render_widget_boleta(sidebar: bool = False) -> None:
             b_col1, b_col2 = st.columns([4, 1], gap="small")
             with b_col1:
                 st.markdown(
-                    f"""<div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); 
-                    border-radius: 8px; padding: 0.45rem 0.65rem; margin-bottom: 0.35rem;">
-                    <div style="font-size: 0.72rem; color: #8fa0b5; font-weight: 700;">{icono} {deporte} · {p.get('mercado')}</div>
-                    <div style="font-size: 0.88rem; font-weight: 850; color: #ffffff;">{p.get('seleccion')}</div>
-                    <div style="font-size: 0.75rem; color: #00e5ff;">{p.get('partido')} · Momio: <b>{momio_txt}</b> ({c_dec:.2f})</div>
+                    f"""<div style="background:#0E1118; border:1px solid rgba(255,255,255,0.08);
+                    border-radius:8px; padding:0.48rem 0.68rem; margin-bottom:0.35rem;">
+                    <div style="font-size:0.7rem; color:#9AA4B2; font-weight:700;">{icono} {deporte} · {p.get('mercado')}</div>
+                    <div style="font-size:0.86rem; font-weight:800; color:#F3F5F9;">{p.get('seleccion')}</div>
+                    <div style="font-size:0.73rem; color:#34D399; font-family:var(--font-mono);">{p.get('partido')} · <b>{momio_txt}</b> ({c_dec:.2f})</div>
                     </div>""",
                     unsafe_allow_html=True,
                 )
@@ -145,11 +145,11 @@ def render_widget_boleta(sidebar: bool = False) -> None:
         pago_potencial = importe * parlay_dec
         ganancia_neta = pago_potencial - importe
         st.markdown(
-            f"""<div style="background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.4); 
-            border-radius: 8px; padding: 0.55rem 0.8rem; margin-top: 0.4rem; text-align: center;">
-            <div style="font-size: 0.75rem; color: #86efac; font-weight: 700;">RETORNO POTENCIAL ESTIMADO</div>
-            <div style="font-size: 1.15rem; font-weight: 900; color: #4ade80;">${pago_potencial:,.2f} MXN</div>
-            <div style="font-size: 0.72rem; color: #cbd5e1;">Ganancia neta: +${ganancia_neta:,.2f} MXN</div>
+            f"""<div style="background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35);
+            border-radius:10px; padding:0.6rem 0.85rem; margin-top:0.4rem; text-align:center;">
+            <div style="font-size:0.7rem; color:#9AA4B2; font-weight:700; letter-spacing:0.06em;">RETORNO POTENCIAL ESTIMADO</div>
+            <div style="font-size:1.2rem; font-weight:850; color:#34D399; font-family:var(--font-mono);">${pago_potencial:,.2f} MXN</div>
+            <div style="font-size:0.72rem; color:#CBD5E1; font-family:var(--font-mono);">Ganancia neta: +${ganancia_neta:,.2f} MXN</div>
             </div>""",
             unsafe_allow_html=True,
         )

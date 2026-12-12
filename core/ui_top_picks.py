@@ -71,9 +71,9 @@ def obtener_picks_candado_del_dia(max_picks: int = TOP_N_PICKS, modo: str = "glo
                         "deporte": "NBA",
                         "icono": "🏀",
                         "tipo": "Prop",
-                        "color": "#ff6b35",
-                        "color_bg": "rgba(255, 107, 53, 0.12)",
-                        "color_border": "rgba(255, 107, 53, 0.4)",
+                        "color": "#F97316",
+                        "color_bg": "rgba(249, 115, 22, 0.13)",
+                        "color_border": "rgba(249, 115, 22, 0.35)",
                         "liga": "NBA · Props Jugador",
                         "partido": p.get("game") or f"{p.get('away_team', '')} @ {p.get('home_team', '')}",
                         "fecha": p.get("fecha") or hoy_cdmx,
@@ -122,9 +122,9 @@ def obtener_picks_candado_del_dia(max_picks: int = TOP_N_PICKS, modo: str = "glo
                         "deporte": "NBA",
                         "icono": "🏀",
                         "tipo": "Juego",
-                        "color": "#ff6b35",
-                        "color_bg": "rgba(255, 107, 53, 0.12)",
-                        "color_border": "rgba(255, 107, 53, 0.4)",
+                        "color": "#F97316",
+                        "color_bg": "rgba(249, 115, 22, 0.13)",
+                        "color_border": "rgba(249, 115, 22, 0.35)",
                         "liga": "NBA · Baloncesto",
                         "partido": j.get("partido") or f"{j.get('equipo_visita', '')} @ {j.get('equipo_local', '')}",
                         "fecha": j.get("fecha_cdmx") or hoy_cdmx,
@@ -173,9 +173,9 @@ def obtener_picks_candado_del_dia(max_picks: int = TOP_N_PICKS, modo: str = "glo
                         "deporte": "NFL",
                         "icono": "🏈",
                         "tipo": "Juego",
-                        "color": "#b7ff3c",
-                        "color_bg": "rgba(183, 255, 60, 0.12)",
-                        "color_border": "rgba(183, 255, 60, 0.4)",
+                        "color": "#84CC16",
+                        "color_bg": "rgba(132, 204, 22, 0.13)",
+                        "color_border": "rgba(132, 204, 22, 0.35)",
                         "liga": f"NFL · Semana {j.get('semana', 'Actual')}",
                         "partido": j.get("partido") or f"{j.get('equipo_visita', '')} @ {j.get('equipo_local', '')}",
                         "fecha": j.get("fecha_cdmx") or j.get("gameday", ""),
@@ -218,9 +218,9 @@ def obtener_picks_candado_del_dia(max_picks: int = TOP_N_PICKS, modo: str = "glo
                         "deporte": "NFL",
                         "icono": "🏈",
                         "tipo": "Juego",
-                        "color": "#b7ff3c",
-                        "color_bg": "rgba(183, 255, 60, 0.12)",
-                        "color_border": "rgba(183, 255, 60, 0.4)",
+                        "color": "#84CC16",
+                        "color_bg": "rgba(132, 204, 22, 0.13)",
+                        "color_border": "rgba(132, 204, 22, 0.35)",
                         "liga": f"NFL · Spread ATS",
                         "partido": partido_sp,
                         "fecha": j.get("gameday") or hoy_cdmx,
@@ -271,9 +271,9 @@ def obtener_picks_candado_del_dia(max_picks: int = TOP_N_PICKS, modo: str = "glo
                         "deporte": "Fútbol",
                         "icono": "⚽",
                         "tipo": "Juego",
-                        "color": "#00e676",
-                        "color_bg": "rgba(0, 230, 118, 0.12)",
-                        "color_border": "rgba(0, 230, 118, 0.4)",
+                        "color": "#10B981",
+                        "color_bg": "rgba(16, 185, 129, 0.13)",
+                        "color_border": "rgba(16, 185, 129, 0.35)",
                         "liga": f"{j.get('liga_bandera', '')} {j.get('liga_nombre', 'Fútbol')}".strip(),
                         "partido": j.get("partido") or f"{j.get('equipo_visita', '')} @ {j.get('equipo_local', '')}",
                         "fecha": j.get("fecha_cdmx") or j.get("fecha", ""),
@@ -361,23 +361,16 @@ def render_top_picks_section():
         "🏟️ Solo Mercados de Juego (ML / Totales / Spread)": "juegos",
     }
 
-    # Contenedor superior con diseño Candado Neon
-    st.markdown("<div style='margin-top: 0.8rem; margin-bottom: 0.25rem;'></div>", unsafe_allow_html=True)
-    c_head1, c_head2 = st.columns([3, 2])
-    with c_head1:
-        st.markdown(
-            '<div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.2rem;">'
-            '<span style="font-size:1.35rem;">🔒</span>'
-            '<h3 style="margin:0; font-size:1.3rem; font-weight:900; color:#ffffff; letter-spacing:-0.01em;">Top 5 Picks Más Confiables del Día</h3>'
-            '<span style="font-size:0.70rem; font-weight:800; color:#ffd700; background:rgba(255,215,0,0.12); border:1px solid rgba(255,215,0,0.35); padding:0.2rem 0.55rem; border-radius:12px;">'
-            'FILTRO AUTOMÁTICO ALTA CONFIANZA'
-            '</span>'
-            '</div>'
-            '<div style="font-size:0.83rem; color:#94a3b8; line-height:1.45;">'
-            'Selección automática del Top 5 con mayor probabilidad estadística y Valor Esperado positivo (+EV), sin ruido ni líneas neutrales.'
-            '</div>',
-            unsafe_allow_html=True,
-        )
+    # Encabezado limpio Obsidian Quant
+    st.markdown(
+        '<div class="oq-section-head">'
+        '<span class="oq-section-title">🔒 Top 5 Picks Candado del Día</span>'
+        '<span style="font-size:0.68rem; font-weight:750; color:#FBBF24; background:rgba(245,158,11,0.12); '
+        'border:1px solid rgba(245,158,11,0.32); padding:0.18rem 0.55rem; border-radius:999px; letter-spacing:0.05em;">'
+        'ALTA CONFIANZA · +EV</span>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
 
     # Selector de modalidad rápida
     modo_sel_label = st.radio(
@@ -394,26 +387,25 @@ def render_top_picks_section():
         st.info("No hay pronósticos activos con Valor Esperado positivo (+EV) para los filtros seleccionados.")
         return
 
-    # Barra de Acción Rápida: Agregar todos los Candados a la Boleta en 1 Toque
+    # Barra de Acción Rápida
     todos_en_boleta = all(esta_en_boleta(p["id"]) for p in candados)
-    col_act1, col_act2 = st.columns([3, 2], gap="small")
+    col_act1, col_act2 = st.columns([3, 1.5], gap="small")
 
     with col_act1:
         avg_ev = sum(p["ev_pct"] for p in candados) / len(candados)
-        st.caption(f"Mostrando **{len(candados)} picks candado** · Promedio de Valor Esperado: **+{avg_ev:.1f}% EV**")
+        st.caption(f"Mostrando **{len(candados)} picks candado** · EV promedio: **+{avg_ev:.1f}%**")
 
     with col_act2:
         if todos_en_boleta:
             st.markdown(
                 '<div style="text-align:right;">'
-                '<span style="background:rgba(0,230,118,0.15); color:#00e676; border:1px solid rgba(0,230,118,0.4); padding:0.35rem 0.75rem; border-radius:8px; font-size:0.80rem; font-weight:800;">'
-                '✅ Todos los Candados en tu Boleta'
-                '</span>'
-                '</div>',
+                '<span style="background:rgba(16,185,129,0.12); color:#34D399; border:1px solid rgba(16,185,129,0.35); '
+                'padding:0.32rem 0.7rem; border-radius:8px; font-size:0.78rem; font-weight:750;">'
+                '✅ Todos en tu Boleta</span></div>',
                 unsafe_allow_html=True,
             )
         else:
-            if st.button("⚡ Agregar todos los Candados a la Boleta", key="btn_agregar_todos_candados", type="primary", use_container_width=True):
+            if st.button("⚡ Agregar todos a Boleta", key="btn_agregar_todos_candados", type="primary", use_container_width=True):
                 for p in candados:
                     if not esta_en_boleta(p["id"]):
                         slip_item = {
@@ -428,77 +420,79 @@ def render_top_picks_section():
                             "prob": p["probabilidad"],
                         }
                         alternar_en_boleta(slip_item)
-                st.toast(f"🔒 ¡{len(candados)} Picks Candado agregados a tu Boleta del Día!", icon="✅")
+                st.toast(f"🔒 {len(candados)} Picks Candado agregados a tu Boleta.", icon="✅")
                 st.rerun()
 
     from core.ui_boleta import render_boton_boleta, render_widget_boleta
 
-    # Renderizado en columnas responsivas
-    cols = st.columns(len(candados), gap="medium")
-    for idx, (col, p) in enumerate(zip(cols, candados)):
-        with col:
-            hora_str = f"{p['hora']} CDMX" if p.get("hora") else "Hoy"
-            cuota_str = p.get("cuota") or "N/D"
-            sport_key = p["deporte"].lower().replace("ú", "u")
-            ev_val = float(p.get("ev_pct") or 0.0)
+    # Grilla limpia de máximo 3 columnas por fila (legibilidad perfecta en laptop y desktop)
+    cols_per_row = min(3, max(1, len(candados)))
+    for row_start in range(0, len(candados), cols_per_row):
+        row_items = candados[row_start : row_start + cols_per_row]
+        cols = st.columns(cols_per_row, gap="medium")
+        for offset, p in enumerate(row_items):
+            idx = row_start + offset
+            with cols[offset]:
+                hora_str = f"{p['hora']} CDMX" if p.get("hora") else "Hoy"
+                cuota_str = p.get("cuota") or "N/D"
+                sport_key = p["deporte"].lower().replace("ú", "u")
+                ev_val = float(p.get("ev_pct") or 0.0)
 
-            card_html = (
-                f'<div class="top-pick-card" style="border-top: 3px solid {p["color"]}; margin-bottom: 0.4rem; background: linear-gradient(145deg, #0e1726, #070c14); border-radius: 14px; padding: 1.1rem; box-shadow: 0 4px 18px rgba(0,0,0,0.3);">'
-                f'<div>'
-                f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">'
-                f'<span class="top-pick-badge" style="background:{p["color_bg"]}; color:{p["color"]}; border: 1px solid {p["color_border"]};">'
-                f'{p["icono"]} {p["deporte"]} · {p["liga"]}'
-                f'</span>'
-                f'<span style="font-size:0.72rem; color:#8fa0b5; font-weight:700;">'
-                f'⏰ {hora_str}'
-                f'</span>'
-                f'</div>'
-                f'<div class="top-pick-match" style="font-size: 0.95rem; font-weight: 800; color: #f1f5f9; min-height: 2.5rem; margin: 0.35rem 0;">{p["partido"]}</div>'
-                f'<div class="top-pick-box" style="background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 0.7rem 0.85rem; margin: 0.4rem 0;">'
-                f'<div style="font-size:0.68rem; color:#8fa0b5; text-transform:uppercase; font-weight:750; letter-spacing:0.06em;">'
-                f'{p["mercado"]}'
-                f'</div>'
-                f'<div class="top-pick-sel" style="color:#ffffff; font-size:1.12rem; font-weight:900; margin:0.2rem 0 0.3rem;">{p["seleccion"]}</div>'
-                f'<div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; color:#a4b3c6;">'
-                f'<span>Momio: <b style="color:#ffffff;">{cuota_str}</b></span>'
-                f'<span style="color:#ffd700; font-weight:800;">{p.get("estrellas", etiqueta_top(idx + 1))}</span>'
-                f'</div>'
-                f'</div>'
-                f'</div>'
-                f'<div style="display:flex; justify-content:space-between; align-items:flex-end; margin:0.4rem 0 0.1rem;">'
-                f'<div>'
-                f'<div style="font-size:0.65rem; color:#8fa0b5; font-weight:700; text-transform:uppercase;">Probabilidad Modelo</div>'
-                f'<div class="top-pick-prob" style="color:{p["color"]}; font-size:1.5rem; font-weight:900;">{p["probabilidad"]*100:.1f}%</div>'
-                f'</div>'
-                f'<div style="text-align:right;">'
-                f'<span style="background:rgba(255,215,0,0.15); color:#ffd700; border:1px solid rgba(255,215,0,0.4); padding:0.25rem 0.6rem; border-radius:8px; font-size:0.78rem; font-weight:900;">'
-                f'🔥 +{ev_val:.1f}% EV'
-                f'</span>'
-                f'</div>'
-                f'</div>'
-                f'</div>'
-            )
-            st.markdown(card_html, unsafe_allow_html=True)
+                card_html = (
+                    f'<div class="top-pick-card" style="border-top: 2px solid {p["color"]};">'
+                    f'<div>'
+                    f'<div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">'
+                    f'<span class="top-pick-badge" style="background:{p["color_bg"]}; color:{p["color"]}; border:1px solid {p["color_border"]};">'
+                    f'{p["icono"]} {p["liga"]}'
+                    f'</span>'
+                    f'<span style="font-size:0.71rem; color:#687385; font-weight:600; font-family:var(--font-mono);">'
+                    f'{hora_str}'
+                    f'</span>'
+                    f'</div>'
+                    f'<div class="top-pick-match">{p["partido"]}</div>'
+                    f'<div class="top-pick-box">'
+                    f'<div style="font-size:0.66rem; color:#687385; text-transform:uppercase; font-weight:700; letter-spacing:0.06em;">'
+                    f'{p["mercado"]}'
+                    f'</div>'
+                    f'<div class="top-pick-sel">{p["seleccion"]}</div>'
+                    f'<div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; color:#9AA4B2; font-family:var(--font-mono);">'
+                    f'<span>Momio: <b style="color:#F3F5F9;">{cuota_str}</b></span>'
+                    f'<span style="color:#FBBF24; font-weight:750;">{p.get("estrellas", etiqueta_top(idx + 1))}</span>'
+                    f'</div>'
+                    f'</div>'
+                    f'</div>'
+                    f'<div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:0.2rem;">'
+                    f'<div>'
+                    f'<div style="font-size:0.64rem; color:#687385; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Prob. IA</div>'
+                    f'<div class="top-pick-prob" style="color:{p["color"]};">{p["probabilidad"]*100:.1f}%</div>'
+                    f'</div>'
+                    f'<span style="background:rgba(34,197,94,0.12); color:#22C55E; border:1px solid rgba(34,197,94,0.32); '
+                    f'padding:0.22rem 0.58rem; border-radius:6px; font-size:0.78rem; font-weight:800; font-family:var(--font-mono);">'
+                    f'+{ev_val:.1f}% EV</span>'
+                    f'</div>'
+                    f'</div>'
+                )
+                st.markdown(card_html, unsafe_allow_html=True)
 
-            slip_item = {
-                "id": p["id"],
-                "deporte": p["deporte"],
-                "icono": p["icono"],
-                "partido": p["partido"],
-                "mercado": p["mercado"],
-                "seleccion": p["seleccion"],
-                "cuota": cuota_str,
-                "cuota_dec": p["cuota_dec"],
-                "prob": p["probabilidad"],
-            }
+                slip_item = {
+                    "id": p["id"],
+                    "deporte": p["deporte"],
+                    "icono": p["icono"],
+                    "partido": p["partido"],
+                    "mercado": p["mercado"],
+                    "seleccion": p["seleccion"],
+                    "cuota": cuota_str,
+                    "cuota_dec": p["cuota_dec"],
+                    "prob": p["probabilidad"],
+                }
 
-            b_c1, b_c2 = st.columns([1, 1], gap="small")
-            with b_c1:
-                render_boton_boleta(slip_item, key=f"btn_slip_{sport_key}_{idx}")
-            with b_c2:
-                if st.button(f"Análisis {p['icono']} →", key=f"btn_top_pick_{sport_key}_{idx}", use_container_width=True):
-                    st.switch_page(p["pagina"])
+                b_c1, b_c2 = st.columns([1, 1], gap="small")
+                with b_c1:
+                    render_boton_boleta(slip_item, key=f"btn_slip_{sport_key}_{idx}")
+                with b_c2:
+                    if st.button(f"Ver {p['deporte']} →", key=f"btn_top_pick_{sport_key}_{idx}", use_container_width=True):
+                        st.switch_page(p["pagina"])
 
-    # Renderizar boleta interactiva del día
-    render_widget_boleta()
-    st.markdown("<div style='margin-bottom: 0.8rem;'></div>", unsafe_allow_html=True)
+    # Mostrar Boleta en el cuerpo principal únicamente cuando tenga picks (evita ruido vacío)
+    if obtener_boleta():
+        render_widget_boleta()

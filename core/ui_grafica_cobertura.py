@@ -694,20 +694,20 @@ def obtener_datos_cobertura(
 
 def _crear_altair_chart_cobertura(df: pd.DataFrame, linea_ref: float | None, unidad: str, height: int = 135) -> alt.Chart:
     """Helper que ensambla la gráfica de barras individual con Altair sin apilamiento."""
-    bars = alt.Chart(df).mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4).encode(
+    bars = alt.Chart(df).mark_bar(cornerRadiusTopLeft=5, cornerRadiusTopRight=5).encode(
         x=alt.X(
             "Juego:N",
             sort=None,
-            axis=alt.Axis(labelAngle=0, labelColor="#94a3b8", labelFontSize=9, title=None, ticks=False)
+            axis=alt.Axis(labelAngle=0, labelColor="#9AA4B2", labelFontSize=10, title=None, ticks=False, domainColor="rgba(255,255,255,0.08)")
         ),
         y=alt.Y(
             "Valor:Q",
             stack=None,
-            axis=alt.Axis(labelColor="#94a3b8", labelFontSize=9, title=(unidad.upper() if len(unidad) <= 3 else unidad.capitalize()), gridColor="#1e293b")
+            axis=alt.Axis(labelColor="#9AA4B2", labelFontSize=10, title=(unidad.upper() if len(unidad) <= 3 else unidad.capitalize()), titleColor="#687385", gridColor="rgba(255,255,255,0.06)", domain=False)
         ),
         color=alt.Color(
             "Cubierto:N",
-            scale=alt.Scale(domain=[True, False], range=["#00ffa3", "#ff4b6e"]),
+            scale=alt.Scale(domain=[True, False], range=["#10B981", "#F43F5E"]),
             legend=None
         ),
         tooltip=["Juego", "Valor", "Línea", "Estado", "Detalle"]
@@ -717,8 +717,8 @@ def _crear_altair_chart_cobertura(df: pd.DataFrame, linea_ref: float | None, uni
     if linea_ref is not None:
         rule_df = pd.DataFrame({"Línea": [linea_ref], "Label": [f"Línea: {linea_ref:g}"]})
         rule = alt.Chart(rule_df).mark_rule(
-            color="#ffd700",
-            strokeWidth=2,
+            color="#F59E0B",
+            strokeWidth=1.8,
             strokeDash=[4, 4]
         ).encode(y="Línea:Q")
 
@@ -727,7 +727,7 @@ def _crear_altair_chart_cobertura(df: pd.DataFrame, linea_ref: float | None, uni
             baseline="bottom",
             dx=0,
             dy=-3,
-            color="#ffd700",
+            color="#FBBF24",
             fontSize=10,
             fontWeight="bold"
         ).encode(
@@ -736,7 +736,7 @@ def _crear_altair_chart_cobertura(df: pd.DataFrame, linea_ref: float | None, uni
         )
         chart_layers.extend([rule, text_rule])
 
-    return alt.layer(*chart_layers).properties(height=height).configure_view(strokeOpacity=0)
+    return alt.layer(*chart_layers).properties(height=height).configure(background="transparent").configure_view(strokeOpacity=0)
 
 
 def render_grafica_cobertura_totales_dual(
@@ -890,15 +890,15 @@ def render_grafica_cobertura(
     unidad = info["unidad"]
 
     if tasa >= 60.0:
-        badge_color = "#00ffa3"
-        badge_bg = "rgba(0, 255, 163, 0.12)"
+        badge_color = "#22C55E"
+        badge_bg = "rgba(34, 197, 94, 0.12)"
         badge_txt = f"🔥 TENDENCIA FAVORABLE ({cub}/{tot} - {tasa:.0f}%)"
     elif tasa >= 40.0:
-        badge_color = "#ffd700"
-        badge_bg = "rgba(255, 215, 0, 0.12)"
+        badge_color = "#F59E0B"
+        badge_bg = "rgba(245, 158, 11, 0.12)"
         badge_txt = f"⚡ TENDENCIA MEDIA ({cub}/{tot} - {tasa:.0f}%)"
     else:
-        badge_color = "#38bdf8"
+        badge_color = "#38BDF8"
         badge_bg = "rgba(56, 189, 248, 0.12)"
         badge_txt = f"🎯 VALOR CONTRA-CORRIENTE (+EV)"
 
@@ -913,11 +913,11 @@ def render_grafica_cobertura(
         titulo_pick = texto_sel
 
     header_html = (
-        f'<div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.6rem; margin-bottom:0.35rem; padding:0.4rem 0.65rem; background:#0b1320; border-radius:8px; border:1px solid #1c2b42;">'
-        f'<div style="font-size:0.78rem; color:#cbd5e1; font-weight:700;">'
-        f'📊 Cobertura de Línea Reciente · <span style="color:#ffffff;">{titulo_pick}</span>'
+        f'<div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.5rem; margin-bottom:0.35rem; padding:0.42rem 0.7rem; background:#0E1118; border-radius:8px; border:1px solid rgba(255,255,255,0.08);">'
+        f'<div style="font-size:0.78rem; color:#9AA4B2; font-weight:650;">'
+        f'📊 Cobertura L5 · <span style="color:#F3F5F9; font-weight:750;">{titulo_pick}</span>'
         f'</div>'
-        f'<div style="font-size:0.74rem; font-weight:800; color:{badge_color}; background:{badge_bg}; padding:0.15rem 0.5rem; border-radius:4px; border:1px solid {badge_color}44;">'
+        f'<div style="font-size:0.72rem; font-weight:750; color:{badge_color}; background:{badge_bg}; padding:0.16rem 0.55rem; border-radius:999px; border:1px solid {badge_color}44; font-family:var(--font-mono);">'
         f'{badge_txt}'
         f'</div>'
         f'</div>'

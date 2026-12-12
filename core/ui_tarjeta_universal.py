@@ -1,18 +1,13 @@
-"""Componente universal de tarjetas de pronóstico de alta fidelidad para OVERDOG AI.
+"""Componente universal de tarjetas de pronóstico — Obsidian Quant Terminal.
 
 Homologa la experiencia visual en todos los deportes (NBA, NFL, Fútbol, MLB) y mercados
-(Totales, Spread, Moneyline, Player Props):
-* Contenedor con borde glassmorphic nativo de Streamlit.
-* Encabezado con título del pick, contexto del partido, estrellas de confianza y badge EV%.
-* 3 métricas ejecutivas: Línea Casa, Proyección del Modelo y Pill de Selección con momios.
-* Línea de tendencia narrativa empírica (últimos 5 partidos).
-* Alertas contextuales de lesiones o bajas.
-* Gráfica interactiva de barras de cobertura de línea (Altair) integrada con expander o vista directa.
+(Totales, Spread, Moneyline, Player Props) con jerarquía plana, tipografía tabular
+y cero bordes doblemente anidados.
 """
-
 from __future__ import annotations
-import logging
 
+from html import escape
+import logging
 import re
 from typing import Any, Dict, Optional, Union
 import streamlit as st
@@ -21,44 +16,35 @@ from core.ui_grafica_cobertura import render_grafica_cobertura
 
 
 def _color_por_seleccion(sel_str: str) -> str:
-    """Retorna color distintivo según el tipo de pick:
-    * OVER / MÁS -> Verde (#10B981)
-    * UNDER / MENOS -> Azul (#3B82F6)
-    * Local / Home / 1 -> Verde (#10B981)
-    * Visita / Away / 2 -> Azul (#3B82F6)
-    * Empate / Draw / X -> Violeta (#8B5CF6)
-    """
+    """Retorna color semántico Obsidian según dirección del pick."""
     s = str(sel_str).strip().upper()
-    # 1. Mercados de Totales y Props (Over / Under)
     if "OVER" in s or "MÁS" in s or "MAS" in s:
-        return "#10B981"  # Verde esmeralda
+        return "#10B981"  # Esmeralda
     if "UNDER" in s or "MENOS" in s:
         return "#3B82F6"  # Azul zafiro
 
-    # 2. Mercados 1X2 / Moneyline (coincidencias de palabra o exactas, evitando que dígitos '1' o '2' en líneas causen falsos positivos)
     tokens = s.split()
     if s == "1" or "LOCAL" in tokens or "HOME" in tokens:
-        return "#10B981"  # Verde esmeralda
+        return "#10B981"
     if s == "2" or "VISITA" in tokens or "AWAY" in tokens:
-        return "#3B82F6"  # Azul zafiro
+        return "#3B82F6"
     if s == "X" or "EMPATE" in tokens or "DRAW" in tokens:
-        return "#8B5CF6"  # Violeta
+        return "#8B5CF6"
 
     if "LOCAL" in s or "HOME" in s:
         return "#10B981"
     if "VISITA" in s or "AWAY" in s:
         return "#3B82F6"
-
     return "#10B981"
 
 
 def _color_por_ev(ev_val: float) -> str:
-    """Retorna color del badge según el valor esperado."""
+    """Retorna color semántico del EV%."""
     if ev_val >= 5.0:
-        return "#10B981"  # Verde
-    elif ev_val > 0.0:
-        return "#F59E0B"  # Ámbar
-    return "#EF4444"      # Rojo
+        return "#22C55E"
+    if ev_val > 0.0:
+        return "#F59E0B"
+    return "#F43F5E"
 
 
 def _formatear_momio_americano(am_odds: Any, dec_odds: float) -> str:
@@ -72,12 +58,10 @@ def _formatear_momio_americano(am_odds: Any, dec_odds: float) -> str:
             return f"+{int(val)}" if val > 0 else f"{int(val)}"
         except Exception:
             return s
-    # Convertir desde decimal si no viene americano
     if dec_odds and dec_odds > 1.0:
         if dec_odds >= 2.0:
             return f"+{int(round((dec_odds - 1.0) * 100))}"
-        else:
-            return f"-{int(round(100.0 / (dec_odds - 1.0)))}"
+        return f"-{int(round(100.0 / (dec_odds - 1.0)))}"
     return "-110"
 
 
@@ -101,7 +85,7 @@ def render_tarjeta_universal(
     desplegar_grafica_directa: bool = False,
     key_suffix: str = "",
     etiqueta_linea: str = "Línea Casa",
-    etiqueta_proyeccion: str = "Proyección",
+    etiqueta_proyeccion: str = "Proyección IA",
     boton_boleta: Optional[Dict[str, Any]] = None,
     contenido_desglose: Optional[Any] = None,
     contenido_lesiones: Optional[Any] = None,
@@ -109,12 +93,11 @@ def render_tarjeta_universal(
     probabilidad_modelo: Optional[float] = None,
     probabilidad_implicita: Optional[float] = None,
 ):
-    """Renderiza una tarjeta de pronóstico de alta fidelidad homologada."""
+    """Renderiza una tarjeta de pronóstico homologada con estética Obsidian Quant."""
     color_pick = _color_por_seleccion(seleccion)
     color_ev = _color_por_ev(ev_pct)
     momio_am = _formatear_momio_americano(momio_americano, cuota_decimal)
 
-    # Cálculo y normalización de probabilidades (Modelo e Implícita)
     prob_imp_pct = None
     if probabilidad_implicita is not None and float(probabilidad_implicita) > 0:
         val_imp = float(probabilidad_implicita)
@@ -129,76 +112,86 @@ def render_tarjeta_universal(
     elif ev_pct is not None and prob_imp_pct is not None:
         prob_mod_pct = prob_imp_pct * (1.0 + float(ev_pct) / 100.0)
 
-    # Formateo de línea y proyección
+    is_spread = "spread" in str(mercado).lower() or "hándicap" in str(mercado).lower()
     lin_str = f"{float(linea_casa):.1f}" if isinstance(linea_casa, (int, float)) else str(linea_casa or "N/D")
-    if isinstance(linea_casa, (int, float)) and float(linea_casa) > 0 and ("spread" in str(mercado).lower() or "hándicap" in str(mercado).lower()):
+    if isinstance(linea_casa, (int, float)) and float(linea_casa) > 0 and is_spread:
         lin_str = f"+{float(linea_casa):.1f}"
 
     proy_str = f"{float(proyeccion_modelo):.1f}" if isinstance(proyeccion_modelo, (int, float)) else str(proyeccion_modelo or "N/D")
-    if isinstance(proyeccion_modelo, (int, float)) and float(proyeccion_modelo) > 0 and ("spread" in str(mercado).lower() or "hándicap" in str(mercado).lower()):
+    if isinstance(proyeccion_modelo, (int, float)) and float(proyeccion_modelo) > 0 and is_spread:
         proy_str = f"+{float(proyeccion_modelo):.1f}"
 
-    with st.container(border=True):
-        # 1. Encabezado: Título + Mercado + Estrellas + EV% + Probabilidad del Modelo
-        c1, c2 = st.columns([2.6, 1.4])
-        with c1:
-            st.markdown(f"**{titulo}** · `{mercado}`")
-            if subtitulo:
-                st.caption(subtitulo)
-        with c2:
-            signo_ev = "+" if ev_pct > 0 else ""
-            html_prob_mod = f"<br><span style='font-size:0.75rem; color:#A1A1AA;'>Prob IA: <b style='color:#F4F4F5;'>{prob_mod_pct:.1f}%</b></span>" if prob_mod_pct is not None else ""
-            estrellas_str = str(estrellas or "").strip()
-            if estrellas_str.startswith("🏆") or estrellas_str.startswith("🔒"):
-                badge_html = (
-                    f"<span style='background:#F59E0B22; color:#FBBF24; border:1px solid #F59E0B66; "
-                    f"border-radius:6px; padding:2px 8px; font-size:0.80rem; font-weight:700; "
-                    f"display:inline-block; margin-bottom:2px;'>{estrellas_str}</span>"
-                )
-            elif estrellas_str:
-                badge_html = f"<span style='font-size:1.1rem;'>{estrellas_str}</span>"
-            else:
-                badge_html = ""
-            st.markdown(
-                f"<div style='text-align:right; line-height:1.25;'>"
-                f"{badge_html}<br>"
-                f"<b style='color:{color_ev}; font-size:1.0rem;'>{signo_ev}{ev_pct:.1f}% EV</b>"
-                f"{html_prob_mod}"
-                f"</div>",
-                unsafe_allow_html=True
-            )
+    signo_ev = "+" if ev_pct > 0 else ""
+    estrellas_str = str(estrellas or "").strip()
+    if estrellas_str.startswith("🏆") or estrellas_str.startswith("🔒"):
+        badge_html = f'<div class="oq-tier-badge">{escape(estrellas_str)}</div>'
+    elif estrellas_str:
+        badge_html = f'<div style="font-size:0.95rem; margin-bottom:0.15rem;">{escape(estrellas_str)}</div>'
+    else:
+        badge_html = ""
 
-        # 2. Bloque de 3 Métricas Ejecutivas (Línea, Proyección y Selección con Cuota + Prob Implícita)
-        m1, m2, m3 = st.columns(3)
-        m1.metric(etiqueta_linea, lin_str)
-        m2.metric(etiqueta_proyeccion, proy_str)
-        html_prob_imp = f"<br><span style='font-size:0.74rem; color:#A1A1AA;'>Implícita: <b style='color:#E4E4E7;'>{prob_imp_pct:.1f}%</b></span>" if prob_imp_pct is not None else ""
-        m3.markdown(
-            f"<div style='background:{color_pick}22; padding:6px 10px; border-radius:8px; border:1px solid {color_pick}; text-align:center; margin-top:4px;'>"
-            f"<b style='color:{color_pick}; font-size:1.05rem;'>{seleccion}</b><br>"
-            f"<span style='font-size:0.85rem;'>{momio_am} ({cuota_decimal:.2f})</span>"
-            f"{html_prob_imp}"
-            f"</div>",
-            unsafe_allow_html=True
+    html_prob_mod = (
+        f'<div class="oq-prob-meta">Prob IA: <b style="color:#F3F5F9;">{prob_mod_pct:.1f}%</b></div>'
+        if prob_mod_pct is not None
+        else ""
+    )
+    html_prob_imp = (
+        f'<div class="oq-sel-imp">Implícita: {prob_imp_pct:.1f}%</div>'
+        if prob_imp_pct is not None
+        else ""
+    )
+    sub_html = f'<div class="oq-pick-sub">{escape(str(subtitulo))}</div>' if subtitulo else ""
+
+    with st.container(border=True):
+        # 1 + 2. Encabezado + Grilla plana de 3 métricas ejecutivas (sin st.metric anidado)
+        st.markdown(
+            f"""<div class="oq-pick-head">
+              <div>
+                <div class="oq-pick-title">{escape(str(titulo))}<span class="oq-pick-market-tag">{escape(str(mercado))}</span></div>
+                {sub_html}
+              </div>
+              <div class="oq-pick-badges">
+                {badge_html}
+                <div class="oq-ev-value" style="color:{color_ev};">{signo_ev}{ev_pct:.1f}% EV</div>
+                {html_prob_mod}
+              </div>
+            </div>
+            <div class="oq-pick-grid">
+              <div class="oq-stat-tile">
+                <span class="oq-stat-label">{escape(str(etiqueta_linea))}</span>
+                <span class="oq-stat-val">{escape(lin_str)}</span>
+              </div>
+              <div class="oq-stat-tile">
+                <span class="oq-stat-label">{escape(str(etiqueta_proyeccion))}</span>
+                <span class="oq-stat-val">{escape(proy_str)}</span>
+              </div>
+              <div class="oq-sel-tile" style="background:{color_pick}1a; border:1px solid {color_pick}66;">
+                <span class="oq-sel-main" style="color:{color_pick};">{escape(str(seleccion))}</span>
+                <span class="oq-sel-odds">{escape(momio_am)} ({cuota_decimal:.2f})</span>
+                {html_prob_imp}
+              </div>
+            </div>""",
+            unsafe_allow_html=True,
         )
 
         # 3. Tendencia narrativa
         if tendencia:
-            st.caption(f"📈 **Tendencia:** {tendencia}")
+            st.markdown(
+                f'<div class="oq-trend-bar">📈 <b style="color:#CBD5E1;">Tendencia:</b> {escape(str(tendencia))}</div>',
+                unsafe_allow_html=True,
+            )
 
         # 4. Alerta contextual
         if alerta_contexto:
             st.markdown(
-                f"<div style='background:#EF44441a; color:#F87171; padding:4px 8px; border-radius:6px; font-size:0.8rem; font-weight:600; margin-bottom:0.4rem; border:1px solid #EF444433;'>"
-                f"{alerta_contexto}"
-                f"</div>",
-                unsafe_allow_html=True
+                f'<div class="oq-alert-bar">{escape(str(alerta_contexto))}</div>',
+                unsafe_allow_html=True,
             )
 
-        # 5. Analítica, Gráfica y Desglose Unificado (1 solo menú con pestañas)
+        # 5. Analítica, Gráfica y Desglose Unificado
         lin_num = float(linea_casa) if isinstance(linea_casa, (int, float)) else None
         if lin_num is None:
-            m_lin = re.search(r'(\d+(?:\.\d+)?)', str(seleccion))
+            m_lin = re.search(r"(\d+(?:\.\d+)?)", str(seleccion))
             if m_lin:
                 try:
                     lin_num = float(m_lin.group(1))
@@ -257,7 +250,10 @@ def render_tarjeta_universal(
                             elif tipo == "lesiones":
                                 contenido_lesiones()
             elif len(tabs_config) == 1:
-                with st.expander(f"{tabs_config[0][0]} vs línea" if tabs_config[0][1] == "grafica" else tabs_config[0][0], expanded=False):
+                with st.expander(
+                    f"{tabs_config[0][0]} vs línea" if tabs_config[0][1] == "grafica" else tabs_config[0][0],
+                    expanded=False,
+                ):
                     if tabs_config[0][1] == "grafica":
                         render_grafica_cobertura(
                             deporte=deporte,
@@ -282,4 +278,3 @@ def render_tarjeta_universal(
                 render_boton_boleta(boton_boleta, key=f"btn_slip_{key_graf}")
             except Exception as _exc:
                 logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
-
