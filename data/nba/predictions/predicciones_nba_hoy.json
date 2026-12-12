@@ -9,7 +9,7 @@
     "fecha_cdmx": "2026-12-12",
     "hora_cdmx": "16:00",
     "estado": "STATUS_SCHEDULED",
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "linea_spread": -8.5,
     "spread_detalles": "MEM -8.5",
     "linea_total": 226.5,
@@ -155,7 +155,7 @@
         "detalle": "Margen Proyectado: +12.0 pts (Spread: -8.5)"
       }
     ],
-    "timestamp": "2026-12-12T05:46:00.934552-06:00"
+    "timestamp": "2026-12-12T06:27:52.574180-06:00"
   },
   {
     "id_evento": "401910091",
@@ -289,7 +289,7 @@
         "detalle": "Margen Proyectado: +5.4 pts (Spread: -1.5)"
       }
     ],
-    "timestamp": "2026-12-12T05:46:00.938932-06:00"
+    "timestamp": "2026-12-12T06:27:52.579795-06:00"
   },
   {
     "id_evento": "401910092",
@@ -302,20 +302,20 @@
     "hora_cdmx": "18:30",
     "estado": "STATUS_SCHEDULED",
     "provider": "DraftKings",
-    "linea_spread": -3.5,
-    "spread_detalles": "PHI -3.5",
+    "linea_spread": -2.5,
+    "spread_detalles": "PHI -2.5",
     "linea_total": 214.5,
     "ml_local": "-148",
     "ml_visita": "+125",
     "ml_local_dec": 1.676,
     "ml_visita_dec": 2.25,
-    "margen_local_esperado": 5.61,
-    "prob_local_win": 0.6895,
-    "prob_visita_win": 0.3105,
-    "prob_local_win_cruda": 0.6963,
-    "prob_visita_win_cruda": 0.3037,
-    "prob_cover_home": 0.5713,
-    "prob_cover_away": 0.4287,
+    "margen_local_esperado": 5.11,
+    "prob_local_win": 0.674,
+    "prob_visita_win": 0.326,
+    "prob_local_win_cruda": 0.6804,
+    "prob_visita_win_cruda": 0.3196,
+    "prob_cover_home": 0.5876,
+    "prob_cover_away": 0.4124,
     "total_proyectado": 216.5,
     "prob_over": 0.6193,
     "prob_under": 0.3807,
@@ -429,25 +429,25 @@
     ],
     "pick_mercado": "Moneyline",
     "pick_seleccion": "Philadelphia 76ers ML",
-    "pick_probabilidad": 0.6895,
-    "pick_edge": 0.1164,
-    "pick_ev": 0.1556,
+    "pick_probabilidad": 0.674,
+    "pick_edge": 0.1009,
+    "pick_ev": 0.1296,
     "pick_cuota": "-148",
     "pick_cuota_dec": 1.676,
-    "pick_detalle": "Prob Calibrada: 69.0% vs Book: 57.3% (Edge: +11.6%, EV: +15.6%)",
+    "pick_detalle": "Prob Calibrada: 67.4% vs Book: 57.3% (Edge: +10.1%, EV: +13.0%)",
     "confianza": "ALTA",
     "candidatos": [
       {
         "mercado": "Moneyline",
         "seleccion": "Philadelphia 76ers ML",
-        "probabilidad": 0.6895,
-        "probabilidad_cruda": 0.6963,
-        "edge": 0.1164,
-        "ev": 0.1556,
+        "probabilidad": 0.674,
+        "probabilidad_cruda": 0.6804,
+        "edge": 0.1009,
+        "ev": 0.1296,
         "cuota": "-148",
         "cuota_dec": 1.676,
         "confianza": "ALTA",
-        "detalle": "Prob Calibrada: 69.0% vs Book: 57.3% (Edge: +11.6%, EV: +15.6%)"
+        "detalle": "Prob Calibrada: 67.4% vs Book: 57.3% (Edge: +10.1%, EV: +13.0%)"
       },
       {
         "mercado": "Totales (OVER)",
@@ -463,18 +463,18 @@
       },
       {
         "mercado": "Spread",
-        "seleccion": "Philadelphia 76ers -3.5",
-        "probabilidad": 0.5713,
-        "probabilidad_cruda": 0.5741,
-        "edge": 0.0662,
-        "ev": 0.1312,
-        "cuota": "-102",
-        "cuota_dec": 1.98,
-        "confianza": "ALTA",
-        "detalle": "Margen Proyectado: +5.6 pts (Spread: -3.5)"
+        "seleccion": "Philadelphia 76ers -2.5",
+        "probabilidad": 0.5876,
+        "probabilidad_cruda": 0.591,
+        "edge": 0.0462,
+        "ev": 0.0853,
+        "cuota": "-118",
+        "cuota_dec": 1.847,
+        "confianza": "MEDIA",
+        "detalle": "Margen Proyectado: +5.1 pts (Spread: -2.5)"
       }
     ],
-    "timestamp": "2026-12-12T05:46:00.943165-06:00"
+    "timestamp": "2026-12-12T06:27:52.585207-06:00"
   },
   {
     "id_evento": "401910093",
@@ -670,7 +670,7 @@
         "detalle": "Prob Calibrada: 65.7% vs Book: 57.1% (Edge: +8.5%, EV: +10.3%)"
       }
     ],
-    "timestamp": "2026-12-12T05:46:00.947296-06:00"
+    "timestamp": "2026-12-12T06:27:52.590641-06:00"
   },
   {
     "id_evento": "401910094",
@@ -767,7 +767,7 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +2.3 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-12T05:46:00.951427-06:00"
+    "timestamp": "2026-12-12T06:27:52.596006-06:00"
   },
   {
     "id_evento": "401910095",
@@ -780,20 +780,20 @@
     "hora_cdmx": "20:00",
     "estado": "STATUS_SCHEDULED",
     "provider": "DraftKings",
-    "linea_spread": 2.5,
-    "spread_detalles": "MIN -2.5",
+    "linea_spread": 1.5,
+    "spread_detalles": "MIN -1.5",
     "linea_total": 215.5,
-    "ml_local": "+110",
-    "ml_visita": "-130",
-    "ml_local_dec": 2.1,
-    "ml_visita_dec": 1.769,
-    "margen_local_esperado": -0.17,
-    "prob_local_win": 0.4941,
-    "prob_visita_win": 0.5059,
-    "prob_local_win_cruda": 0.4939,
-    "prob_visita_win_cruda": 0.5061,
-    "prob_cover_home": 0.5788,
-    "prob_cover_away": 0.4212,
+    "ml_local": "+105",
+    "ml_visita": "-125",
+    "ml_local_dec": 2.05,
+    "ml_visita_dec": 1.8,
+    "margen_local_esperado": 0.33,
+    "prob_local_win": 0.5119,
+    "prob_visita_win": 0.4881,
+    "prob_local_win_cruda": 0.5124,
+    "prob_visita_win_cruda": 0.4876,
+    "prob_cover_home": 0.5623,
+    "prob_cover_away": 0.4377,
     "total_proyectado": 217.9,
     "prob_over": 0.6458,
     "prob_under": 0.3542,
@@ -896,11 +896,11 @@
     "pick_mercado": "Totales (OVER)",
     "pick_seleccion": "OVER 215.5",
     "pick_probabilidad": 0.6405,
-    "pick_edge": 0.1057,
-    "pick_ev": 0.1977,
-    "pick_cuota": "-115",
-    "pick_cuota_dec": 1.87,
-    "pick_detalle": "Proyección Calibrada: 217.9 pts vs línea 215.5 (Edge: +10.6%, EV: +19.8%)",
+    "pick_edge": 0.1167,
+    "pick_ev": 0.2227,
+    "pick_cuota": "-110",
+    "pick_cuota_dec": 1.909,
+    "pick_detalle": "Proyección Calibrada: 217.9 pts vs línea 215.5 (Edge: +11.7%, EV: +22.3%)",
     "confianza": "ALTA",
     "candidatos": [
       {
@@ -908,39 +908,39 @@
         "seleccion": "OVER 215.5",
         "probabilidad": 0.6405,
         "probabilidad_cruda": 0.6458,
-        "edge": 0.1057,
-        "ev": 0.1977,
-        "cuota": "-115",
-        "cuota_dec": 1.87,
+        "edge": 0.1167,
+        "ev": 0.2227,
+        "cuota": "-110",
+        "cuota_dec": 1.909,
         "confianza": "ALTA",
-        "detalle": "Proyección Calibrada: 217.9 pts vs línea 215.5 (Edge: +10.6%, EV: +19.8%)"
+        "detalle": "Proyección Calibrada: 217.9 pts vs línea 215.5 (Edge: +11.7%, EV: +22.3%)"
       },
       {
         "mercado": "Spread",
-        "seleccion": "Phoenix Suns +2.5",
-        "probabilidad": 0.5788,
-        "probabilidad_cruda": 0.5819,
-        "edge": 0.044,
-        "ev": 0.0824,
-        "cuota": "-115",
-        "cuota_dec": 1.87,
+        "seleccion": "Phoenix Suns +1.5",
+        "probabilidad": 0.5623,
+        "probabilidad_cruda": 0.5648,
+        "edge": 0.0431,
+        "ev": 0.083,
+        "cuota": "-108",
+        "cuota_dec": 1.926,
         "confianza": "MEDIA",
-        "detalle": "Margen Proyectado: -0.2 pts (Spread: +2.5)"
+        "detalle": "Margen Proyectado: +0.3 pts (Spread: +1.5)"
       },
       {
         "mercado": "Moneyline",
         "seleccion": "Phoenix Suns ML",
-        "probabilidad": 0.4941,
-        "probabilidad_cruda": 0.4939,
-        "edge": 0.0369,
-        "ev": 0.0376,
-        "cuota": "+110",
-        "cuota_dec": 2.1,
+        "probabilidad": 0.5119,
+        "probabilidad_cruda": 0.5124,
+        "edge": 0.0444,
+        "ev": 0.0494,
+        "cuota": "+105",
+        "cuota_dec": 2.05,
         "confianza": "MEDIA",
-        "detalle": "Prob Calibrada: 49.4% vs Book: 45.7% (Edge: +3.7%, EV: +3.8%)"
+        "detalle": "Prob Calibrada: 51.2% vs Book: 46.8% (Edge: +4.4%, EV: +4.9%)"
       }
     ],
-    "timestamp": "2026-12-12T05:46:00.955659-06:00"
+    "timestamp": "2026-12-12T06:27:52.601400-06:00"
   },
   {
     "id_evento": "401910096",
@@ -1064,7 +1064,7 @@
         "detalle": "Proyección Calibrada: 231.7 pts vs línea 236.5 (Edge: +22.9%, EV: +43.0%)"
       }
     ],
-    "timestamp": "2026-12-12T05:46:00.959985-06:00"
+    "timestamp": "2026-12-12T06:27:52.606757-06:00"
   },
   {
     "id_evento": "401910097",
@@ -1223,6 +1223,6 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -0.0 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-12T05:46:00.964659-06:00"
+    "timestamp": "2026-12-12T06:27:52.612064-06:00"
   }
 ]
