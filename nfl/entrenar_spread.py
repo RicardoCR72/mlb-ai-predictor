@@ -132,7 +132,7 @@ def entrenar_modelo_spread():
     modelo_lr = make_pipeline(StandardScaler(), LogisticRegression(C=0.02, max_iter=1000, random_state=42))
     modelo_lr.fit(X_train, y_train)
 
-    # 2. HistGradientBoostingClassifier regularizado
+    # 2. HistGradientBoostingClassifier regularizado (sin sobre-compresión sigmoide)
     modelo_hgb = HistGradientBoostingClassifier(
         max_iter=40,
         max_leaf_nodes=10,
@@ -142,8 +142,8 @@ def entrenar_modelo_spread():
     )
     modelo_hgb.fit(X_train, y_train)
 
-    # Construir Ensamble V1 con umbral positivo sobre BEP -110 (53.0% > 52.38%)
-    ensamble = EnsambleSpreadNFLv1(
+    # Ensamble de validación Out-of-Sample (2024-2026) sin fuga
+    ensamble_val = EnsambleSpreadNFLv1(
         modelo_lr=modelo_lr,
         modelo_hgb=modelo_hgb,
         features=FEATURES_SPREAD,
@@ -152,13 +152,36 @@ def entrenar_modelo_spread():
         umbral_edge=0.530,
     )
 
-    # Guardar modelo
+    # Evaluar rendimiento honesto out-of-sample (2024-2026)
+    p_test = ensamble_val.predict_proba(df_test[FEATURES_SPREAD])[:, 1]
+
+    # Re-entrenar modelo final de producción con 2012-2025 para inferencia 2026
+    prod_mask = (df["season"] <= 2025) & (df["ats_margin"] != 0)
+    X_prod = df.loc[prod_mask, FEATURES_SPREAD].fillna(0).values
+    y_prod = (df.loc[prod_mask, "ats_margin"] > 0).astype(int).values
+    prod_lr = make_pipeline(StandardScaler(), LogisticRegression(C=0.02, max_iter=1000, random_state=42))
+    prod_lr.fit(X_prod, y_prod)
+    prod_hgb = HistGradientBoostingClassifier(
+        max_iter=40,
+        max_leaf_nodes=10,
+        min_samples_leaf=40,
+        l2_regularization=4.0,
+        random_state=42,
+    )
+    prod_hgb.fit(X_prod, y_prod)
+    ensamble = EnsambleSpreadNFLv1(
+        modelo_lr=prod_lr,
+        modelo_hgb=prod_hgb,
+        features=FEATURES_SPREAD,
+        peso_lr=0.80,
+        peso_hgb=0.20,
+        umbral_edge=0.530,
+    )
+
+    # Guardar modelo de producción actualizado hasta 2025
     RUTA_MODELO.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(ensamble, RUTA_MODELO)
-    print(f"💾 Modelo guardado exitosamente en: {RUTA_MODELO}")
-
-    # Evaluar rendimiento en prueba
-    p_test = ensamble.predict_proba(df_test[FEATURES_SPREAD])[:, 1]
+    print(f"💾 Modelo de producción (2012-2025) guardado exitosamente en: {RUTA_MODELO}")
     
     # Backtest rápido de validación
     picks = []

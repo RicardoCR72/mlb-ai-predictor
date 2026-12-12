@@ -163,9 +163,9 @@ def obtener_metricas_recientes_equipos() -> Dict[str, Dict[str, Any]]:
             & sched_raw["away_score"].notna()
         ].copy()
         reg["gameday_dt"] = pd.to_datetime(reg["gameday"], errors="coerce")
-        for lado, col_tm, col_pf, col_pa in [
-            ("H", "home_team", "home_score", "away_score"),
-            ("A", "away_team", "away_score", "home_score"),
+        for lado, col_tm, col_pf, col_pa, col_qb in [
+            ("H", "home_team", "home_score", "away_score", "home_qb_id"),
+            ("A", "away_team", "away_score", "home_score", "away_qb_id"),
         ]:
             sub = pd.DataFrame({
                 "game_id": reg["game_id"],
@@ -175,6 +175,7 @@ def obtener_metricas_recientes_equipos() -> Dict[str, Dict[str, Any]]:
                 "team": reg[col_tm].astype(str).map(normalizar_equipo),
                 "points_for": pd.to_numeric(reg[col_pf], errors="coerce"),
                 "points_against": pd.to_numeric(reg[col_pa], errors="coerce"),
+                "qb_id": reg[col_qb].fillna("").astype(str).str.strip() if col_qb in reg.columns else "",
             })
             eq_rows.append(sub)
 
@@ -225,6 +226,7 @@ def obtener_metricas_recientes_equipos() -> Dict[str, Dict[str, Any]]:
             "def_pass_epa_8": 0.0,
             "def_rush_epa_8": 0.0,
             "def_sacks_8": 0.0,
+            "qb_change": 0.0,
         }
 
         if not df_team_games.empty:
@@ -244,6 +246,10 @@ def obtener_metricas_recientes_equipos() -> Dict[str, Dict[str, Any]]:
                 last_gd = grp_s["gameday"].iloc[-1]
                 if pd.notna(last_gd):
                     prof["last_gameday"] = last_gd.strftime("%Y-%m-%d")
+                if "qb_id" in grp_s.columns:
+                    qbs_validos = [q for q in grp_s["qb_id"].tolist() if q]
+                    if len(qbs_validos) >= 2 and qbs_validos[-1] != qbs_validos[-2]:
+                        prof["qb_change"] = 1.0
 
         if df_epa is not None and not df_epa.empty:
             team_epa = df_epa[df_epa["team"] == eq]
@@ -409,8 +415,8 @@ def predecir_jornada_nfl_moneyline(force_refresh: bool = False) -> List[Dict[str
             "diff_injury_starting_qb_score": diff_qb_injury,
             "diff_injury_ol_score": diff_ol_injury,
             "diff_injury_defense_score": diff_def_injury,
-            "home_qb_change": 0,
-            "away_qb_change": 0,
+            "home_qb_change": float(m_home.get("qb_change", 0.0)),
+            "away_qb_change": float(m_away.get("qb_change", 0.0)),
             "div_game": es_juego_divisional(home_team, away_team),
         }
 
@@ -424,8 +430,18 @@ def predecir_jornada_nfl_moneyline(force_refresh: bool = False) -> List[Dict[str
             prob_away = 0.50
 
         # Probabilidades implícitas de DraftKings sin vig
-        ml_h_dec = j.get("ml_local_dec") or 1.91
-        ml_a_dec = j.get("ml_visita_dec") or 1.91
+        # Candado anti-fallback: exigir cuotas ML y spread reales antes de emitir pick
+        ml_h_real = j.get("ml_local_dec")
+        ml_a_real = j.get("ml_visita_dec")
+        tiene_cuotas_reales = (
+            spread_raw is not None
+            and ml_h_real is not None
+            and ml_a_real is not None
+            and float(ml_h_real) > 1.0
+            and float(ml_a_real) > 1.0
+        )
+        ml_h_dec = float(ml_h_real) if tiene_cuotas_reales else 1.91
+        ml_a_dec = float(ml_a_real) if tiene_cuotas_reales else 1.91
 
         p_raw_h = 1.0 / ml_h_dec
         p_raw_a = 1.0 / ml_a_dec
@@ -442,36 +458,37 @@ def predecir_jornada_nfl_moneyline(force_refresh: bool = False) -> List[Dict[str
         ev_away = round(((prob_away * (ml_a_dec - 1.0)) - (1.0 - prob_away)) * 100.0, 2)
 
         candidatos_ml = []
-        for lado_nom, prob_l, edge_l, ev_l, c_str, c_dec, epa_txt, book_l in [
-            (
-                f"{home_team} ML",
-                prob_home,
-                edge_home,
-                ev_home,
-                j.get("moneyline_local") or "-110",
-                ml_h_dec,
-                f"Diff EPA: {diff_total_epa:+.2f} ({home_team})",
-                p_book_h,
-            ),
-            (
-                f"{away_team} ML",
-                prob_away,
-                edge_away,
-                ev_away,
-                j.get("moneyline_visita") or "-110",
-                ml_a_dec,
-                f"Diff EPA: {-diff_total_epa:+.2f} ({away_team})",
-                p_book_a,
-            ),
-        ]:
-            if ev_l > 0 and prob_l >= 0.60 and edge_l >= 0.010:
-                conf_l = "ALTA"
-                det_l = f"🔥 Alta Convicción (+EV): Prob {prob_l*100:.1f}% vs Book {book_l*100:.1f}% (Edge: +{edge_l*100:.1f}%) | {epa_txt}"
-                candidatos_ml.append((ev_l, lado_nom, prob_l, edge_l, c_str, c_dec, conf_l, det_l))
-            elif (prob_l >= 0.30 and edge_l >= 0.025 and ev_l >= 3.0) or (ev_l > 0 and prob_l >= 0.50 and edge_l >= 0.015):
-                conf_l = "MEDIA"
-                det_l = f"⚡ Valor Cuantitativo (+EV): Prob {prob_l*100:.1f}% vs Book {book_l*100:.1f}% (Edge: +{edge_l*100:.1f}%) | {epa_txt}"
-                candidatos_ml.append((ev_l, lado_nom, prob_l, edge_l, c_str, c_dec, conf_l, det_l))
+        if tiene_cuotas_reales:
+            for lado_nom, prob_l, edge_l, ev_l, c_str, c_dec, epa_txt, book_l in [
+                (
+                    f"{home_team} ML",
+                    prob_home,
+                    edge_home,
+                    ev_home,
+                    j.get("moneyline_local") or "-110",
+                    ml_h_dec,
+                    f"Diff EPA: {diff_total_epa:+.2f} ({home_team})",
+                    p_book_h,
+                ),
+                (
+                    f"{away_team} ML",
+                    prob_away,
+                    edge_away,
+                    ev_away,
+                    j.get("moneyline_visita") or "-110",
+                    ml_a_dec,
+                    f"Diff EPA: {-diff_total_epa:+.2f} ({away_team})",
+                    p_book_a,
+                ),
+            ]:
+                if ev_l > 0 and prob_l >= 0.60 and edge_l >= 0.015:
+                    conf_l = "ALTA"
+                    det_l = f"🔥 Alta Convicción (+EV): Prob {prob_l*100:.1f}% vs Book {book_l*100:.1f}% (Edge: +{edge_l*100:.1f}%) | {epa_txt}"
+                    candidatos_ml.append((ev_l, lado_nom, prob_l, edge_l, c_str, c_dec, conf_l, det_l))
+                elif (prob_l >= 0.42 and edge_l >= 0.025 and ev_l >= 4.0) or (ev_l > 0 and prob_l >= 0.53 and edge_l >= 0.015):
+                    conf_l = "MEDIA"
+                    det_l = f"⚡ Valor Cuantitativo (+EV): Prob {prob_l*100:.1f}% vs Book {book_l*100:.1f}% (Edge: +{edge_l*100:.1f}%) | {epa_txt}"
+                    candidatos_ml.append((ev_l, lado_nom, prob_l, edge_l, c_str, c_dec, conf_l, det_l))
 
         if candidatos_ml:
             candidatos_ml.sort(key=lambda x: x[0], reverse=True)

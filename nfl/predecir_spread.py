@@ -143,8 +143,8 @@ def generar_predicciones_spread(
             "diff_injury_starting_qb_score": diff_injury_starting_qb_score,
             "diff_injury_ol_score": diff_injury_ol_score,
             "diff_injury_defense_score": diff_injury_defense_score,
-            "home_qb_change": 0.0,
-            "away_qb_change": 0.0,
+            "home_qb_change": float(m_h.get("qb_change", 0.0)),
+            "away_qb_change": float(m_a.get("qb_change", 0.0)),
             "div_game": float(es_juego_divisional(home, away)),
         }
 

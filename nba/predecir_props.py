@@ -535,6 +535,10 @@ def generar_predicciones_props_hoy(
         if raw_col in ["pts", "ast", "t3_made", "pra", "pa"]:
             # DRTG > 114.5 indica defensa permisiva (>1.0); DRTG < 114.5 defensa de élite (<1.0)
             factor_defensa_rival = float(np.clip(rival_drtg / 114.5, 0.93, 1.07))
+        elif raw_col in ["reb", "pr"]:
+            # En rebotes: defensas muy cerradas (DRTG bajo) provocan más tiros fallados y oportunidades de rebote
+            # mientras defensas permisivas (DRTG alto) permiten más canastas y menos rebotes defensivos.
+            factor_defensa_rival = float(np.clip(114.5 / max(rival_drtg, 95.0), 0.96, 1.04))
 
         # Boost por lesiones de compañeros moderado y calibrado
         impacto_bajas = bajas_por_equipo.get(equipo_canon, 0.0)
@@ -646,12 +650,12 @@ def generar_predicciones_props_hoy(
             implied_under = iu / (io + iu)
         elif over_dec:
             io = 1.0 / over_dec
-            # One-sided plus-money: vig típico 8-10% (estimado, no medido)
-            implied_over = float(np.clip(io / 1.095, 0.05, 0.95))
+            # One-sided / milestone: vig realista ~6.5% (1.095 subestimaba implied_over ~2.3%)
+            implied_over = float(np.clip(io / 1.065, 0.05, 0.95))
             implied_under = None
         else:
             iu = 1.0 / under_dec
-            implied_under = float(np.clip(iu / 1.095, 0.05, 0.95))
+            implied_under = float(np.clip(iu / 1.065, 0.05, 0.95))
             implied_over = 1.0 - implied_under
 
         # 1. Modelo condicionado a no-push (Over + Under = 1)
@@ -754,9 +758,9 @@ def generar_predicciones_props_hoy(
             else (hit_rate_l5 <= 0.50 and hit_rate_season <= 0.50)
         )
 
-        es_asistencias = (mercado == "Total Assists")
-        min_ev_top = (3.0 if es_asistencias else 2.0) * umbral_factor
-        min_prob_top = 0.55 if es_asistencias else 0.52
+        es_mercado_exigente = mercado in {"Total Assists", "Total PRA", "Total Rebounds"}
+        min_ev_top = (3.0 if es_mercado_exigente else 2.0) * umbral_factor
+        min_prob_top = 0.55 if es_mercado_exigente else 0.52
 
         es_top_pick = (
             pick_prob >= min_prob_top

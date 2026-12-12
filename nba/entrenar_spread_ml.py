@@ -224,12 +224,12 @@ def proyectar_partido_spread(
     prob_home_win = 1.0 / (1.0 + np.exp(-0.148 * margen_pred))
     prob_away_win = 1.0 - prob_home_win
 
-    # 2. Probabilidad de cubrir el spread evaluando el diferencial crudo y aplicando shrinkage al final
-    # Usar sigma_residual Out-of-Sample del bundle (piso 14.5 como estimación conservadora).
+    # 2. Probabilidad de cubrir el spread evaluando el diferencial crudo y aplicando shrinkage bayesiano al final
+    # Peso 45% modelo / 55% mercado (coherente con RMSE del modelo ~14.5 pts vs mercado ~12.2 pts).
     sigma_spread = max(float(bundle.get("sigma_residual", 14.5)), 14.5)
     z_spread = diff_cruda / sigma_spread
     prob_cover_home_raw = float(norm.cdf(z_spread))
-    prob_cover_home = float(np.clip(0.65 * prob_cover_home_raw + 0.35 * 0.50, 0.05, 0.95))
+    prob_cover_home = float(np.clip(0.45 * prob_cover_home_raw + 0.55 * 0.50, 0.05, 0.95))
     prob_cover_away = 1.0 - prob_cover_home
 
     return {

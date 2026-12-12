@@ -218,10 +218,13 @@ def proyectar_partido_totales(
         diff_cruda = modelo_combinado - linea_total
 
         # Sigma empírico Out-of-Sample calibrado para totales NBA (~17.0 - 21.0 pts)
-        sigma_tot = float(bundle.get("sigma_residual") or bundle.get("sigma_condicional") or 17.5)
-        sigma_tot = max(16.0, min(sigma_tot, 21.0))
+        sigma_tot = float(bundle.get("sigma_residual") or bundle.get("sigma_condicional") or 18.5)
+        sigma_tot = max(17.5, min(sigma_tot, 22.0))
         z_score = diff_cruda / sigma_tot
-        prob_over_raw = float(norm.cdf(z_score))
+        prob_over_cruda = float(norm.cdf(z_score))
+        # Shrinkage Bayesiano en probabilidad (coherente con el 65/35 de la proyección):
+        # Evita tratar el 100% de la discrepancia contra Las Vegas como alpha puro.
+        prob_over_raw = 0.45 * prob_over_cruda + 0.55 * 0.50
 
         prob_over = float(np.clip(prob_over_raw, 0.05, 0.95))
         prob_under = 1.0 - prob_over
@@ -229,10 +232,10 @@ def proyectar_partido_totales(
         # Filtro de Divergencia Extrema: si el modelo crudo difiere en más de 14 puntos de Las Vegas, veto preventivo
         divergencia_extrema = abs(diff_cruda) > 14.0
 
-        # Dead Zone Rigurosa Profesional: exige al menos 1.2 pts de edge calibrado (~3.5 pts crudos) y P >= 54.0%
-        if edge_puntos >= 1.2 and prob_over >= 0.540 and not divergencia_extrema:
+        # Dead Zone Rigurosa Profesional: exige al menos 1.4 pts de edge calibrado (~4.0 pts crudos) y P >= 54.0%
+        if edge_puntos >= 1.4 and prob_over >= 0.540 and not divergencia_extrema:
             recom = "OVER"
-        elif edge_puntos <= -1.2 and prob_under >= 0.540 and not divergencia_extrema:
+        elif edge_puntos <= -1.4 and prob_under >= 0.540 and not divergencia_extrema:
             recom = "UNDER"
         else:
             recom = "PASAR"

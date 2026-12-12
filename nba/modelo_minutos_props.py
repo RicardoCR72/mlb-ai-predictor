@@ -77,30 +77,31 @@ def proyectar_minutos_jugador(
     else:
         base_min = 0.60 * min_l5 + 0.40 * min_season
 
-    # 2. Descuento por riesgo de blowout (Spread amplio del mercado)
-    # Si un equipo es favorito o no-favorito por 10+ puntos, la probabilidad de basura en 4Q sube drásticamente
+    # 2. Ajuste centrado por script de partido (blowout vs juego cerrado):
+    # Como base_min ya contiene blowouts pasados, se suaviza el castigo y se compensa en juegos cerrados
+    # para eliminar el sesgo sistemático hacia UNDER.
     abs_spread = abs(float(spread_partido or 0.0))
     if abs_spread >= 13.0 and es_titular:
-        factor_blowout = 0.88  # -12% de minutos en blowouts severos
+        factor_blowout = 0.92  # -8% en blowouts severos
     elif abs_spread >= 9.5 and es_titular:
-        factor_blowout = 0.93  # -7% de minutos en juegos con spread amplio
+        factor_blowout = 0.96  # -4% en spread amplio
+    elif 0.0 < abs_spread <= 3.5 and es_titular:
+        factor_blowout = 1.02  # +2% en partido cerrado / potencial OT
     else:
         factor_blowout = 1.0
 
-    # 3. Factor de Back-to-Back (B2B)
+    # 3. Factor de Back-to-Back (B2B) suavizado (parte del efecto ya vive en min_season/min_l5)
     factor_b2b = 1.0
     if es_b2b:
-        # Titulares con alta carga sufren restricción de 4-6%
-        factor_b2b = 0.94 if (es_titular or base_min >= 30.0) else 0.97
+        factor_b2b = 0.965 if (es_titular or base_min >= 30.0) else 0.985
 
     # 4. Ajuste por riesgo de problemas de faltas (Foul Trouble)
-    # Jugadores que promedian >= 3.5 faltas tienen riesgo alto de sentarse 4-6 min en la primera mitad
     minutos_penalizacion_faltas = 0.0
     if faltas_promedio_l5 is not None:
         if faltas_promedio_l5 >= 3.8:
-            minutos_penalizacion_faltas = 2.0
+            minutos_penalizacion_faltas = 1.5
         elif faltas_promedio_l5 >= 3.2:
-            minutos_penalizacion_faltas = 1.0
+            minutos_penalizacion_faltas = 0.75
 
     # Minutos calculados
     min_ajustados = (base_min * factor_blowout * factor_b2b) - minutos_penalizacion_faltas
@@ -191,10 +192,12 @@ def proyectar_prop_por_minuto(
 
     es_titular = (min_season >= 24.0) or (min_l5 >= 25.0)
 
-    # 1. Proyectar minutos
+    # 1. Proyectar minutos (usar últimos 5 partidos reales con .tail(5), no .head(5))
     faltas_l5 = None
-    if "pf" in df_boxscores_jugador.columns and not df_boxscores_jugador["pf"].dropna().empty:
-        faltas_l5 = float(df_boxscores_jugador["pf"].dropna().head(5).mean())
+    if "pf" in df_clean.columns and not df_clean["pf"].dropna().empty:
+        faltas_l5 = float(df_clean["pf"].dropna().tail(5).mean())
+    elif "pf" in df_boxscores_jugador.columns and not df_boxscores_jugador["pf"].dropna().empty:
+        faltas_l5 = float(df_boxscores_jugador["pf"].dropna().tail(5).mean())
 
     res_min = proyectar_minutos_jugador(
         min_season=min_season,

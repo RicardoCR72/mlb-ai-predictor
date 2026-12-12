@@ -386,8 +386,17 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
         )
 
         # Probabilidades implícitas desparasitadas de mercado (sin vig)
-        raw_ml_home = float(j.get("moneyline_local_prob") or 0.50)
-        raw_ml_away = float(j.get("moneyline_visita_prob") or 0.50)
+        # Candado: detectar si ESPN realmente publicó Moneyline (evita fallbacks falsos de 1.91 / 50%)
+        ml_home_dec_real = j.get("moneyline_local_dec")
+        ml_away_dec_real = j.get("moneyline_visita_dec")
+        tiene_ml_real = (
+            ml_home_dec_real is not None
+            and ml_away_dec_real is not None
+            and float(ml_home_dec_real) > 1.0
+            and float(ml_away_dec_real) > 1.0
+        )
+        raw_ml_home = float(j.get("moneyline_local_prob") or (1.0 / float(ml_home_dec_real) if tiene_ml_real else 0.50))
+        raw_ml_away = float(j.get("moneyline_visita_prob") or (1.0 / float(ml_away_dec_real) if tiene_ml_real else 0.50))
         suma_ml = raw_ml_home + raw_ml_away
         if suma_ml > 0:
             prob_ml_home_book = raw_ml_home / suma_ml
@@ -395,15 +404,15 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
         else:
             prob_ml_home_book = 0.50
             prob_ml_away_book = 0.50
-        cuota_dec_home = float(j.get("moneyline_local_dec") or 1.91)
-        cuota_dec_away = float(j.get("moneyline_visita_dec") or 1.91)
-        cuota_dec_std = 1.909  # -110 fallback
+        cuota_dec_home = float(ml_home_dec_real) if tiene_ml_real else 1.91
+        cuota_dec_away = float(ml_away_dec_real) if tiene_ml_real else 1.91
+        cuota_dec_std = 1.909  # -110 fallback solo para visualización cuando falta cuota
 
         # Calibración Logística conjunta en el símplex 2-way (Moneyline)
         prob_ml_home_raw = res_spread["prob_local_win"]
         prob_ml_away_raw = res_spread["prob_visita_win"]
         prob_ml_home_cal, prob_ml_away_cal = calibrar_probabilidades_2way(
-            prob_ml_home_raw, prob_ml_away_raw, temp=1.04
+            prob_ml_home_raw, prob_ml_away_raw, temp=1.08
         )
 
         edge_ml_home = prob_ml_home_cal - prob_ml_home_book
@@ -414,7 +423,7 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
         # Selección rigurosa de candidatos con filtro EV > 0 y Dead Zone
         picks_candidatos = []
 
-        # 1. Totales Over / Under (Calibrado con Temperature Scaling 2-way, usando momio real)
+        # 1. Totales Over / Under (solo con cuota real/línea válida y corte estricto para evitar zona MEDIA perdedora)
         if linea_tot is not None and linea_tot > 0 and res_tot["recomendacion"] in ["OVER", "UNDER"]:
             prob_tot_raw = res_tot["prob_over"] if res_tot["recomendacion"] == "OVER" else res_tot["prob_under"]
             prob_tot_cal, _ = calibrar_probabilidades_2way(prob_tot_raw, 1.0 - prob_tot_raw, temp=1.04)
@@ -425,7 +434,7 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
             breakeven_tot = 1.0 / cuota_tot_dec
             edge_tot = prob_tot_cal - breakeven_tot
             ev_tot = (prob_tot_cal * cuota_tot_dec) - 1.0
-            if edge_tot >= 0.025 and ev_tot >= 0.020:
+            if edge_tot >= 0.032 and ev_tot >= 0.030:
                 picks_candidatos.append({
                     "mercado": f"Totales ({res_tot['recomendacion']})",
                     "seleccion": f"{res_tot['recomendacion']} {linea_tot}",
@@ -435,13 +444,13 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
                     "ev": round(ev_tot, 4),
                     "cuota": cuota_tot_str,
                     "cuota_dec": cuota_tot_dec,
-                    "confianza": "ALTA" if edge_tot >= 0.055 and ev_tot >= 0.04 else "MEDIA",
+                    "confianza": "ALTA" if edge_tot >= 0.045 and ev_tot >= 0.04 else "MEDIA",
                     "detalle": f"Proyección Calibrada: {res_tot['total_proyectado']} pts vs línea {linea_tot} (Edge: {edge_tot*100:+.1f}%, EV: {ev_tot*100:+.1f}%)"
                 })
 
-        # 2. Moneyline con valor real calibrado (permite underdogs con +EV real y P >= 32%)
-        if prob_ml_home_cal >= 0.32 and edge_ml_home >= 0.035 and ev_ml_home >= 0.030:
-            conf_h = "ALTA" if (edge_ml_home >= 0.060 and ev_ml_home >= 0.04 and prob_ml_home_cal >= 0.55) else "MEDIA"
+        # 2. Moneyline con valor real calibrado (PROHIBIDO emitir pick si ESPN no publicó cuotas ML reales)
+        if tiene_ml_real and spread_val != 0.0 and prob_ml_home_cal >= 0.35 and edge_ml_home >= 0.040 and ev_ml_home >= 0.035:
+            conf_h = "ALTA" if (edge_ml_home >= 0.060 and ev_ml_home >= 0.045 and prob_ml_home_cal >= 0.55) else "MEDIA"
             picks_candidatos.append({
                 "mercado": "Moneyline",
                 "seleccion": f"{j['equipo_local']} ML",
@@ -454,8 +463,8 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
                 "confianza": conf_h,
                 "detalle": f"Prob Calibrada: {prob_ml_home_cal*100:.1f}% vs Book: {prob_ml_home_book*100:.1f}% (Edge: {edge_ml_home*100:+.1f}%, EV: +{ev_ml_home*100:.1f}%)"
             })
-        elif prob_ml_away_cal >= 0.32 and edge_ml_away >= 0.035 and ev_ml_away >= 0.030:
-            conf_a = "ALTA" if (edge_ml_away >= 0.060 and ev_ml_away >= 0.04 and prob_ml_away_cal >= 0.55) else "MEDIA"
+        elif tiene_ml_real and spread_val != 0.0 and prob_ml_away_cal >= 0.35 and edge_ml_away >= 0.040 and ev_ml_away >= 0.035:
+            conf_a = "ALTA" if (edge_ml_away >= 0.060 and ev_ml_away >= 0.045 and prob_ml_away_cal >= 0.55) else "MEDIA"
             picks_candidatos.append({
                 "mercado": "Moneyline",
                 "seleccion": f"{j['equipo_visita']} ML",
@@ -469,7 +478,7 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
                 "detalle": f"Prob Calibrada: {prob_ml_away_cal*100:.1f}% vs Book: {prob_ml_away_book*100:.1f}% (Edge: {edge_ml_away*100:+.1f}%, EV: +{ev_ml_away*100:.1f}%)"
             })
 
-        # 3. Spread / Hándicap (Calibrado con Temperature Scaling 2-way, usando momio real)
+        # 3. Spread / Hándicap (Calibrado con Temperature Scaling 2-way, exigiendo valor sólido)
         prob_cov_home_raw = res_spread["prob_cover_home"]
         prob_cov_away_raw = res_spread["prob_cover_away"]
         prob_cov_home_cal, prob_cov_away_cal = calibrar_probabilidades_2way(
@@ -486,7 +495,7 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
         ev_cov_home = (prob_cov_home_cal * cuota_dec_sp_home) - 1.0
         ev_cov_away = (prob_cov_away_cal * cuota_dec_sp_away) - 1.0
 
-        if j.get("spread_linea") is not None and abs(spread_val) > 0.0 and edge_cov_home >= 0.035 and ev_cov_home >= 0.02:
+        if j.get("spread_linea") is not None and abs(spread_val) > 0.0 and edge_cov_home >= 0.040 and ev_cov_home >= 0.030:
             picks_candidatos.append({
                 "mercado": "Spread",
                 "seleccion": f"{j['equipo_local']} {spread_val:+0.1f}",
@@ -496,10 +505,10 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
                 "ev": round(ev_cov_home, 4),
                 "cuota": cuota_sp_home_str,
                 "cuota_dec": cuota_dec_sp_home,
-                "confianza": "ALTA" if edge_cov_home >= 0.06 and ev_cov_home >= 0.04 else "MEDIA",
+                "confianza": "ALTA" if edge_cov_home >= 0.055 and ev_cov_home >= 0.04 else "MEDIA",
                 "detalle": f"Margen Proyectado: {res_spread['margen_local_esperado']:+0.1f} pts (Spread: {spread_val:+0.1f})"
             })
-        elif j.get("spread_linea") is not None and abs(spread_val) > 0.0 and edge_cov_away >= 0.035 and ev_cov_away >= 0.02:
+        elif j.get("spread_linea") is not None and abs(spread_val) > 0.0 and edge_cov_away >= 0.040 and ev_cov_away >= 0.030:
             picks_candidatos.append({
                 "mercado": "Spread",
                 "seleccion": f"{j['equipo_visita']} {-spread_val:+0.1f}",
@@ -509,7 +518,7 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
                 "ev": round(ev_cov_away, 4),
                 "cuota": cuota_sp_away_str,
                 "cuota_dec": cuota_dec_sp_away,
-                "confianza": "ALTA" if edge_cov_away >= 0.06 and ev_cov_away >= 0.04 else "MEDIA",
+                "confianza": "ALTA" if edge_cov_away >= 0.055 and ev_cov_away >= 0.04 else "MEDIA",
                 "detalle": f"Margen Proyectado Visita: {-res_spread['margen_local_esperado']:+0.1f} pts (Spread: {-spread_val:+0.1f})"
             })
 
@@ -610,25 +619,37 @@ def predecir_partidos_hoy(force_refresh: bool = False, fecha: Optional[str] = No
         predicciones.append(prediccion_partido)
 
     # Control de Sesgo de Cartera (Circuito Antisesgo de Totales):
-    # Si más del 70% de los picks del día apuntan unidireccionalmente a Totales UNDER,
-    # el sistema activa un filtro de disciplina: solo mantiene aquellos con un Edge real robusto
-    # (|edge_puntos| >= 4.0 pts y EV >= 4.0%), descartando picks marginales producto de drift colectivo.
-    picks_totales = [p for p in predicciones if "Totales" in str(p.get("pick_mercado", "")) and p.get("confianza") != "NEUTRAL"]
-    if len(picks_totales) >= 3:
-        unders = [p for p in picks_totales if "UNDER" in str(p.get("pick_seleccion", "")).upper()]
-        ratio_under = len(unders) / len(picks_totales)
+    # Si más del 70% de los candidatos de Totales apuntan a UNDER, exige convicción real
+    # (|edge_puntos_total| >= 2.2 pts ≈ 6.3 pts crudos y EV >= 4.0%), limpiando también `candidatos`
+    # para que el registro en MySQL/Parquet no guarde picks descartados.
+    candidatos_tot_all = [
+        c for p in predicciones for c in (p.get("candidatos") or [])
+        if "Totales" in str(c.get("mercado", ""))
+    ]
+    if len(candidatos_tot_all) >= 3:
+        unders_tot = [c for c in candidatos_tot_all if "UNDER" in str(c.get("seleccion", "")).upper()]
+        ratio_under = len(unders_tot) / len(candidatos_tot_all)
         if ratio_under > 0.70:
             logger.warning(
-                f"🛡️ [Antisesgo NBA] Se detectó concentración extrema en Totales UNDER ({len(unders)}/{len(picks_totales)} = {ratio_under*100:.1f}%). "
-                f"Aplicando filtro estricto de convicción (Edge >= 4.0 pts, EV >= 4.0%)."
+                f"🛡️ [Antisesgo NBA] Concentración extrema en Totales UNDER ({len(unders_tot)}/{len(candidatos_tot_all)} = {ratio_under*100:.1f}%). "
+                f"Aplicando filtro estricto (Edge >= 2.2 pts calibrados, EV >= 4.0%)."
             )
             for p in predicciones:
+                edge_pts = abs(float(p.get("edge_puntos_total", 0.0) or 0.0))
+                cands = p.get("candidatos") or []
+                nuevos_cands = []
+                for c in cands:
+                    if "Totales (UNDER)" in str(c.get("mercado", "")):
+                        ev_c = float(c.get("ev", 0.0) or 0.0)
+                        if edge_pts < 2.2 or ev_c < 0.04:
+                            continue
+                    nuevos_cands.append(c)
+                p["candidatos"] = nuevos_cands
                 if "Totales (UNDER)" in str(p.get("pick_mercado", "")) and p.get("confianza") != "NEUTRAL":
-                    edge_pts = abs(float(p.get("edge_puntos_total", 0.0) or 0.0))
                     ev_val = float(p.get("pick_ev", 0.0) or 0.0)
-                    if edge_pts < 4.0 or ev_val < 0.04:
+                    if edge_pts < 2.2 or ev_val < 0.04:
                         p["confianza"] = "NEUTRAL"
-                        p["pick_detalle"] += " (🛡️ Descartado por sesgo de cartera colectivo: Edge < 4.0 pts)"
+                        p["pick_detalle"] += " (🛡️ Descartado por sesgo de cartera colectivo: Edge < 2.2 pts)"
 
     archivo_json = RUTA_PREDICCIONES / "predicciones_nba_hoy.json"
     with open(archivo_json, "w", encoding="utf-8") as f:

@@ -731,11 +731,23 @@ def agregar_lineas_y_probabilidades(proyecciones, lineas):
         # 2. Estimación de Probabilidad Empírica (sin penalización fija artificial)
         # -------------------------------------------------------------
         if fila.tipo_prop in {"receptions", "receiving_yards"}:
-            residuos = calibracion_recepcion[
+            sub_rec = calibracion_recepcion[
                 (calibracion_recepcion["objetivo"] == fila.tipo_prop)
                 & (calibracion_recepcion["position"] == fila.position)
-            ]["error"].dropna()
-            if len(residuos) < 100:
+            ]
+            # Calibración heterocedástica para receiving_yards (std real crece de 16 yds a 39 yds según rango)
+            if fila.tipo_prop == "receiving_yards" and "prediccion" in sub_rec.columns and not sub_rec.empty:
+                pred_col = pd.to_numeric(sub_rec["prediccion"], errors="coerce")
+                if proy_cruda < 25.0:
+                    sub_rango = sub_rec[pred_col < 25.0]
+                elif proy_cruda < 50.0:
+                    sub_rango = sub_rec[(pred_col >= 25.0) & (pred_col < 50.0)]
+                else:
+                    sub_rango = sub_rec[pred_col >= 50.0]
+                residuos = sub_rango["error"].dropna() if len(sub_rango) >= 80 else sub_rec["error"].dropna()
+            else:
+                residuos = sub_rec["error"].dropna()
+            if len(residuos) < 80:
                 residuos = calibracion_recepcion[
                     calibracion_recepcion["objetivo"] == fila.tipo_prop
                 ]["error"].dropna()
@@ -817,16 +829,20 @@ def agregar_lineas_y_probabilidades(proyecciones, lineas):
 
 def seleccionar_candidatos(resultado):
     decimal = resultado["cuota_pick"].apply(american_a_decimal)
-    try:
-        from core.calibracion_probabilidades import calibrar_probabilidad
-        # Platt scaling aplica exclusivamente a líneas estándar 50/50 (yardas, recepciones, etc.), NUNCA a anytime_td
-        mask_standard = ~resultado["tipo_prop"].eq("anytime_td")
-        if mask_standard.any():
-            resultado.loc[mask_standard, "probabilidad_pick"] = calibrar_probabilidad(
-                resultado.loc[mask_standard, "probabilidad_pick"], decimal[mask_standard]
-            )
-    except Exception as _exc:
-        logging.getLogger(__name__).debug("Excepción ignorada: %s", _exc)
+    # Las probabilidades de props estándar NFL ya provienen de CDFs empíricas heterocedásticas
+    # o Poisson calibradas (ECE 1.3%-3.7%). NO aplicamos Platt Scaling genérico encima
+    # (que inflaba 50% -> 53.3% y aplastaba probabilidades >60%); solo aplicamos tope de cordura
+    # frente a la probabilidad implícita del mercado (+12% máx).
+    mask_standard = (~resultado["tipo_prop"].eq("anytime_td")) & decimal.notna() & (decimal > 1.0)
+    if mask_standard.any():
+        p_raw = pd.to_numeric(resultado.loc[mask_standard, "probabilidad_pick"], errors="coerce")
+        p_impl = 1.0 / decimal[mask_standard]
+        p_cap = np.minimum(p_impl + 0.12, 0.82)
+        resultado.loc[mask_standard, "probabilidad_pick"] = np.where(
+            p_raw <= p_impl,
+            p_raw,
+            np.minimum(p_raw, p_cap),
+        )
     resultado["ev_estimado"] = (
         resultado["probabilidad_pick"] * decimal - 1
     )

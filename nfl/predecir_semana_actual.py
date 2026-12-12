@@ -104,8 +104,6 @@ DIRECTORIO_PREDICCIONES = (
 
 TEMPORADA_ACTUAL = 2026
 
-EDGE_MINIMO = 3.0
-
 MODELO_VERSION = "totales_v2_seleccion_automatica"
 
 def obtener_variable_entorno(*nombres, obligatoria=False):
@@ -138,7 +136,7 @@ def obtener_configuracion_mysql():
 
 from nfl.persistence.totals import valor_mysql, guardar_predicciones_mysql
 
-from nfl.services.totals_engine import american_a_decimal, obtener_columnas_modelo, generar_predicciones
+from nfl.services.totals_engine import EDGE_MINIMO, american_a_decimal, obtener_columnas_modelo, generar_predicciones
 
 from nfl.services.calendar_updates import actualizar_calendario, actualizar_lesiones, obtener_proxima_semana
 
