@@ -1,7 +1,7 @@
 {
   "scan_from": "2026-07-01",
-  "scan_until": "2026-12-09",
-  "verified_utc": "2026-12-11T05:27:24.983117+00:00",
+  "scan_until": "2026-12-10",
+  "verified_utc": "2026-12-12T05:20:13.634076+00:00",
   "failed_days": [],
   "partial_day": null,
   "unresolved_events": [],
