@@ -121,7 +121,7 @@
         "detalle": "Proyección Calibrada: 215.8 pts vs línea 212.5 (Edge: +7.1%, EV: +13.8%)"
       }
     ],
-    "timestamp": "2026-12-13T03:30:36.053485-06:00"
+    "timestamp": "2026-12-13T04:13:38.078981-06:00"
   },
   {
     "id_evento": "401910099",
@@ -136,7 +136,7 @@
     "provider": "DraftKings",
     "linea_spread": -4.5,
     "spread_detalles": "OKC -4.5",
-    "linea_total": 223.5,
+    "linea_total": 222.5,
     "ml_local": "-191",
     "ml_visita": "+160",
     "ml_local_dec": 1.524,
@@ -148,10 +148,10 @@
     "prob_visita_win_cruda": 0.3296,
     "prob_cover_home": 0.5071,
     "prob_cover_away": 0.4929,
-    "total_proyectado": 222.8,
-    "prob_over": 0.4818,
-    "prob_under": 0.5182,
-    "edge_puntos_total": -0.7,
+    "total_proyectado": 222.2,
+    "prob_over": 0.4914,
+    "prob_under": 0.5086,
+    "edge_puntos_total": -0.3,
     "candado_lesion": false,
     "alertas_lesiones": [
       "🚨 Kawhi Leonard (TOR) CONFIRMADO OUT (-4.0 pts)",
@@ -258,7 +258,7 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +4.8 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-13T03:30:36.058422-06:00"
+    "timestamp": "2026-12-13T04:13:38.085681-06:00"
   },
   {
     "id_evento": "401910100",
@@ -419,7 +419,7 @@
         "detalle": "Prob Calibrada: 53.6% vs Book: 48.9% (Edge: +4.7%, EV: +5.1%)"
       }
     ],
-    "timestamp": "2026-12-13T03:30:36.063289-06:00"
+    "timestamp": "2026-12-13T04:13:38.092144-06:00"
   },
   {
     "id_evento": "401910101",
@@ -516,7 +516,7 @@
         "detalle": "Proyección Calibrada: 228.7 pts vs línea 226.5 (Edge: +4.1%, EV: +7.9%)"
       }
     ],
-    "timestamp": "2026-12-13T03:30:36.068150-06:00"
+    "timestamp": "2026-12-13T04:13:38.098585-06:00"
   },
   {
     "id_evento": "401910102",
@@ -531,7 +531,7 @@
     "provider": "DraftKings",
     "linea_spread": -6.5,
     "spread_detalles": "SA -6.5",
-    "linea_total": 222.5,
+    "linea_total": 221.5,
     "ml_local": "-237",
     "ml_visita": "+196",
     "ml_local_dec": 1.422,
@@ -543,10 +543,10 @@
     "prob_visita_win_cruda": 0.2584,
     "prob_cover_home": 0.5148,
     "prob_cover_away": 0.4852,
-    "total_proyectado": 223.2,
-    "prob_over": 0.5182,
-    "prob_under": 0.4818,
-    "edge_puntos_total": 0.7,
+    "total_proyectado": 222.5,
+    "prob_over": 0.5277,
+    "prob_under": 0.4723,
+    "edge_puntos_total": 1.0,
     "candado_lesion": true,
     "alertas_lesiones": [
       "🚨 De'Aaron Fox (SAS) CONFIRMADO OUT (-3.8 pts)",
@@ -639,7 +639,7 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +7.1 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-13T03:30:36.072848-06:00"
+    "timestamp": "2026-12-13T04:13:38.105156-06:00"
   },
   {
     "id_evento": "401910103",
@@ -749,6 +749,6 @@
         "detalle": "Prob Calibrada: 68.3% vs Book: 60.0% (Edge: +8.3%, EV: +9.4%)"
       }
     ],
-    "timestamp": "2026-12-13T03:30:36.077558-06:00"
+    "timestamp": "2026-12-13T04:13:38.111609-06:00"
   }
 ]
