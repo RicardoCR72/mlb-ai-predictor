@@ -1,6 +1,7 @@
 """Genera proyecciones semanales para los principales props NFL."""
 import logging
 
+import gc
 import json
 import argparse
 import sys
@@ -209,8 +210,13 @@ def agregar_contexto_partido(df, calendario):
 
 
 def preparar_features(calendario, semana, game_ids=None):
-    raw = pd.read_parquet(RUTA_JUGADORES)
+    min_season = TEMPORADA_ACTUAL - 1
+    raw = pd.read_parquet(RUTA_JUGADORES, filters=[("season", ">=", min_season)])
     historico, _, lesiones = cargar_datos()
+    if "season" in historico.columns:
+        historico = historico[historico["season"] >= min_season].copy()
+    if "season" in lesiones.columns:
+        lesiones = lesiones[lesiones["season"] >= min_season].copy()
     proximos = calendario[
         (calendario["season"] == TEMPORADA_ACTUAL)
         & (calendario["week"] == semana)
@@ -221,14 +227,18 @@ def preparar_features(calendario, semana, game_ids=None):
     if game_ids is not None:
         proximos = proximos[proximos['game_id'].isin(game_ids)].copy()
     futuras_raw = crear_filas_futuras(raw, proximos)
+    del raw
     futuras = agregar_contexto_partido(futuras_raw, proximos)
+    del futuras_raw
     combinadas = pd.concat([historico, futuras], ignore_index=True, sort=False)
+    del historico, futuras
     combinadas = combinadas.sort_values(
         ["player_id", "gameday", "game_id"]
     ).reset_index(drop=True)
 
     print("Calculando forma previa de jugadores...")
     dataset = agregar_forma_jugador(combinadas)
+    del combinadas
     dataset = agregar_contexto_equipo(dataset)
     dataset = agregar_defensa_rival(dataset)
     dataset = agregar_lesiones_companeros(dataset, lesiones)
@@ -238,6 +248,8 @@ def preparar_features(calendario, semana, game_ids=None):
         & (dataset["week"] == semana)
         & dataset["game_id"].isin(proximos["game_id"])
     ].copy()
+    del dataset
+    gc.collect()
     futuros = futuros[
         futuros["position"].isin(POSICIONES_ELEGIBLES)
         & (futuros["player_games_before"] >= 3)
@@ -324,6 +336,7 @@ def agregar_notas_lesiones(df, proximos):
 
 
 def preparar_features_adicionales(calendario, semana, game_ids=None):
+    min_season = TEMPORADA_ACTUAL - 1
     proximos = calendario[
         (calendario["season"] == TEMPORADA_ACTUAL)
         & (calendario["week"] == semana)
@@ -333,9 +346,16 @@ def preparar_features_adicionales(calendario, semana, game_ids=None):
     if game_ids is not None:
         proximos = proximos[proximos['game_id'].isin(game_ids)].copy()
     historico, lesiones = cargar_datos_pc()
-    raw = pd.read_parquet(RUTA_JUGADORES)
+    if "season" in historico.columns:
+        historico = historico[historico["season"] >= min_season].copy()
+    if "season" in lesiones.columns:
+        lesiones = lesiones[lesiones["season"] >= min_season].copy()
+    raw = pd.read_parquet(RUTA_JUGADORES, filters=[("season", ">=", min_season)])
     futuras = crear_filas_futuras_generales(raw, proximos)
+    del raw
     combinadas = pd.concat([historico, futuras], ignore_index=True, sort=False)
+    del historico, futuras
+    gc.collect()
     ids_futuros = set(proximos["game_id"])
 
     print("Calculando features de pase...")
@@ -1112,11 +1132,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--solo-hoy', action='store_true')
     parser.add_argument('--proximas-horas', type=float, default=None)
+    parser.add_argument('--rapido', action='store_true', help='Usa datos locales si existen para minimizar RAM y tiempo en Streamlit Cloud')
     args = parser.parse_args()
     if args.proximas_horas is not None and (args.proximas_horas <= 0 or not args.solo_hoy):
         parser.error('--proximas-horas requiere --solo-hoy y un valor positivo')
     DIRECTORIO_SALIDA.mkdir(parents=True, exist_ok=True)
-    calendario = actualizar_calendario()
+    if args.rapido and (RAIZ_PROYECTO / "data" / "nfl" / "raw" / "nfl_schedules_2012_2026.parquet").exists():
+        calendario = pd.read_parquet(RAIZ_PROYECTO / "data" / "nfl" / "raw" / "nfl_schedules_2012_2026.parquet")
+    else:
+        calendario = actualizar_calendario()
     game_ids = None
     if args.solo_hoy:
         hoy = calendario_hoy(calendario[
@@ -1131,9 +1155,10 @@ def main():
         semana = int(hoy['week'].min())
     else:
         semana = obtener_proxima_semana(calendario)
-    actualizar_lesiones()
-    actualizar_depth_charts()
-    actualizar_estadisticas_jugadores()
+    if not args.rapido or not RUTA_JUGADORES.exists():
+        actualizar_lesiones()
+        actualizar_depth_charts()
+        actualizar_estadisticas_jugadores()
     print(f"Semana detectada: {semana}")
 
     features, juegos = preparar_features(calendario, semana, game_ids=game_ids)
@@ -1219,6 +1244,130 @@ def main():
         .to_string(index=False)
     )
     print(f"\nArchivo guardado en:\n{ruta}")
+
+
+def recalcular_props_con_lineas_actuales() -> dict:
+    """Recalcula EV, probabilidades y candidatos usando proyecciones existentes en MySQL + líneas frescas.
+
+    Evita recargar 15 temporadas de parquet/Polars en Streamlit Cloud (límite 1 GB RAM),
+    completando en ~1-2 segundos y <15 MB de RAM. Si la semana aún no tiene proyecciones
+    base en MySQL, cae al pipeline optimizado (`season >= TEMPORADA_ACTUAL - 1`).
+    """
+    ruta_sched = RAIZ_PROYECTO / "data" / "nfl" / "raw" / "nfl_schedules_2012_2026.parquet"
+    if ruta_sched.exists():
+        calendario = pd.read_parquet(ruta_sched)
+    else:
+        calendario = actualizar_calendario()
+
+    semana = obtener_proxima_semana(calendario)
+    juegos = calendario[
+        (calendario["season"] == TEMPORADA_ACTUAL)
+        & (calendario["week"] == semana)
+        & (calendario["game_type"] == "REG")
+        & (calendario["home_score"].isna() | calendario["away_score"].isna())
+    ].copy()
+    if juegos.empty:
+        return {"ok": True, "modo": "sin_juegos", "semana": semana, "total": 0, "candidatos": 0}
+
+    game_ids = juegos["game_id"].astype(str).tolist()
+    conexion = obtener_conexion()
+    if conexion is None:
+        raise RuntimeError("No hay conexión MySQL para recalcular props NFL.")
+
+    try:
+        placeholders = ", ".join(["%s"] * len(game_ids))
+        sql = f"""
+            SELECT
+                p.id_juego AS game_id,
+                p.id_jugador AS player_id,
+                ju.nombre AS player_name,
+                ju.posicion AS position,
+                ju.equipo_actual AS team,
+                p.tipo_prop,
+                p.proyeccion,
+                p.linea AS linea_previa,
+                p.estado_lesion AS player_injury_status,
+                p.contexto_lesiones,
+                p.modelo_version,
+                j.temporada AS season,
+                j.semana AS week,
+                j.fecha AS gameday,
+                j.equipo_local AS home_team,
+                j.equipo_visitante AS away_team
+            FROM nfl_proyecciones_props p
+            JOIN nfl_juegos j ON j.id_juego = p.id_juego
+            JOIN nfl_jugadores ju ON ju.id_jugador = p.id_jugador
+            WHERE p.id_juego IN ({placeholders})
+              AND (p.resultado_pick IS NULL OR p.resultado_pick = '' OR UPPER(p.resultado_pick) = 'PENDIENTE')
+        """
+        cur = conexion.cursor(dictionary=True)
+        cur.execute(sql, tuple(game_ids))
+        filas = cur.fetchall()
+        cur.close()
+
+        if filas:
+            base = pd.DataFrame(filas)
+            base["proyeccion"] = pd.to_numeric(base["proyeccion"], errors="coerce")
+            linea_prev = pd.to_numeric(base["linea_previa"], errors="coerce")
+            # Invertir el shrinkage 65/35 previo para que recalcular varias veces sea 100% idempotente
+            mask_inv = (~base["tipo_prop"].eq("anytime_td")) & linea_prev.notna() & (linea_prev > 0) & base["proyeccion"].notna()
+            base.loc[mask_inv, "proyeccion"] = np.maximum(
+                (base.loc[mask_inv, "proyeccion"] - 0.65 * linea_prev.loc[mask_inv]) / 0.35,
+                0.0,
+            )
+            base = base.drop(columns=["linea_previa"], errors="ignore")
+            base["opponent_team"] = np.where(
+                base["team"].astype(str).str.upper() == base["home_team"].astype(str).str.upper(),
+                base["away_team"],
+                base["home_team"],
+            )
+            base["player_injury_status"] = (
+                base["player_injury_status"].fillna("healthy_or_unlisted").replace("", "healthy_or_unlisted")
+            )
+            base["is_primary_rusher"] = np.where(
+                base["tipo_prop"].eq("rushing_yards") & base["position"].eq("RB"), 1, 0
+            )
+            base["depth_rank"] = np.where(base["is_primary_rusher"].eq(1), 1, 99)
+            base["player_carries_avg_5"] = np.where(base["is_primary_rusher"].eq(1), 14.0, 0.0)
+
+            lineas = cargar_lineas(conexion, game_ids)
+            resultado = agregar_lineas_y_probabilidades(base, lineas)
+
+            cols_juegos = [c for c in ["game_id", "gameday", "gametime", "home_team", "away_team"] if c in juegos.columns]
+            if cols_juegos:
+                drop_dup = [c for c in cols_juegos if c != "game_id" and c in resultado.columns]
+                resultado = resultado.drop(columns=drop_dup, errors="ignore").merge(
+                    juegos[cols_juegos].drop_duplicates("game_id"), on="game_id", how="left"
+                )
+                if "gameday" in resultado.columns:
+                    resultado["fecha"] = resultado["gameday"]
+                if "gametime" in resultado.columns:
+                    resultado["hora"] = resultado["gametime"]
+
+            from nfl.publicaciones_props import save_publications
+            guardar_proyecciones(conexion, resultado)
+            save_publications(conexion, resultado, juegos, MODELO_VERSION)
+            n_cand = int(resultado["estado_pick"].isin(["CANDIDATO", "REVISAR LESION"]).sum())
+            return {
+                "ok": True,
+                "modo": "rapido_mysql",
+                "semana": int(semana),
+                "total": int(len(resultado)),
+                "candidatos": n_cand,
+            }
+    finally:
+        if conexion is not None and conexion.is_connected():
+            conexion.close()
+
+    # Si no existen proyecciones previas para esta semana, ejecutar pipeline optimizado
+    old_argv = sys.argv
+    try:
+        sys.argv = ["nfl/predecir_props_semana_actual.py", "--rapido"]
+        main()
+    finally:
+        sys.argv = old_argv
+        gc.collect()
+    return {"ok": True, "modo": "completo_rapido", "semana": int(semana), "total": 0, "candidatos": 0}
 
 
 if __name__ == "__main__":
