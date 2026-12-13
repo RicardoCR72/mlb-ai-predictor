@@ -603,4 +603,4 @@ id,id_juego,fecha,hora_cdmx,equipo_local,equipo_visitante,mercado,seleccion,line
 ,401910101_tot,2026-12-13,17:00,Chicago Bulls,Houston Rockets,Totales (OVER),OVER 226.5,226.5,1.935,0.557,0.041,MEDIA,,,PENDIENTE,,2026-12-13 09:30:36.119035,,,,
 ,401910098_tot,2026-12-13,14:00,Brooklyn Nets,Boston Celtics,Totales (OVER),OVER 212.5,212.5,1.952,0.583,0.071,ALTA,,,PENDIENTE,,2026-12-13 09:30:36.119035,,,,
 ,401910103_ml,2026-12-13,20:00,Sacramento Kings,New Orleans Pelicans,Moneyline,New Orleans Pelicans ML,0.0,1.602,0.683,0.083,ALTA,,,PENDIENTE,,2026-12-13 09:30:36.119035,,,,
-,401910099_ml,2026-12-13,14:30,Oklahoma City Thunder,Toronto Raptors,Moneyline,Oklahoma City Thunder ML,0.0,1.617,0.642,0.049,MEDIA,,,PENDIENTE,,2026-12-13 20:09:47.777934,,,,
+,401910099_ml,2026-12-13,14:30,Oklahoma City Thunder,Toronto Raptors,Moneyline,Oklahoma City Thunder ML,0.0,1.617,0.642,0.049,MEDIA,,,PENDIENTE,,2026-12-13 20:09:47.777934,0.0,1.617,0.0,
