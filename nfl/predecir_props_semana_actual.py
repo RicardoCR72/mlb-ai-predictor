@@ -1249,64 +1249,70 @@ def main():
 def recalcular_props_con_lineas_actuales() -> dict:
     """Recalcula EV, probabilidades y candidatos usando proyecciones existentes en MySQL + líneas frescas.
 
-    Evita recargar 15 temporadas de parquet/Polars en Streamlit Cloud (límite 1 GB RAM),
-    completando en ~1-2 segundos y <15 MB de RAM. Si la semana aún no tiene proyecciones
-    base en MySQL, cae al pipeline optimizado (`season >= TEMPORADA_ACTUAL - 1`).
+    Detecta la semana activa directamente desde MySQL (`nfl_proyecciones_props` / `nfl_juegos`)
+    para no depender de parquets locales desactualizados en Streamlit Cloud.
     """
-    ruta_sched = RAIZ_PROYECTO / "data" / "nfl" / "raw" / "nfl_schedules_2012_2026.parquet"
-    if ruta_sched.exists():
-        calendario = pd.read_parquet(ruta_sched)
-    else:
-        calendario = actualizar_calendario()
-
-    semana = obtener_proxima_semana(calendario)
-    juegos = calendario[
-        (calendario["season"] == TEMPORADA_ACTUAL)
-        & (calendario["week"] == semana)
-        & (calendario["game_type"] == "REG")
-        & (calendario["home_score"].isna() | calendario["away_score"].isna())
-    ].copy()
-    if juegos.empty:
-        return {"ok": True, "modo": "sin_juegos", "semana": semana, "total": 0, "candidatos": 0}
-
-    game_ids = juegos["game_id"].astype(str).tolist()
     conexion = obtener_conexion()
     if conexion is None:
         raise RuntimeError("No hay conexión MySQL para recalcular props NFL.")
 
+    semana = None
     try:
-        placeholders = ", ".join(["%s"] * len(game_ids))
-        sql = f"""
-            SELECT
-                p.id_juego AS game_id,
-                p.id_jugador AS player_id,
-                ju.nombre AS player_name,
-                ju.posicion AS position,
-                ju.equipo_actual AS team,
-                p.tipo_prop,
-                p.proyeccion,
-                p.linea AS linea_previa,
-                p.estado_lesion AS player_injury_status,
-                p.contexto_lesiones,
-                p.modelo_version,
-                j.temporada AS season,
-                j.semana AS week,
-                j.fecha AS gameday,
-                j.equipo_local AS home_team,
-                j.equipo_visitante AS away_team
+        cur = conexion.cursor(dictionary=True)
+        # Detectar semana más reciente con proyecciones pendientes en MySQL
+        cur.execute(
+            """
+            SELECT MAX(j.semana) AS semana_activa
             FROM nfl_proyecciones_props p
             JOIN nfl_juegos j ON j.id_juego = p.id_juego
-            JOIN nfl_jugadores ju ON ju.id_jugador = p.id_jugador
-            WHERE p.id_juego IN ({placeholders})
+            WHERE j.temporada = %s
+              AND j.marcador_local IS NULL
               AND (p.resultado_pick IS NULL OR p.resultado_pick = '' OR UPPER(p.resultado_pick) = 'PENDIENTE')
-        """
-        cur = conexion.cursor(dictionary=True)
-        cur.execute(sql, tuple(game_ids))
-        filas = cur.fetchall()
+            """,
+            (int(TEMPORADA_ACTUAL),),
+        )
+        row_sem = cur.fetchone()
+        if row_sem and row_sem.get("semana_activa") is not None:
+            semana = int(row_sem["semana_activa"])
+
+        if semana is not None:
+            cur.execute(
+                """
+                SELECT
+                    p.id_juego AS game_id,
+                    p.id_jugador AS player_id,
+                    ju.nombre AS player_name,
+                    ju.posicion AS position,
+                    ju.equipo_actual AS team,
+                    p.tipo_prop,
+                    p.proyeccion,
+                    p.linea AS linea_previa,
+                    p.estado_lesion AS player_injury_status,
+                    p.contexto_lesiones,
+                    p.modelo_version,
+                    j.temporada AS season,
+                    j.semana AS week,
+                    j.fecha AS gameday,
+                    j.equipo_local AS home_team,
+                    j.equipo_visitante AS away_team
+                FROM nfl_proyecciones_props p
+                JOIN nfl_juegos j ON j.id_juego = p.id_juego
+                JOIN nfl_jugadores ju ON ju.id_jugador = p.id_jugador
+                WHERE j.temporada = %s
+                  AND j.semana = %s
+                  AND j.marcador_local IS NULL
+                  AND (p.resultado_pick IS NULL OR p.resultado_pick = '' OR UPPER(p.resultado_pick) = 'PENDIENTE')
+                """,
+                (int(TEMPORADA_ACTUAL), int(semana)),
+            )
+            filas = cur.fetchall()
+        else:
+            filas = []
         cur.close()
 
         if filas:
             base = pd.DataFrame(filas)
+            game_ids = sorted(base["game_id"].astype(str).unique().tolist())
             base["proyeccion"] = pd.to_numeric(base["proyeccion"], errors="coerce")
             linea_prev = pd.to_numeric(base["linea_previa"], errors="coerce")
             # Invertir el shrinkage 65/35 previo para que recalcular varias veces sea 100% idempotente
@@ -1332,18 +1338,9 @@ def recalcular_props_con_lineas_actuales() -> dict:
 
             lineas = cargar_lineas(conexion, game_ids)
             resultado = agregar_lineas_y_probabilidades(base, lineas)
+            resultado["fecha"] = resultado["gameday"]
 
-            cols_juegos = [c for c in ["game_id", "gameday", "gametime", "home_team", "away_team"] if c in juegos.columns]
-            if cols_juegos:
-                drop_dup = [c for c in cols_juegos if c != "game_id" and c in resultado.columns]
-                resultado = resultado.drop(columns=drop_dup, errors="ignore").merge(
-                    juegos[cols_juegos].drop_duplicates("game_id"), on="game_id", how="left"
-                )
-                if "gameday" in resultado.columns:
-                    resultado["fecha"] = resultado["gameday"]
-                if "gametime" in resultado.columns:
-                    resultado["hora"] = resultado["gametime"]
-
+            juegos = base[["game_id", "season", "week", "gameday", "home_team", "away_team"]].drop_duplicates("game_id")
             from nfl.publicaciones_props import save_publications
             guardar_proyecciones(conexion, resultado)
             save_publications(conexion, resultado, juegos, MODELO_VERSION)
@@ -1359,15 +1356,15 @@ def recalcular_props_con_lineas_actuales() -> dict:
         if conexion is not None and conexion.is_connected():
             conexion.close()
 
-    # Si no existen proyecciones previas para esta semana, ejecutar pipeline optimizado
+    # Si no existen proyecciones previas para esta semana, actualizar calendario y ejecutar pipeline
     old_argv = sys.argv
     try:
-        sys.argv = ["nfl/predecir_props_semana_actual.py", "--rapido"]
+        sys.argv = ["nfl/predecir_props_semana_actual.py"]
         main()
     finally:
         sys.argv = old_argv
         gc.collect()
-    return {"ok": True, "modo": "completo_rapido", "semana": int(semana), "total": 0, "candidatos": 0}
+    return {"ok": True, "modo": "completo", "semana": int(semana or 0), "total": 0, "candidatos": 0}
 
 
 if __name__ == "__main__":

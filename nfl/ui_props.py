@@ -647,6 +647,7 @@ def render():
                     candidatos_mostrar.get("away_team", pd.Series("", index=candidatos_mostrar.index)).astype(str).str.lower().str.contains(busqueda_jugador, na=False)
                 ]
 
+            min_prob_mercado = 0.25 if mercado_candidatos == "Anota touchdown" else 0.53
             candidatos_mostrar = filtrar_top5_dataframe(
                 candidatos_mostrar,
                 prob_col="probabilidad_pick",
@@ -654,7 +655,7 @@ def render():
                 valid_mask=(candidatos_mostrar["estado_pick"] == "CANDIDATO") if "estado_pick" in candidatos_mostrar.columns else None,
                 dedupe_col="player_name",
                 limite=TOP_N_PICKS,
-                min_prob=0.53,
+                min_prob=min_prob_mercado,
                 min_ev=0.0,
             )
 
