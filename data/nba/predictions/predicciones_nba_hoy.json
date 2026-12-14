@@ -8,7 +8,7 @@
     "abbr_visita": "BOS",
     "fecha_cdmx": "2026-12-13",
     "hora_cdmx": "14:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 7.5,
     "spread_detalles": "BOS -7.5",
@@ -133,7 +133,12 @@
         "detalle": "Proyección Calibrada: 216.8 pts vs línea 214.5 (Edge: +4.0%, EV: +7.7%)"
       }
     ],
-    "timestamp": "2026-12-13T14:09:47.752012-06:00"
+    "timestamp": "2026-12-13T14:09:47.752012-06:00",
+    "marcador_local": 105,
+    "marcador_visita": 115,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.926,
+    "descripcion_estado": "Final"
   },
   {
     "id_evento": "401910099",
@@ -144,7 +149,7 @@
     "abbr_visita": "TOR",
     "fecha_cdmx": "2026-12-13",
     "hora_cdmx": "14:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -3.5,
     "spread_detalles": "OKC -3.5",
@@ -295,7 +300,12 @@
         "detalle": "Prob Calibrada: 64.2% vs Book: 59.3% (Edge: +4.9%, EV: +3.9%)"
       }
     ],
-    "timestamp": "2026-12-13T14:09:47.756104-06:00"
+    "timestamp": "2026-12-13T14:09:47.756104-06:00",
+    "marcador_local": 116,
+    "marcador_visita": 110,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.617,
+    "descripcion_estado": "Final"
   },
   {
     "id_evento": "401910100",
@@ -306,7 +316,7 @@
     "abbr_visita": "DET",
     "fecha_cdmx": "2026-12-13",
     "hora_cdmx": "16:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -2.5,
     "spread_detalles": "IND -2.5",
@@ -468,7 +478,12 @@
         "detalle": "Prob Calibrada: 52.0% vs Book: 44.9% (Edge: +7.2%, EV: +11.3%)"
       }
     ],
-    "timestamp": "2026-12-13T14:09:47.760045-06:00"
+    "timestamp": "2026-12-13T14:09:47.760045-06:00",
+    "marcador_local": 122,
+    "marcador_visita": 108,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0,
+    "descripcion_estado": "Final"
   },
   {
     "id_evento": "401910101",
@@ -479,7 +494,7 @@
     "abbr_visita": "HOU",
     "fecha_cdmx": "2026-12-13",
     "hora_cdmx": "17:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 10.5,
     "spread_detalles": "HOU -10.5",
@@ -552,7 +567,12 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -8.7 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-13T14:09:47.764215-06:00"
+    "timestamp": "2026-12-13T14:09:47.764215-06:00",
+    "marcador_local": 115,
+    "marcador_visita": 107,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0,
+    "descripcion_estado": "Final"
   },
   {
     "id_evento": "401910102",
@@ -563,7 +583,7 @@
     "abbr_visita": "LAC",
     "fecha_cdmx": "2026-12-13",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -7.5,
     "spread_detalles": "SA -7.5",
@@ -675,7 +695,12 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +7.6 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-13T14:09:47.768147-06:00"
+    "timestamp": "2026-12-13T14:09:47.768147-06:00",
+    "marcador_local": 111,
+    "marcador_visita": 106,
+    "descripcion_estado": "Final",
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.358
   },
   {
     "id_evento": "401910103",
@@ -686,7 +711,7 @@
     "abbr_visita": "NOP",
     "fecha_cdmx": "2026-12-13",
     "hora_cdmx": "20:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 4.5,
     "spread_detalles": "NO -4.5",
@@ -785,6 +810,9 @@
         "detalle": "Prob Calibrada: 68.3% vs Book: 61.6% (Edge: +6.7%, EV: +6.4%)"
       }
     ],
-    "timestamp": "2026-12-13T14:09:47.772031-06:00"
+    "timestamp": "2026-12-13T14:09:47.772031-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 94,
+    "marcador_visita": 106
   }
 ]
