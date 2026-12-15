@@ -9,7 +9,7 @@
     "fecha_cdmx": "2026-12-15",
     "hora_cdmx": "19:00",
     "estado": "STATUS_SCHEDULED",
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "linea_spread": 4.5,
     "spread_detalles": "SA -4.5",
     "linea_total": 224.5,
@@ -145,7 +145,7 @@
         "detalle": "Prob Calibrada: 42.7% vs Book: 36.6% (Edge: +6.1%, EV: +11.9%)"
       }
     ],
-    "timestamp": "2026-12-15T09:58:19.329734-06:00"
+    "timestamp": "2026-12-15T10:58:45.835985-06:00"
   },
   {
     "id_evento": "401910116",
@@ -158,20 +158,20 @@
     "hora_cdmx": "22:00",
     "estado": "STATUS_SCHEDULED",
     "provider": "DraftKings",
-    "linea_spread": 1.5,
-    "spread_detalles": "DEN -1.5",
+    "linea_spread": 2.5,
+    "spread_detalles": "DEN -2.5",
     "linea_total": 233.5,
-    "ml_local": "+105",
-    "ml_visita": "-124",
-    "ml_local_dec": 2.05,
-    "ml_visita_dec": 1.806,
-    "margen_local_esperado": -3.01,
-    "prob_local_win": 0.3984,
-    "prob_visita_win": 0.6016,
-    "prob_local_win_cruda": 0.3905,
-    "prob_visita_win_cruda": 0.6095,
-    "prob_cover_home": 0.4644,
-    "prob_cover_away": 0.5356,
+    "ml_local": "+109",
+    "ml_visita": "-129",
+    "ml_local_dec": 2.09,
+    "ml_visita_dec": 1.775,
+    "margen_local_esperado": -3.51,
+    "prob_local_win": 0.382,
+    "prob_visita_win": 0.618,
+    "prob_local_win_cruda": 0.373,
+    "prob_visita_win_cruda": 0.627,
+    "prob_cover_home": 0.4762,
+    "prob_cover_away": 0.5238,
     "total_proyectado": 229.8,
     "prob_over": 0.4047,
     "prob_under": 0.5953,
@@ -295,16 +295,16 @@
       {
         "mercado": "Moneyline",
         "seleccion": "Denver Nuggets ML",
-        "probabilidad": 0.6016,
-        "probabilidad_cruda": 0.6095,
-        "edge": 0.07,
-        "ev": 0.0865,
-        "cuota": "-124",
-        "cuota_dec": 1.806,
+        "probabilidad": 0.618,
+        "probabilidad_cruda": 0.627,
+        "edge": 0.0773,
+        "ev": 0.0969,
+        "cuota": "-129",
+        "cuota_dec": 1.775,
         "confianza": "ALTA",
-        "detalle": "Prob Calibrada: 60.2% vs Book: 53.2% (Edge: +7.0%, EV: +8.6%)"
+        "detalle": "Prob Calibrada: 61.8% vs Book: 54.1% (Edge: +7.7%, EV: +9.7%)"
       }
     ],
-    "timestamp": "2026-12-15T09:58:19.334235-06:00"
+    "timestamp": "2026-12-15T10:58:45.840865-06:00"
   }
 ]
