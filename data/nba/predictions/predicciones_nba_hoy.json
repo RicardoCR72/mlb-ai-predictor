@@ -12,7 +12,7 @@
     "provider": "DraftKings",
     "linea_spread": 4.5,
     "spread_detalles": "SA -4.5",
-    "linea_total": 225.5,
+    "linea_total": 224.5,
     "ml_local": "+162",
     "ml_visita": "-194",
     "ml_local_dec": 2.62,
@@ -24,10 +24,10 @@
     "prob_visita_win_cruda": 0.5785,
     "prob_cover_home": 0.5551,
     "prob_cover_away": 0.4449,
-    "total_proyectado": 226.9,
-    "prob_over": 0.5368,
-    "prob_under": 0.4632,
-    "edge_puntos_total": 1.4,
+    "total_proyectado": 226.2,
+    "prob_over": 0.5462,
+    "prob_under": 0.4538,
+    "edge_puntos_total": 1.7,
     "candado_lesion": false,
     "alertas_lesiones": [
       "🚨 De'Aaron Fox (SAS) CONFIRMADO OUT (-3.8 pts)"
@@ -145,7 +145,7 @@
         "detalle": "Prob Calibrada: 42.7% vs Book: 36.6% (Edge: +6.1%, EV: +11.9%)"
       }
     ],
-    "timestamp": "2026-12-15T04:36:42.653344-06:00"
+    "timestamp": "2026-12-15T09:58:19.329734-06:00"
   },
   {
     "id_evento": "401910116",
@@ -160,27 +160,27 @@
     "provider": "DraftKings",
     "linea_spread": 1.5,
     "spread_detalles": "DEN -1.5",
-    "linea_total": 231.5,
-    "ml_local": "+102",
-    "ml_visita": "-121",
-    "ml_local_dec": 2.02,
-    "ml_visita_dec": 1.826,
-    "margen_local_esperado": -2.97,
-    "prob_local_win": 0.3998,
-    "prob_visita_win": 0.6002,
-    "prob_local_win_cruda": 0.392,
-    "prob_visita_win_cruda": 0.608,
-    "prob_cover_home": 0.4654,
-    "prob_cover_away": 0.5346,
-    "total_proyectado": 228.5,
-    "prob_over": 0.4216,
-    "prob_under": 0.5784,
-    "edge_puntos_total": -3.0,
+    "linea_total": 233.5,
+    "ml_local": "+105",
+    "ml_visita": "-124",
+    "ml_local_dec": 2.05,
+    "ml_visita_dec": 1.806,
+    "margen_local_esperado": -3.01,
+    "prob_local_win": 0.3984,
+    "prob_visita_win": 0.6016,
+    "prob_local_win_cruda": 0.3905,
+    "prob_visita_win_cruda": 0.6095,
+    "prob_cover_home": 0.4644,
+    "prob_cover_away": 0.5356,
+    "total_proyectado": 229.8,
+    "prob_over": 0.4047,
+    "prob_under": 0.5953,
+    "edge_puntos_total": -3.7,
     "candado_lesion": false,
     "alertas_lesiones": [
       "⚠️ Damian Lillard (POR) EN DUDA (DOUBTFUL)"
     ],
-    "ajuste_spread_lesiones": -7.46,
+    "ajuste_spread_lesiones": -7.71,
     "ajuste_totales_lesiones": -6.7,
     "lesiones_visita": [
       {
@@ -197,6 +197,18 @@
       }
     ],
     "lesiones_local": [
+      {
+        "jugador": "Yang Hansen",
+        "posicion": "C",
+        "estado_raw": "Out",
+        "estado": "OUT",
+        "tipo_lesion": "Ankle",
+        "comentario": "Hansen (ankle) has been ruled out for Tuesday's game against Denver.",
+        "impacto_spread": 0.25,
+        "impacto_total": 0.2,
+        "tier": 4,
+        "es_estrella": false
+      },
       {
         "jugador": "Jrue Holiday",
         "posicion": "G",
@@ -258,41 +270,41 @@
         "es_estrella": false
       }
     ],
-    "pick_mercado": "Moneyline",
-    "pick_seleccion": "Denver Nuggets ML",
-    "pick_probabilidad": 0.6002,
-    "pick_edge": 0.075,
-    "pick_ev": 0.096,
-    "pick_cuota": "-121",
-    "pick_cuota_dec": 1.826,
-    "pick_detalle": "Prob Calibrada: 60.0% vs Book: 52.5% (Edge: +7.5%, EV: +9.6%)",
+    "pick_mercado": "Totales (UNDER)",
+    "pick_seleccion": "UNDER 233.5",
+    "pick_probabilidad": 0.5917,
+    "pick_edge": 0.077,
+    "pick_ev": 0.1497,
+    "pick_cuota": "-106",
+    "pick_cuota_dec": 1.943,
+    "pick_detalle": "Proyección Calibrada: 229.8 pts vs línea 233.5 (Edge: +7.7%, EV: +15.0%)",
     "confianza": "ALTA",
     "candidatos": [
       {
-        "mercado": "Moneyline",
-        "seleccion": "Denver Nuggets ML",
-        "probabilidad": 0.6002,
-        "probabilidad_cruda": 0.608,
-        "edge": 0.075,
-        "ev": 0.096,
-        "cuota": "-121",
-        "cuota_dec": 1.826,
+        "mercado": "Totales (UNDER)",
+        "seleccion": "UNDER 233.5",
+        "probabilidad": 0.5917,
+        "probabilidad_cruda": 0.5953,
+        "edge": 0.077,
+        "ev": 0.1497,
+        "cuota": "-106",
+        "cuota_dec": 1.943,
         "confianza": "ALTA",
-        "detalle": "Prob Calibrada: 60.0% vs Book: 52.5% (Edge: +7.5%, EV: +9.6%)"
+        "detalle": "Proyección Calibrada: 229.8 pts vs línea 233.5 (Edge: +7.7%, EV: +15.0%)"
       },
       {
-        "mercado": "Totales (UNDER)",
-        "seleccion": "UNDER 231.5",
-        "probabilidad": 0.5754,
-        "probabilidad_cruda": 0.5784,
-        "edge": 0.0631,
-        "ev": 0.1232,
-        "cuota": "-105",
-        "cuota_dec": 1.952,
+        "mercado": "Moneyline",
+        "seleccion": "Denver Nuggets ML",
+        "probabilidad": 0.6016,
+        "probabilidad_cruda": 0.6095,
+        "edge": 0.07,
+        "ev": 0.0865,
+        "cuota": "-124",
+        "cuota_dec": 1.806,
         "confianza": "ALTA",
-        "detalle": "Proyección Calibrada: 228.5 pts vs línea 231.5 (Edge: +6.3%, EV: +12.3%)"
+        "detalle": "Prob Calibrada: 60.2% vs Book: 53.2% (Edge: +7.0%, EV: +8.6%)"
       }
     ],
-    "timestamp": "2026-12-15T04:36:42.658369-06:00"
+    "timestamp": "2026-12-15T09:58:19.334235-06:00"
   }
 ]
