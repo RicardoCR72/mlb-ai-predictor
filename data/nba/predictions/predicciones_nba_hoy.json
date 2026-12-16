@@ -118,7 +118,7 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +11.7 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-16T03:44:48.194312-06:00"
+    "timestamp": "2026-12-16T04:17:09.007512-06:00"
   },
   {
     "id_evento": "401910118",
@@ -215,7 +215,7 @@
         "detalle": "Proyección Calibrada: 216.2 pts vs línea 213.5 (Edge: +4.9%, EV: +9.3%)"
       }
     ],
-    "timestamp": "2026-12-16T03:44:48.199299-06:00"
+    "timestamp": "2026-12-16T04:17:09.013405-06:00"
   },
   {
     "id_evento": "401910119",
@@ -387,7 +387,7 @@
         "detalle": "Proyección Calibrada: 220.7 pts vs línea 216.5 (Edge: +9.1%, EV: +17.7%)"
       }
     ],
-    "timestamp": "2026-12-16T03:44:48.204077-06:00"
+    "timestamp": "2026-12-16T04:17:09.019022-06:00"
   },
   {
     "id_evento": "401910120",
@@ -560,7 +560,7 @@
         "detalle": "Prob Calibrada: 57.6% vs Book: 52.5% (Edge: +5.1%, EV: +5.2%)"
       }
     ],
-    "timestamp": "2026-12-16T03:44:48.208797-06:00"
+    "timestamp": "2026-12-16T04:17:09.024607-06:00"
   },
   {
     "id_evento": "401910121",
@@ -720,7 +720,7 @@
         "detalle": "Proyección Calibrada: 219.5 pts vs línea 217.5 (Edge: +4.0%, EV: +7.8%)"
       }
     ],
-    "timestamp": "2026-12-16T03:44:48.213480-06:00"
+    "timestamp": "2026-12-16T04:17:09.030153-06:00"
   },
   {
     "id_evento": "401910122",
@@ -892,7 +892,7 @@
         "detalle": "Prob Calibrada: 65.1% vs Book: 59.1% (Edge: +5.9%, EV: +5.7%)"
       }
     ],
-    "timestamp": "2026-12-16T03:44:48.218052-06:00"
+    "timestamp": "2026-12-16T04:17:09.035628-06:00"
   },
   {
     "id_evento": "401910123",
@@ -1053,7 +1053,7 @@
         "detalle": "Prob Calibrada: 62.0% vs Book: 52.1% (Edge: +9.9%, EV: +14.0%)"
       }
     ],
-    "timestamp": "2026-12-16T03:44:48.222602-06:00"
+    "timestamp": "2026-12-16T04:17:09.041192-06:00"
   },
   {
     "id_evento": "401910124",
@@ -1150,7 +1150,7 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +1.4 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-16T03:44:48.227230-06:00"
+    "timestamp": "2026-12-16T04:17:09.046612-06:00"
   },
   {
     "id_evento": "401910125",
@@ -1320,7 +1320,7 @@
         "detalle": "Proyección Calibrada: 232.6 pts vs línea 229.5 (Edge: +5.1%, EV: +9.6%)"
       }
     ],
-    "timestamp": "2026-12-16T03:44:48.231815-06:00"
+    "timestamp": "2026-12-16T04:17:09.052684-06:00"
   },
   {
     "id_evento": "401910126",
@@ -1429,7 +1429,7 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -6.2 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-16T03:44:48.236402-06:00"
+    "timestamp": "2026-12-16T04:17:09.058248-06:00"
   },
   {
     "id_evento": "401910127",
@@ -1565,7 +1565,7 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +12.5 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-16T03:44:48.240950-06:00"
+    "timestamp": "2026-12-16T04:17:09.063788-06:00"
   },
   {
     "id_evento": "401910128",
@@ -1689,7 +1689,7 @@
         "detalle": "Proyección Calibrada: 226.2 pts vs línea 228.5 (Edge: +3.5%, EV: +6.7%)"
       }
     ],
-    "timestamp": "2026-12-16T03:44:48.245563-06:00"
+    "timestamp": "2026-12-16T04:17:09.069317-06:00"
   },
   {
     "id_evento": "401910129",
@@ -1825,6 +1825,6 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +2.3 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-16T03:44:48.250115-06:00"
+    "timestamp": "2026-12-16T04:17:09.074719-06:00"
   }
 ]
