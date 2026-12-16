@@ -8418,3 +8418,23 @@ event_id,fecha,player_id,player_name,position,team,team_name,opponent,is_home,mi
 401910114,2026-12-14,4395628,Zion Williamson,F,NO,New Orleans Pelicans,LAL,0,34.0,24,5,3,0,2,1,2,3,8,14,6,10,32,29,27
 401910112,2026-12-14,5106262,Zuby Ejiofor,F,ATL,Atlanta Hawks,PHX,0,19.0,7,4,0,0,0,2,0,2,2,5,3,3,11,11,7
 401910113,2026-12-14,4592979,Zyon Pullin,G,MIN,Minnesota Timberwolves,UTAH,0,15.0,4,1,3,1,0,0,0,0,1,2,2,2,8,5,7
+401910115,2026-12-15,5061568,Carter Bryant,F,SA,San Antonio Spurs,CLE,0,26.0,5,3,3,0,0,0,1,4,2,6,0,0,11,8,8
+401910115,2026-12-15,4395630,Devin Vassell,G,SA,San Antonio Spurs,CLE,0,36.0,16,2,0,0,1,0,2,5,6,11,2,4,18,18,16
+401910115,2026-12-15,3908809,Donovan Mitchell,G,CLE,Cleveland Cavaliers,SA,1,36.0,23,6,7,4,0,4,2,7,8,20,5,6,36,29,30
+401910115,2026-12-15,4432158,Evan Mobley,C,CLE,Cleveland Cavaliers,SA,1,35.0,12,8,4,0,1,3,2,2,3,4,4,6,24,20,16
+401910115,2026-12-15,6578,Harrison Barnes,F,SA,San Antonio Spurs,CLE,0,13.0,4,2,1,0,0,0,1,2,1,4,1,2,7,6,5
+401910115,2026-12-15,5107968,Ja'Kobi Gillespie,G,SA,San Antonio Spurs,CLE,0,11.0,0,1,2,0,0,0,0,1,0,2,0,0,3,1,2
+401910115,2026-12-15,3992,James Harden,G,CLE,Cleveland Cavaliers,SA,1,36.0,24,5,9,0,0,2,3,8,5,12,11,12,38,29,33
+401910115,2026-12-15,4066328,Jarrett Allen,C,CLE,Cleveland Cavaliers,SA,1,32.0,15,12,2,0,1,2,0,0,7,10,1,3,29,27,17
+401910115,2026-12-15,4683747,Jaylon Tyson,G,CLE,Cleveland Cavaliers,SA,1,13.0,0,0,0,0,0,0,0,2,0,3,0,0,0,0,0
+401910115,2026-12-15,3134916,Jordan McLaughlin,G,SA,San Antonio Spurs,CLE,0,15.0,5,1,4,3,0,1,1,1,2,3,0,0,10,6,9
+401910115,2026-12-15,4592479,Julian Champagnie,F,SA,San Antonio Spurs,CLE,0,32.0,6,4,2,0,0,0,1,5,1,6,3,3,12,10,8
+401910115,2026-12-15,5041951,Meleek Thomas,G,CLE,Cleveland Cavaliers,SA,1,17.0,13,2,1,0,0,0,2,4,5,9,1,1,16,15,14
+401910115,2026-12-15,4702134,Norchad Omier,C,CLE,Cleveland Cavaliers,SA,1,15.0,4,5,0,0,0,1,0,0,1,3,2,2,9,9,4
+401910115,2026-12-15,4576087,Peyton Watson,G,CLE,Cleveland Cavaliers,SA,1,21.0,10,2,0,0,1,3,0,3,3,8,4,4,12,12,10
+401910115,2026-12-15,4066757,Sam Merrill,G,CLE,Cleveland Cavaliers,SA,1,30.0,12,2,2,0,0,0,4,6,4,7,0,0,16,14,14
+401910115,2026-12-15,4845367,Stephon Castle,G,SA,San Antonio Spurs,CLE,0,36.0,23,6,14,2,0,5,3,7,8,18,4,8,43,29,37
+401910115,2026-12-15,5105809,Tarris Reed Jr.,C,SA,San Antonio Spurs,CLE,0,18.0,8,4,0,1,1,0,0,0,3,4,2,2,12,12,8
+401910115,2026-12-15,6440,Tobias Harris,F,SA,San Antonio Spurs,CLE,0,22.0,11,6,2,2,0,1,1,3,4,9,2,2,19,17,13
+401910115,2026-12-15,5023693,Tyrese Proctor,G,CLE,Cleveland Cavaliers,SA,1,5.0,0,1,0,0,1,1,0,0,0,1,0,0,1,1,0
+401910115,2026-12-15,5104157,Victor Wembanyama,F,SA,San Antonio Spurs,CLE,0,31.0,39,12,1,2,0,1,2,5,14,27,9,10,52,51,40
