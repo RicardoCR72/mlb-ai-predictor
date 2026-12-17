@@ -75,7 +75,7 @@
         "detalle": "Flujo ofensivo mutuo alto (xG 1.53 y 1.75, BTTS SÍ Calibrado: 56.7%, EV: +5.0%)"
       }
     ],
-    "timestamp": "2026-12-16T14:28:46.684242-06:00"
+    "timestamp": "2026-12-16T19:32:44.519201-06:00"
   },
   {
     "id_evento": "401875503",
@@ -102,31 +102,31 @@
     "under_momio": "+120",
     "over_momio_dec": 1.606,
     "under_momio_dec": 2.2,
-    "moneyline_local": "-140",
-    "moneyline_empate": "+300",
+    "moneyline_local": "-135",
+    "moneyline_empate": "+295",
     "moneyline_visita": "+320",
-    "ml_local_dec": 1.714,
-    "ml_empate_dec": 4.0,
+    "ml_local_dec": 1.741,
+    "ml_empate_dec": 3.95,
     "ml_visita_dec": 4.2,
-    "xg_local": 1.85,
-    "xg_visita": 0.94,
+    "xg_local": 1.84,
+    "xg_visita": 0.95,
     "total_proyectado": 2.79,
     "marcador_mas_probable": "1 - 1",
-    "prob_marcador_mas_probable": 0.117,
-    "prob_local": 0.55,
-    "prob_empate": 0.2442,
-    "prob_visita": 0.2059,
+    "prob_marcador_mas_probable": 0.118,
+    "prob_local": 0.545,
+    "prob_empate": 0.2468,
+    "prob_visita": 0.2082,
     "prob_over": 0.5531,
     "prob_under": 0.4469,
-    "prob_btts_si": 0.5436,
-    "prob_btts_no": 0.4564,
-    "prob_1x": 0.7942,
-    "prob_x2": 0.4501,
-    "prob_dnb_local": 0.7276,
-    "prob_dnb_visita": 0.2724,
-    "edge_local": -0.0334,
-    "edge_visita": -0.0322,
-    "edge_empate": -0.0058,
+    "prob_btts_si": 0.5452,
+    "prob_btts_no": 0.4548,
+    "prob_1x": 0.7918,
+    "prob_x2": 0.455,
+    "prob_dnb_local": 0.7236,
+    "prob_dnb_visita": 0.2764,
+    "edge_local": -0.0294,
+    "edge_visita": -0.0299,
+    "edge_empate": -0.0064,
     "edge_over": -0.0734,
     "edge_under": -0.0076,
     "pick_mercado": "Totales (Over/Under)",
@@ -141,7 +141,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.687093-06:00"
+    "timestamp": "2026-12-16T19:32:44.522051-06:00"
   },
   {
     "id_evento": "401884700",
@@ -207,7 +207,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.689974-06:00"
+    "timestamp": "2026-12-16T19:32:44.524922-06:00"
   },
   {
     "id_evento": "401874996",
@@ -273,7 +273,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.692830-06:00"
+    "timestamp": "2026-12-16T19:32:44.527788-06:00"
   },
   {
     "id_evento": "401938809",
@@ -351,7 +351,7 @@
         "detalle": "Solidez defensiva proyectada (xG 1.86 y 0.64, BTTS NO Calibrado: 54.7%, EV: +6.7%)"
       }
     ],
-    "timestamp": "2026-12-16T14:28:46.695704-06:00"
+    "timestamp": "2026-12-16T19:32:44.530696-06:00"
   },
   {
     "id_evento": "401879203",
@@ -375,9 +375,9 @@
     "provider": "DraftKings",
     "linea_total": 2.5,
     "over_momio": "-165",
-    "under_momio": "+135",
+    "under_momio": "+130",
     "over_momio_dec": 1.606,
-    "under_momio_dec": 2.35,
+    "under_momio_dec": 2.3,
     "moneyline_local": "-105",
     "moneyline_empate": "+285",
     "moneyline_visita": "+260",
@@ -392,8 +392,8 @@
     "prob_local": 0.4934,
     "prob_empate": 0.2634,
     "prob_visita": 0.2432,
-    "prob_over": 0.5403,
-    "prob_under": 0.4597,
+    "prob_over": 0.5377,
+    "prob_under": 0.4623,
     "prob_btts_si": 0.5235,
     "prob_btts_no": 0.4765,
     "prob_1x": 0.7568,
@@ -403,13 +403,13 @@
     "edge_local": -0.0189,
     "edge_visita": -0.0346,
     "edge_empate": 0.0037,
-    "edge_over": -0.0824,
-    "edge_under": 0.0342,
+    "edge_over": -0.085,
+    "edge_under": 0.0275,
     "pick_mercado": "Totales (Over/Under)",
     "pick_seleccion": "OVER 2.5 Goles",
-    "pick_probabilidad": 0.5403,
-    "pick_edge": -0.0824,
-    "pick_ev": -0.1323,
+    "pick_probabilidad": 0.5377,
+    "pick_edge": -0.085,
+    "pick_ev": -0.1365,
     "pick_cuota": "-165",
     "pick_cuota_dec": 1.606,
     "pick_detalle": "Línea de mercado eficiente (xG Total: 2.62 vs línea 2.5). Descartado para proteger bankroll.",
@@ -417,7 +417,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.698532-06:00"
+    "timestamp": "2026-12-16T19:32:44.533555-06:00"
   },
   {
     "id_evento": "401882758",
@@ -483,7 +483,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.701401-06:00"
+    "timestamp": "2026-12-16T19:32:44.536487-06:00"
   },
   {
     "id_evento": "401874973",
@@ -549,7 +549,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.704271-06:00"
+    "timestamp": "2026-12-16T19:32:44.539423-06:00"
   },
   {
     "id_evento": "401884698",
@@ -615,7 +615,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.707110-06:00"
+    "timestamp": "2026-12-16T19:32:44.542316-06:00"
   },
   {
     "id_evento": "401884696",
@@ -681,7 +681,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.709993-06:00"
+    "timestamp": "2026-12-16T19:32:44.545184-06:00"
   },
   {
     "id_evento": "401884695",
@@ -759,7 +759,7 @@
         "detalle": "Flujo ofensivo mutuo alto (xG 2.08 y 1.21, BTTS SÍ Calibrado: 56.7%, EV: +4.9%)"
       }
     ],
-    "timestamp": "2026-12-16T14:28:46.712878-06:00"
+    "timestamp": "2026-12-16T19:32:44.548093-06:00"
   },
   {
     "id_evento": "401884692",
@@ -825,7 +825,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.715795-06:00"
+    "timestamp": "2026-12-16T19:32:44.550993-06:00"
   },
   {
     "id_evento": "401878740",
@@ -891,7 +891,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.718678-06:00"
+    "timestamp": "2026-12-16T19:32:44.553831-06:00"
   },
   {
     "id_evento": "401879201",
@@ -957,7 +957,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.721541-06:00"
+    "timestamp": "2026-12-16T19:32:44.556712-06:00"
   },
   {
     "id_evento": "401879199",
@@ -984,31 +984,31 @@
     "under_momio": "-125",
     "over_momio_dec": 2.0,
     "under_momio_dec": 1.8,
-    "moneyline_local": "-425",
-    "moneyline_empate": "+600",
+    "moneyline_local": "-400",
+    "moneyline_empate": "+550",
     "moneyline_visita": "+900",
-    "ml_local_dec": 1.235,
-    "ml_empate_dec": 7.0,
+    "ml_local_dec": 1.25,
+    "ml_empate_dec": 6.5,
     "ml_visita_dec": 10.0,
     "xg_local": 2.58,
     "xg_visita": 0.64,
     "total_proyectado": 3.22,
     "marcador_mas_probable": "2 - 0",
     "prob_marcador_mas_probable": 0.133,
-    "prob_local": 0.7605,
-    "prob_empate": 0.1533,
-    "prob_visita": 0.0862,
+    "prob_local": 0.7555,
+    "prob_empate": 0.1584,
+    "prob_visita": 0.0861,
     "prob_over": 0.4377,
     "prob_under": 0.5623,
     "prob_btts_si": 0.4729,
     "prob_btts_no": 0.5271,
-    "prob_1x": 0.9138,
-    "prob_x2": 0.2395,
-    "prob_dnb_local": 0.8982,
-    "prob_dnb_visita": 0.1018,
-    "edge_local": -0.0492,
-    "edge_visita": -0.0138,
-    "edge_empate": 0.0104,
+    "prob_1x": 0.9139,
+    "prob_x2": 0.2445,
+    "prob_dnb_local": 0.8977,
+    "prob_dnb_visita": 0.1023,
+    "edge_local": -0.0445,
+    "edge_visita": -0.0139,
+    "edge_empate": 0.0046,
     "edge_over": -0.0623,
     "edge_under": -0.0035,
     "pick_mercado": "Ambos Anotan (BTTS)",
@@ -1035,7 +1035,7 @@
         "detalle": "Solidez defensiva proyectada (xG 2.58 y 0.64, BTTS NO Calibrado: 54.1%, EV: +5.6%)"
       }
     ],
-    "timestamp": "2026-12-16T14:28:46.724391-06:00"
+    "timestamp": "2026-12-16T19:32:44.559601-06:00"
   },
   {
     "id_evento": "401882757",
@@ -1101,7 +1101,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.727245-06:00"
+    "timestamp": "2026-12-16T19:32:44.562504-06:00"
   },
   {
     "id_evento": "401875511",
@@ -1128,41 +1128,41 @@
     "under_momio": "-185",
     "over_momio_dec": 2.3,
     "under_momio_dec": 1.541,
-    "moneyline_local": "+280",
-    "moneyline_empate": "+295",
-    "moneyline_visita": "-125",
-    "ml_local_dec": 3.8,
-    "ml_empate_dec": 3.95,
-    "ml_visita_dec": 1.8,
-    "xg_local": 1.24,
-    "xg_visita": 2.11,
+    "moneyline_local": "+290",
+    "moneyline_empate": "+300",
+    "moneyline_visita": "-130",
+    "ml_local_dec": 3.9,
+    "ml_empate_dec": 4.0,
+    "ml_visita_dec": 1.769,
+    "xg_local": 1.22,
+    "xg_visita": 2.13,
     "total_proyectado": 3.35,
     "marcador_mas_probable": "1 - 1",
-    "prob_marcador_mas_probable": 0.101,
-    "prob_local": 0.233,
-    "prob_empate": 0.2357,
-    "prob_visita": 0.5313,
+    "prob_marcador_mas_probable": 0.1,
+    "prob_local": 0.2268,
+    "prob_empate": 0.2334,
+    "prob_visita": 0.5398,
     "prob_over": 0.4159,
     "prob_under": 0.5841,
-    "prob_btts_si": 0.6202,
-    "prob_btts_no": 0.3798,
-    "prob_1x": 0.4687,
-    "prob_x2": 0.767,
-    "prob_dnb_local": 0.3049,
-    "prob_dnb_visita": 0.6951,
-    "edge_local": -0.0302,
-    "edge_visita": -0.0243,
-    "edge_empate": -0.0175,
+    "prob_btts_si": 0.6178,
+    "prob_btts_no": 0.3822,
+    "prob_1x": 0.4602,
+    "prob_x2": 0.7732,
+    "prob_dnb_local": 0.2959,
+    "prob_dnb_visita": 0.7041,
+    "edge_local": -0.0296,
+    "edge_visita": -0.0255,
+    "edge_empate": -0.0166,
     "edge_over": -0.0189,
     "edge_under": -0.0902,
     "pick_mercado": "Ambos Anotan (BTTS)",
     "pick_seleccion": "Ambos Anotan: SÍ",
-    "pick_probabilidad": 0.57,
-    "pick_edge": 0.0295,
-    "pick_ev": 0.0545,
+    "pick_probabilidad": 0.5693,
+    "pick_edge": 0.0287,
+    "pick_ev": 0.0531,
     "pick_cuota": "1.85",
     "pick_cuota_dec": 1.85,
-    "pick_detalle": "Flujo ofensivo mutuo alto (xG 1.24 y 2.11, BTTS SÍ Calibrado: 57.0%, EV: +5.5%)",
+    "pick_detalle": "Flujo ofensivo mutuo alto (xG 1.22 y 2.13, BTTS SÍ Calibrado: 56.9%, EV: +5.3%)",
     "confianza": "NEUTRAL",
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
@@ -1170,16 +1170,16 @@
       {
         "mercado": "Ambos Anotan (BTTS)",
         "seleccion": "Ambos Anotan: SÍ",
-        "probabilidad": 0.5700211571817972,
-        "edge": 0.0295,
-        "ev": 0.0545,
+        "probabilidad": 0.5692644972945964,
+        "edge": 0.0287,
+        "ev": 0.0531,
         "cuota": "1.85",
         "cuota_dec": 1.85,
         "confianza": "MEDIA",
-        "detalle": "Flujo ofensivo mutuo alto (xG 1.24 y 2.11, BTTS SÍ Calibrado: 57.0%, EV: +5.5%)"
+        "detalle": "Flujo ofensivo mutuo alto (xG 1.22 y 2.13, BTTS SÍ Calibrado: 56.9%, EV: +5.3%)"
       }
     ],
-    "timestamp": "2026-12-16T14:28:46.730100-06:00"
+    "timestamp": "2026-12-16T19:32:44.565361-06:00"
   },
   {
     "id_evento": "401875044",
@@ -1245,7 +1245,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.732960-06:00"
+    "timestamp": "2026-12-16T19:32:44.568245-06:00"
   },
   {
     "id_evento": "401879200",
@@ -1272,58 +1272,46 @@
     "under_momio": "+125",
     "over_momio_dec": 1.645,
     "under_momio_dec": 2.25,
-    "moneyline_local": "-110",
-    "moneyline_empate": "+290",
-    "moneyline_visita": "+275",
-    "ml_local_dec": 1.909,
-    "ml_empate_dec": 3.9,
-    "ml_visita_dec": 3.75,
-    "xg_local": 1.66,
-    "xg_visita": 0.95,
+    "moneyline_local": "-120",
+    "moneyline_empate": "+295",
+    "moneyline_visita": "+295",
+    "ml_local_dec": 1.833,
+    "ml_empate_dec": 3.95,
+    "ml_visita_dec": 3.95,
+    "xg_local": 1.7,
+    "xg_visita": 0.91,
     "total_proyectado": 2.61,
     "marcador_mas_probable": "1 - 1",
-    "prob_marcador_mas_probable": 0.129,
-    "prob_local": 0.5052,
-    "prob_empate": 0.2612,
-    "prob_visita": 0.2336,
+    "prob_marcador_mas_probable": 0.126,
+    "prob_local": 0.5233,
+    "prob_empate": 0.2571,
+    "prob_visita": 0.2196,
     "prob_over": 0.5309,
     "prob_under": 0.4691,
-    "prob_btts_si": 0.5186,
-    "prob_btts_no": 0.4814,
-    "prob_1x": 0.7664,
-    "prob_x2": 0.4948,
-    "prob_dnb_local": 0.6838,
-    "prob_dnb_visita": 0.3162,
-    "edge_local": -0.0186,
-    "edge_visita": -0.0331,
-    "edge_empate": 0.0048,
+    "prob_btts_si": 0.5126,
+    "prob_btts_no": 0.4874,
+    "prob_1x": 0.7804,
+    "prob_x2": 0.4767,
+    "prob_dnb_local": 0.7044,
+    "prob_dnb_visita": 0.2956,
+    "edge_local": -0.0223,
+    "edge_visita": -0.0336,
+    "edge_empate": 0.0039,
     "edge_over": -0.077,
     "edge_under": 0.0247,
-    "pick_mercado": "Doble Oportunidad (1X/X2)",
-    "pick_seleccion": "Liverpool o Empate (1X)",
-    "pick_probabilidad": 0.7664,
-    "pick_edge": 0.0257,
-    "pick_ev": 0.0346,
-    "pick_cuota": "1.35",
-    "pick_cuota_dec": 1.35,
-    "pick_detalle": "Doble Oportunidad Local sólida (Prob 1X: 76.6%, EV: +3.5%)",
+    "pick_mercado": "Totales (Over/Under)",
+    "pick_seleccion": "OVER 2.5 Goles",
+    "pick_probabilidad": 0.5309,
+    "pick_edge": -0.077,
+    "pick_ev": -0.1267,
+    "pick_cuota": "-155",
+    "pick_cuota_dec": 1.645,
+    "pick_detalle": "Línea de mercado eficiente (xG Total: 2.61 vs línea 2.5). Descartado para proteger bankroll.",
     "confianza": "NEUTRAL",
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
-    "candidatos": [
-      {
-        "mercado": "Doble Oportunidad (1X/X2)",
-        "seleccion": "Liverpool o Empate (1X)",
-        "probabilidad": 0.7664,
-        "edge": 0.0257,
-        "ev": 0.034640000000000004,
-        "cuota": "1.35",
-        "cuota_dec": 1.35,
-        "confianza": "MEDIA",
-        "detalle": "Doble Oportunidad Local sólida (Prob 1X: 76.6%, EV: +3.5%)"
-      }
-    ],
-    "timestamp": "2026-12-16T14:28:46.735859-06:00"
+    "candidatos": [],
+    "timestamp": "2026-12-16T19:32:44.571129-06:00"
   },
   {
     "id_evento": "401882760",
@@ -1346,50 +1334,50 @@
     "marcador_visita": 0,
     "provider": "DraftKings",
     "linea_total": 2.5,
-    "over_momio": "-135",
-    "under_momio": "+110",
-    "over_momio_dec": 1.741,
-    "under_momio_dec": 2.1,
+    "over_momio": "-130",
+    "under_momio": "+105",
+    "over_momio_dec": 1.769,
+    "under_momio_dec": 2.05,
     "moneyline_local": "+205",
     "moneyline_empate": "+260",
     "moneyline_visita": "+125",
     "ml_local_dec": 3.05,
     "ml_empate_dec": 3.6,
     "ml_visita_dec": 2.25,
-    "xg_local": 1.17,
+    "xg_local": 1.16,
     "xg_visita": 1.45,
-    "total_proyectado": 2.62,
+    "total_proyectado": 2.61,
     "marcador_mas_probable": "1 - 1",
     "prob_marcador_mas_probable": 0.139,
-    "prob_local": 0.3026,
-    "prob_empate": 0.2802,
-    "prob_visita": 0.4172,
-    "prob_over": 0.5166,
-    "prob_under": 0.4834,
-    "prob_btts_si": 0.5273,
-    "prob_btts_no": 0.4727,
-    "prob_1x": 0.5828,
-    "prob_x2": 0.6974,
-    "prob_dnb_local": 0.4204,
-    "prob_dnb_visita": 0.5796,
-    "edge_local": -0.0253,
-    "edge_visita": -0.0272,
-    "edge_empate": 0.0024,
-    "edge_over": -0.0578,
-    "edge_under": 0.0072,
+    "prob_local": 0.3014,
+    "prob_empate": 0.2804,
+    "prob_visita": 0.4183,
+    "prob_over": 0.5104,
+    "prob_under": 0.4896,
+    "prob_btts_si": 0.5257,
+    "prob_btts_no": 0.4743,
+    "prob_1x": 0.5818,
+    "prob_x2": 0.6987,
+    "prob_dnb_local": 0.4188,
+    "prob_dnb_visita": 0.5812,
+    "edge_local": -0.0265,
+    "edge_visita": -0.0261,
+    "edge_empate": 0.0026,
+    "edge_over": -0.0549,
+    "edge_under": 0.0018,
     "pick_mercado": "Totales (Over/Under)",
     "pick_seleccion": "OVER 2.5 Goles",
-    "pick_probabilidad": 0.5166,
-    "pick_edge": -0.0578,
-    "pick_ev": -0.1006,
-    "pick_cuota": "-135",
-    "pick_cuota_dec": 1.741,
-    "pick_detalle": "Línea de mercado eficiente (xG Total: 2.62 vs línea 2.5). Descartado para proteger bankroll.",
+    "pick_probabilidad": 0.5104,
+    "pick_edge": -0.0549,
+    "pick_ev": -0.0971,
+    "pick_cuota": "-130",
+    "pick_cuota_dec": 1.769,
+    "pick_detalle": "Línea de mercado eficiente (xG Total: 2.61 vs línea 2.5). Descartado para proteger bankroll.",
     "confianza": "NEUTRAL",
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.738702-06:00"
+    "timestamp": "2026-12-16T19:32:44.573976-06:00"
   },
   {
     "id_evento": "401884699",
@@ -1467,7 +1455,7 @@
         "detalle": "Flujo ofensivo mutuo alto (xG 1.89 y 1.49, BTTS SÍ Calibrado: 57.7%, EV: +6.7%)"
       }
     ],
-    "timestamp": "2026-12-16T14:28:46.741576-06:00"
+    "timestamp": "2026-12-16T19:32:44.576843-06:00"
   },
   {
     "id_evento": "401875508",
@@ -1533,7 +1521,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.744462-06:00"
+    "timestamp": "2026-12-16T19:32:44.579716-06:00"
   },
   {
     "id_evento": "401874813",
@@ -1599,7 +1587,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.747316-06:00"
+    "timestamp": "2026-12-16T19:32:44.582596-06:00"
   },
   {
     "id_evento": "401882762",
@@ -1665,7 +1653,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-16T14:28:46.750179-06:00"
+    "timestamp": "2026-12-16T19:32:44.585457-06:00"
   },
   {
     "id_evento": "401875510",
@@ -1743,6 +1731,6 @@
         "detalle": "Flujo ofensivo mutuo alto (xG 1.49 y 1.88, BTTS SÍ Calibrado: 57.7%, EV: +6.8%)"
       }
     ],
-    "timestamp": "2026-12-16T14:28:46.753076-06:00"
+    "timestamp": "2026-12-16T19:32:44.588343-06:00"
   }
 ]
