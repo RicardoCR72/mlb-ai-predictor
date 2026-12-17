@@ -8,7 +8,7 @@
     "abbr_visita": "WAS",
     "fecha_cdmx": "2026-12-16",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "Draft Kings",
     "linea_spread": -11.5,
     "spread_detalles": "BOS -11.5",
@@ -94,7 +94,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +11.0 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-16T15:33:23.227353-06:00"
+    "timestamp": "2026-12-16T15:33:23.227353-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 85,
+    "marcador_visita": 83
   },
   {
     "id_evento": "401910118",
@@ -105,7 +108,7 @@
     "abbr_visita": "LAC",
     "fecha_cdmx": "2026-12-16",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -3.5,
     "spread_detalles": "CHA -3.5",
@@ -191,7 +194,10 @@
         "detalle": "Prob Calibrada: 51.1% vs Book: 40.9% (Edge: +10.2%, EV: +20.0%)"
       }
     ],
-    "timestamp": "2026-12-16T15:33:23.232143-06:00"
+    "timestamp": "2026-12-16T15:33:23.232143-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 99,
+    "marcador_visita": 82
   },
   {
     "id_evento": "401910119",
@@ -202,7 +208,7 @@
     "abbr_visita": "PHX",
     "fecha_cdmx": "2026-12-16",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -5.5,
     "spread_detalles": "DET -5.5",
@@ -375,7 +381,10 @@
         "detalle": "Proyección Calibrada: 219.4 pts vs línea 214.5 (Edge: +8.3%, EV: +15.4%)"
       }
     ],
-    "timestamp": "2026-12-16T15:33:23.236892-06:00"
+    "timestamp": "2026-12-16T15:33:23.236892-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 86,
+    "marcador_visita": 109
   },
   {
     "id_evento": "401910120",
@@ -386,7 +395,7 @@
     "abbr_visita": "GSW",
     "fecha_cdmx": "2026-12-16",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -4.5,
     "spread_detalles": "IND -4.5",
@@ -549,7 +558,10 @@
         "detalle": "Proyección Calibrada: 225.1 pts vs línea 228.5 (Edge: +5.6%, EV: +10.6%) (⚠️ Candado Lesión: Monitorear estatus previo al juego)"
       }
     ],
-    "timestamp": "2026-12-16T15:33:23.241624-06:00"
+    "timestamp": "2026-12-16T15:33:23.241624-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 115,
+    "marcador_visita": 91
   },
   {
     "id_evento": "401910121",
@@ -560,7 +572,7 @@
     "abbr_visita": "CLE",
     "fecha_cdmx": "2026-12-16",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -2.5,
     "spread_detalles": "ORL -2.5",
@@ -697,7 +709,10 @@
         "detalle": "Margen Proyectado Visita: +1.4 pts (Spread: +2.5)"
       }
     ],
-    "timestamp": "2026-12-16T15:33:23.246272-06:00"
+    "timestamp": "2026-12-16T15:33:23.246272-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 79,
+    "marcador_visita": 107
   },
   {
     "id_evento": "401910122",
@@ -708,7 +723,7 @@
     "abbr_visita": "DAL",
     "fecha_cdmx": "2026-12-16",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 4.5,
     "spread_detalles": "DAL -4.5",
@@ -830,7 +845,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -5.3 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-16T15:33:23.250969-06:00"
+    "timestamp": "2026-12-16T15:33:23.250969-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 78,
+    "marcador_visita": 70
   },
   {
     "id_evento": "401910123",
@@ -841,7 +859,7 @@
     "abbr_visita": "SAS",
     "fecha_cdmx": "2026-12-16",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -4.5,
     "spread_detalles": "TOR -4.5",
@@ -1040,7 +1058,10 @@
         "detalle": "Prob Calibrada: 50.6% vs Book: 40.1% (Edge: +10.4%, EV: +20.9%)"
       }
     ],
-    "timestamp": "2026-12-16T15:33:23.255656-06:00"
+    "timestamp": "2026-12-16T15:33:23.255656-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 61,
+    "marcador_visita": 68
   },
   {
     "id_evento": "401910124",
@@ -1051,7 +1072,7 @@
     "abbr_visita": "UTA",
     "fecha_cdmx": "2026-12-16",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -1.5,
     "spread_detalles": "CHI -1.5",
@@ -1150,7 +1171,10 @@
         "detalle": "Proyección Calibrada: 234.6 pts vs línea 236.5 (Edge: +3.4%, EV: +6.5%)"
       }
     ],
-    "timestamp": "2026-12-16T15:33:23.260440-06:00"
+    "timestamp": "2026-12-16T15:33:23.260440-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 65,
+    "marcador_visita": 47
   },
   {
     "id_evento": "401910125",
@@ -1161,7 +1185,7 @@
     "abbr_visita": "MIA",
     "fecha_cdmx": "2026-12-16",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 1.5,
     "spread_detalles": "MIA -1.5",
@@ -1307,7 +1331,10 @@
         "detalle": "Proyección Calibrada: 231.3 pts vs línea 227.5 (Edge: +6.7%, EV: +12.7%)"
       }
     ],
-    "timestamp": "2026-12-16T15:33:23.265163-06:00"
+    "timestamp": "2026-12-16T15:33:23.265163-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 53,
+    "marcador_visita": 57
   },
   {
     "id_evento": "401910126",
@@ -1318,7 +1345,7 @@
     "abbr_visita": "NYK",
     "fecha_cdmx": "2026-12-16",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 6.5,
     "spread_detalles": "NY -6.5",
@@ -1428,7 +1455,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -6.2 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-16T15:33:23.269836-06:00"
+    "timestamp": "2026-12-16T15:33:23.269836-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 48,
+    "marcador_visita": 57
   },
   {
     "id_evento": "401910127",
@@ -1439,7 +1469,7 @@
     "abbr_visita": "SAC",
     "fecha_cdmx": "2026-12-16",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -14.5,
     "spread_detalles": "OKC -14.5",
@@ -1552,7 +1582,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +12.5 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-16T15:33:23.274536-06:00"
+    "timestamp": "2026-12-16T15:33:23.274536-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 52,
+    "marcador_visita": 47
   },
   {
     "id_evento": "401910128",
@@ -1563,7 +1596,7 @@
     "abbr_visita": "MIL",
     "fecha_cdmx": "2026-12-16",
     "hora_cdmx": "19:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -15.5,
     "spread_detalles": "HOU -15.5",
@@ -1688,7 +1721,10 @@
         "detalle": "Proyección Calibrada: 226.8 pts vs línea 229.5 (Edge: +5.6%, EV: +11.0%)"
       }
     ],
-    "timestamp": "2026-12-16T15:33:23.279217-06:00"
+    "timestamp": "2026-12-16T15:33:23.279217-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 31,
+    "marcador_visita": 16
   },
   {
     "id_evento": "401910129",
@@ -1700,33 +1736,44 @@
     "fecha_cdmx": "2026-12-16",
     "hora_cdmx": "20:30",
     "estado": "STATUS_SCHEDULED",
-    "provider": "DraftKings",
-    "linea_spread": -3.5,
-    "spread_detalles": "MIN -3.5",
+    "provider": "Draft Kings",
+    "linea_spread": 1.5,
+    "spread_detalles": "LAL -1.5",
     "linea_total": 223.5,
-    "ml_local": "-154",
-    "ml_visita": "+130",
-    "ml_local_dec": 1.649,
-    "ml_visita_dec": 2.3,
-    "margen_local_esperado": 2.73,
-    "prob_local_win": 0.5924,
-    "prob_visita_win": 0.4076,
-    "prob_local_win_cruda": 0.5996,
-    "prob_visita_win_cruda": 0.4004,
-    "prob_cover_home": 0.4817,
-    "prob_cover_away": 0.5183,
-    "total_proyectado": 222.8,
-    "prob_over": 0.4807,
-    "prob_under": 0.5193,
-    "edge_puntos_total": -0.7,
-    "candado_lesion": true,
+    "ml_local": "-107",
+    "ml_visita": "-111",
+    "ml_local_dec": 1.935,
+    "ml_visita_dec": 1.901,
+    "margen_local_esperado": -0.22,
+    "prob_local_win": 0.4925,
+    "prob_visita_win": 0.5075,
+    "prob_local_win_cruda": 0.4919,
+    "prob_visita_win_cruda": 0.5081,
+    "prob_cover_home": 0.5303,
+    "prob_cover_away": 0.4697,
+    "total_proyectado": 223.2,
+    "prob_over": 0.4911,
+    "prob_under": 0.5089,
+    "edge_puntos_total": -0.3,
+    "candado_lesion": false,
     "alertas_lesiones": [
-      "⚠️ Luka Doncic (LAL) EN DUDA (QUESTIONABLE)",
       "🚨 Anthony Edwards (MIN) CONFIRMADO OUT (-4.2 pts)"
     ],
-    "ajuste_spread_lesiones": -2.14,
-    "ajuste_totales_lesiones": -7.91,
+    "ajuste_spread_lesiones": -4.7,
+    "ajuste_totales_lesiones": -5.2,
     "lesiones_visita": [
+      {
+        "jugador": "Cameron Carr",
+        "posicion": "G",
+        "estado_raw": "Out",
+        "estado": "OUT",
+        "tipo_lesion": "Illness",
+        "comentario": "Carr (illness) won't play in Wednesday's game against the Timberwolves.",
+        "impacto_spread": 0.25,
+        "impacto_total": 0.2,
+        "tier": 4,
+        "es_estrella": false
+      },
       {
         "jugador": "Bronny James",
         "posicion": "G",
@@ -1738,21 +1785,21 @@
         "impacto_total": 0.2,
         "tier": 4,
         "es_estrella": false
-      },
-      {
-        "jugador": "Luka Doncic",
-        "posicion": "G",
-        "estado_raw": "Day-To-Day",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Calf",
-        "comentario": "Doncic (calf) is questionable for Wednesday's game in Minnesota.",
-        "impacto_spread": 6.2,
-        "impacto_total": 6.5,
-        "tier": 1,
-        "es_estrella": true
       }
     ],
     "lesiones_local": [
+      {
+        "jugador": "Bones Hyland",
+        "posicion": "G",
+        "estado_raw": "Out",
+        "estado": "OUT",
+        "tipo_lesion": "Lower Leg",
+        "comentario": "Hyland (shin) has been ruled out for Wednesday's game against the Lakers, Dane Moore of 'The Dane Moore NBA Podcast' reports.",
+        "impacto_spread": 0.25,
+        "impacto_total": 0.2,
+        "tier": 4,
+        "es_estrella": false
+      },
       {
         "jugador": "Terrence Shannon Jr.",
         "posicion": "G",
@@ -1766,36 +1813,12 @@
         "es_estrella": false
       },
       {
-        "jugador": "Bones Hyland",
-        "posicion": "G",
-        "estado_raw": "Day-To-Day",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Lower Leg",
-        "comentario": "Hyland (shin) is listed as questionable for Wednesday's game against the Lakers.",
-        "impacto_spread": 0.25,
-        "impacto_total": 0.2,
-        "tier": 4,
-        "es_estrella": false
-      },
-      {
         "jugador": "Joan Beringer",
         "posicion": "F",
         "estado_raw": "Out",
         "estado": "OUT",
         "tipo_lesion": "Knee",
         "comentario": "Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days.",
-        "impacto_spread": 0.25,
-        "impacto_total": 0.2,
-        "tier": 4,
-        "es_estrella": false
-      },
-      {
-        "jugador": "Jaylen Clark",
-        "posicion": "G",
-        "estado_raw": "Out",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Hamstring",
-        "comentario": "Clark (hamstring) is questionable to play Wednesday against the Lakers.",
         "impacto_spread": 0.25,
         "impacto_total": 0.2,
         "tier": 4,
@@ -1827,15 +1850,15 @@
       }
     ],
     "pick_mercado": "Moneyline",
-    "pick_seleccion": "Minnesota Timberwolves ML",
-    "pick_probabilidad": 0.5924,
-    "pick_edge": 0.01,
-    "pick_ev": -0.0231,
-    "pick_cuota": "-154",
-    "pick_cuota_dec": 1.649,
-    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +2.7 pts)",
+    "pick_seleccion": "Los Angeles Lakers ML",
+    "pick_probabilidad": 0.5075,
+    "pick_edge": 0.0031,
+    "pick_ev": -0.0352,
+    "pick_cuota": "-111",
+    "pick_cuota_dec": 1.901,
+    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -0.2 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-16T15:33:23.283950-06:00"
+    "timestamp": "2026-12-16T20:07:19.206434-06:00"
   }
 ]
