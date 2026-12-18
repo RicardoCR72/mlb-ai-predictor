@@ -8,7 +8,7 @@
     "abbr_visita": "POR",
     "fecha_cdmx": "2026-12-17",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_HALFTIME",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 2.5,
     "spread_detalles": "POR -2.5",
@@ -158,9 +158,11 @@
     "confianza": "NEUTRAL",
     "candidatos": [],
     "timestamp": "2026-12-17T12:14:47.210557-06:00",
-    "descripcion_estado": "Halftime",
-    "marcador_local": 47,
-    "marcador_visita": 62
+    "descripcion_estado": "Final",
+    "marcador_local": 100,
+    "marcador_visita": 108,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.709
   },
   {
     "id_evento": "401910131",
@@ -171,7 +173,7 @@
     "abbr_visita": "DAL",
     "fecha_cdmx": "2026-12-17",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_HALFTIME",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -9.5,
     "spread_detalles": "PHI -9.5",
@@ -357,9 +359,11 @@
     "confianza": "NEUTRAL",
     "candidatos": [],
     "timestamp": "2026-12-17T12:14:47.217246-06:00",
-    "descripcion_estado": "Halftime",
-    "marcador_local": 59,
-    "marcador_visita": 55
+    "descripcion_estado": "Final",
+    "marcador_local": 111,
+    "marcador_visita": 108,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.297
   },
   {
     "id_evento": "401910132",
@@ -370,7 +374,7 @@
     "abbr_visita": "ATL",
     "fecha_cdmx": "2026-12-17",
     "hora_cdmx": "20:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "Draft Kings",
     "linea_spread": -4.5,
     "spread_detalles": "DEN -4.5",
@@ -529,6 +533,9 @@
         "detalle": "Proyección Calibrada: 232.3 pts vs línea 234.5 (Edge: +3.4%, EV: +6.5%)"
       }
     ],
-    "timestamp": "2026-12-17T19:18:33.821000-06:00"
+    "timestamp": "2026-12-17T19:18:33.821000-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 36,
+    "marcador_visita": 22
   }
 ]
