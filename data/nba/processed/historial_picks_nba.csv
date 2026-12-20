@@ -654,10 +654,10 @@ id,id_juego,fecha,hora_cdmx,equipo_local,equipo_visitante,mercado,seleccion,line
 18288.0,401910158_ml,2026-12-20,21:00,Los Angeles Clippers,Indiana Pacers,Moneyline,Los Angeles Clippers ML,0.0,2.36,0.483,0.076,MEDIA,,,PENDIENTE,,2026-12-20 01:37:09.000000,,,,
 18287.0,401910158_spread,2026-12-20,21:00,Los Angeles Clippers,Indiana Pacers,Spread,Los Angeles Clippers +3.5,3.5,1.935,0.569,0.053,MEDIA,,,PENDIENTE,,2026-12-20 01:37:09.000000,,,,
 18286.0,401910157_tot,2026-12-20,19:00,Milwaukee Bucks,Golden State Warriors,Totales (UNDER),UNDER 232.5,232.5,1.893,0.596,0.067,MEDIA,,,PENDIENTE,,2026-12-20 01:37:09.000000,,,,
-18281.0,401910151_ml,2026-12-20,15:00,Memphis Grizzlies,Phoenix Suns,Moneyline,Memphis Grizzlies ML,0.0,1.543,0.701,0.079,ALTA,,,PENDIENTE,,2026-12-20 01:37:09.000000,,,,
+18281.0,401910151_ml,2026-12-20,15:00,Memphis Grizzlies,Phoenix Suns,Moneyline,Memphis Grizzlies ML,0.0,1.543,0.701,0.079,ALTA,,,PENDIENTE,,2026-12-20 01:37:09.000000,0.0,1.524,1.25,
 18285.0,401910154_ml,2026-12-20,18:00,Atlanta Hawks,Oklahoma City Thunder,Moneyline,Atlanta Hawks ML,0.0,2.01,0.543,0.066,MEDIA,,,PENDIENTE,,2026-12-20 01:37:09.000000,,,,
 18283.0,401910152_ml,2026-12-20,17:00,Cleveland Cavaliers,Utah Jazz,Moneyline,Cleveland Cavaliers ML,0.0,1.353,0.775,0.066,ALTA,,,PENDIENTE,,2026-12-20 01:37:09.000000,,,,
-18282.0,401910151_tot,2026-12-20,15:00,Memphis Grizzlies,Phoenix Suns,Totales (OVER),OVER 221.5,221.5,1.87,0.603,0.068,ALTA,,,PENDIENTE,,2026-12-20 01:37:09.000000,,,,
+18282.0,401910151_tot,2026-12-20,15:00,Memphis Grizzlies,Phoenix Suns,Totales (OVER),OVER 221.5,221.5,1.87,0.603,0.068,ALTA,,,PENDIENTE,,2026-12-20 01:37:09.000000,220.5,1.8929,,-1.0
 18280.0,401910150_tot,2026-12-20,14:30,Toronto Raptors,Houston Rockets,Totales (UNDER),UNDER 223.5,223.5,1.885,0.569,0.038,MEDIA,,,PENDIENTE,,2026-12-20 01:37:09.000000,,,,
 18284.0,401910152_tot,2026-12-20,17:00,Cleveland Cavaliers,Utah Jazz,Totales (UNDER),UNDER 239.5,239.5,1.87,0.572,0.038,MEDIA,,,PENDIENTE,,2026-12-20 01:37:09.000000,,,,
 18277.0,401910145_tot,2026-12-19,17:00,Charlotte Hornets,Portland Trail Blazers,Totales (OVER),OVER 212.5,212.5,1.935,0.558,0.041,MEDIA,108.0,119.0,GANADA,0.935,2026-12-20 02:15:35.587326,,,,
