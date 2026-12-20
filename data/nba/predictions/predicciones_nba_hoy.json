@@ -8,7 +8,7 @@
     "abbr_visita": "POR",
     "fecha_cdmx": "2026-12-19",
     "hora_cdmx": "17:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 4.5,
     "spread_detalles": "POR -4.5",
@@ -158,9 +158,11 @@
       }
     ],
     "timestamp": "2026-12-19T11:28:58.004570-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 76,
-    "marcador_visita": 67
+    "descripcion_estado": "Final",
+    "marcador_local": 108,
+    "marcador_visita": 119,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.541
   },
   {
     "id_evento": "401910146",
@@ -357,8 +359,8 @@
     "candidatos": [],
     "timestamp": "2026-12-19T11:28:58.008132-06:00",
     "descripcion_estado": "In Progress",
-    "marcador_local": 16,
-    "marcador_visita": 20
+    "marcador_local": 92,
+    "marcador_visita": 87
   },
   {
     "id_evento": "401910147",
@@ -369,7 +371,7 @@
     "abbr_visita": "CHI",
     "fecha_cdmx": "2026-12-19",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_HALFTIME",
     "provider": "DraftKings",
     "linea_spread": -5.5,
     "spread_detalles": "DAL -5.5",
@@ -541,7 +543,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +3.7 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-19T18:36:05.983486-06:00"
+    "timestamp": "2026-12-19T18:36:05.983486-06:00",
+    "descripcion_estado": "Halftime",
+    "marcador_local": 60,
+    "marcador_visita": 45
   },
   {
     "id_evento": "401910148",
@@ -552,7 +557,7 @@
     "abbr_visita": "LAL",
     "fecha_cdmx": "2026-12-19",
     "hora_cdmx": "20:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -7.5,
     "spread_detalles": "DEN -7.5",
@@ -665,6 +670,9 @@
         "detalle": "Proyección Calibrada: 230.0 pts vs línea 232.5 (Edge: +3.6%, EV: +6.8%)"
       }
     ],
-    "timestamp": "2026-12-19T18:36:05.988480-06:00"
+    "timestamp": "2026-12-19T18:36:05.988480-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 9,
+    "marcador_visita": 10
   }
 ]

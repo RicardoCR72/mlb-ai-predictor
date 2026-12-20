@@ -9073,3 +9073,22 @@ event_id,fecha,player_id,player_name,position,team,team_name,opponent,is_home,mi
 401910142,2026-12-18,4433137,Ziaire Williams,F,LAL,Los Angeles Lakers,MIN,0,20.0,3,1,0,0,0,1,1,2,1,2,0,0,4,4,3
 401910143,2026-12-18,4395628,Zion Williamson,F,NO,New Orleans Pelicans,SAC,1,36.0,20,6,3,0,0,2,0,1,4,15,12,12,29,26,23
 401910142,2026-12-18,4592979,Zyon Pullin,G,MIN,Minnesota Timberwolves,LAL,1,3.0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1
+401910145,2026-12-19,4433287,Brandon Miller,F,CHA,Charlotte Hornets,POR,1,38.0,18,2,4,1,0,1,2,6,6,18,4,4,24,20,22
+401910145,2026-12-19,5060701,Christian Anderson,G,CHA,Charlotte Hornets,POR,1,14.0,2,3,1,0,0,1,0,1,1,2,0,0,6,5,3
+401910145,2026-12-19,4395651,Coby White,G,CHA,Charlotte Hornets,POR,1,36.0,30,1,4,1,0,0,6,9,8,18,8,8,35,31,34
+401910145,2026-12-19,4683021,Deni Avdija,F,POR,Portland Trail Blazers,CHA,0,40.0,16,12,9,0,0,4,2,9,5,17,4,7,37,28,25
+401910145,2026-12-19,3032979,Dennis Schroder,G,CHA,Charlotte Hornets,POR,1,16.0,2,0,4,2,0,1,0,2,0,5,2,2,6,2,6
+401910145,2026-12-19,5105565,Donovan Clingan,C,POR,Portland Trail Blazers,CHA,0,31.0,4,10,1,1,0,2,0,0,2,4,0,0,15,14,5
+401910145,2026-12-19,4066218,Grant Williams,F,CHA,Charlotte Hornets,POR,1,13.0,5,1,0,0,0,0,1,3,2,4,0,0,6,6,5
+401910145,2026-12-19,3135045,Grayson Allen,G,CHA,Charlotte Hornets,POR,1,39.0,8,4,2,6,0,0,0,7,4,14,0,0,14,12,10
+401910145,2026-12-19,4279888,Ja Morant,G,POR,Portland Trail Blazers,CHA,0,39.0,31,3,7,1,0,4,4,7,11,19,5,5,41,34,38
+401910145,2026-12-19,4703889,Jayson Kent,G,POR,Portland Trail Blazers,CHA,0,18.0,6,4,0,1,0,1,2,5,2,6,0,0,10,10,6
+401910145,2026-12-19,3995,Jrue Holiday,G,POR,Portland Trail Blazers,CHA,0,34.0,9,9,6,1,0,3,1,3,3,10,2,3,24,18,15
+401910145,2026-12-19,4433249,Moussa Diabate,F,CHA,Charlotte Hornets,POR,1,36.0,5,9,4,0,3,1,0,0,2,5,1,2,18,14,9
+401910145,2026-12-19,4396971,Naz Reid,C,CHA,Charlotte Hornets,POR,1,43.0,28,8,3,3,2,5,2,8,12,23,2,2,39,36,31
+401910145,2026-12-19,4066211,Robert Williams III,C,POR,Portland Trail Blazers,CHA,0,21.0,10,10,2,1,2,1,0,0,5,6,0,2,22,20,12
+401910145,2026-12-19,4576060,Ryan Kalkbrenner,C,CHA,Charlotte Hornets,POR,1,17.0,4,6,0,1,5,2,0,0,2,2,0,0,10,10,4
+401910145,2026-12-19,4683678,Scoot Henderson,G,POR,Portland Trail Blazers,CHA,0,29.0,18,3,3,0,0,2,2,3,6,11,4,5,24,21,21
+401910145,2026-12-19,5081727,Sidy Cissoko,G,POR,Portland Trail Blazers,CHA,0,14.0,2,2,1,0,0,0,0,0,1,2,0,2,5,4,3
+401910145,2026-12-19,5211176,Tidjane Salaun,F,CHA,Charlotte Hornets,POR,1,12.0,6,2,1,0,0,0,2,2,2,2,0,0,9,8,7
+401910145,2026-12-19,4431736,Toumani Camara,F,POR,Portland Trail Blazers,CHA,0,39.0,23,3,2,2,0,3,7,14,8,15,0,0,28,26,25
