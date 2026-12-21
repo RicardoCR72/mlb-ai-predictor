@@ -33,11 +33,13 @@ def _asegurar_modelo_dixon_coles_fresco(max_dias: int = 3) -> None:
 
     if necesita:
         try:
-            logger.info("⚽ [0/3] Actualizando histórico 8 ligas y reentrenando Dixon-Coles MLE...")
+            logger.info("⚽ [0/3] Actualizando histórico 8 ligas y reentrenando Dixon-Coles MLE + xG Fase 2...")
             descargar_historico_8_ligas()
             entrenar_todas_las_ligas()
+            from futbol.entrenar_modelo_xg import entrenar_y_validar_fase2
+            entrenar_y_validar_fase2()
         except Exception as exc:
-            logger.warning(f"Aviso reentrenamiento Dixon-Coles (se usa artefacto previo si existe): {exc}")
+            logger.warning(f"Aviso reentrenamiento Dixon-Coles/xG (se usa artefacto previo si existe): {exc}")
 
 
 def ejecutar_pipeline_futbol():

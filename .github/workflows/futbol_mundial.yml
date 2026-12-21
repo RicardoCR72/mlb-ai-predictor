@@ -36,7 +36,7 @@ jobs:
       - name: Instalar dependencias
         run: |
           python -m pip install --upgrade pip
-          pip install pandas numpy scipy requests pyarrow mysql-connector-python
+          pip install pandas numpy scipy scikit-learn joblib requests pyarrow mysql-connector-python
 
       - name: Ejecutar Pipeline Fútbol (Liquidación de marcadores y nuevas predicciones 8 ligas)
         env:
@@ -51,7 +51,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/futbol/ modelos_futbol/dixon_coles_8_ligas.json
+          git add data/futbol/ modelos_futbol/dixon_coles_8_ligas.json modelos_futbol/modelo_xg_1x2.joblib modelos_futbol/modelo_xg_ou25.joblib modelos_futbol/snapshot_equipos_xg.json
           if git diff --staged --quiet; then
             echo "Sin cambios pendientes en archivos locales de Fútbol."
           else

@@ -20,7 +20,9 @@ from scipy.stats import poisson
 from futbol.constantes import obtener_info_liga
 
 _CACHE_MODELO_DC: Optional[Dict[str, Any]] = None
-_RUTA_MODELO_DC = Path(__file__).resolve().parents[1] / "modelos_futbol" / "dixon_coles_8_ligas.json"
+_CACHE_MODELO_XG: Optional[Dict[str, Any]] = None
+_DIR_MODELOS = Path(__file__).resolve().parents[1] / "modelos_futbol"
+_RUTA_MODELO_DC = _DIR_MODELOS / "dixon_coles_8_ligas.json"
 
 
 def _cargar_modelo_dixon_coles() -> Dict[str, Any]:
@@ -36,6 +38,78 @@ def _cargar_modelo_dixon_coles() -> Dict[str, Any]:
             pass
     _CACHE_MODELO_DC = {}
     return _CACHE_MODELO_DC
+
+
+def _cargar_modelos_xg() -> Dict[str, Any]:
+    """Carga y cachea los modelos Fase 2 (xG/Tiros 1X2 y O/U 2.5) + snapshot de equipos."""
+    global _CACHE_MODELO_XG
+    if _CACHE_MODELO_XG is not None:
+        return _CACHE_MODELO_XG
+    res: Dict[str, Any] = {}
+    try:
+        import joblib
+        p_1x2 = _DIR_MODELOS / "modelo_xg_1x2.joblib"
+        p_ou = _DIR_MODELOS / "modelo_xg_ou25.joblib"
+        p_snap = _DIR_MODELOS / "snapshot_equipos_xg.json"
+        if p_1x2.exists() and p_ou.exists() and p_snap.exists():
+            res["m_1x2"] = joblib.load(p_1x2)
+            res["m_ou"] = joblib.load(p_ou)
+            res["snapshot"] = json.loads(p_snap.read_text(encoding="utf-8"))
+    except Exception:
+        res = {}
+    _CACHE_MODELO_XG = res
+    return _CACHE_MODELO_XG
+
+
+def _predecir_xg_fase2(
+    liga_cod: str,
+    home_team: str,
+    away_team: str,
+    linea_tot: float,
+) -> Optional[Dict[str, float]]:
+    """Calcula probabilidades 1X2 y O/U 2.5 desde el modelo xG/Tiros Fase 2 si ambos equipos están en snapshot."""
+    art = _cargar_modelos_xg()
+    snap_liga = (art.get("snapshot") or {}).get(liga_cod)
+    if not snap_liga:
+        return None
+    try:
+        import pandas as pd
+        from futbol.entrenar_dixon_coles import resolver_equipo_en_modelo
+        k_h = resolver_equipo_en_modelo(home_team, snap_liga)
+        k_a = resolver_equipo_en_modelo(away_team, snap_liga)
+        if not k_h or not k_a:
+            return None
+        h = snap_liga[k_h]
+        a = snap_liga[k_a]
+        feats = {
+            "diff_xg_net_5": (h["xgf_ewm5"] - h["xga_ewm5"]) - (a["xgf_ewm5"] - a["xga_ewm5"]),
+            "diff_xg_net_12": (h["xgf_ewm12"] - h["xga_ewm12"]) - (a["xgf_ewm12"] - a["xga_ewm12"]),
+            "diff_sot_net_5": (h["sotf_ewm5"] - h["sota_ewm5"]) - (a["sotf_ewm5"] - a["sota_ewm5"]),
+            "diff_ppg_12": h["ppg_ewm12"] - a["ppg_ewm12"],
+            "diff_luck_5": (h["luck_f_ewm5"] - h["luck_a_ewm5"]) - (a["luck_f_ewm5"] - a["luck_a_ewm5"]),
+            "diff_rest": 0.0,
+            "h_xgf_ewm12": h["xgf_ewm12"],
+            "h_xga_ewm12": h["xga_ewm12"],
+            "a_xgf_ewm12": a["xgf_ewm12"],
+            "a_xga_ewm12": a["xga_ewm12"],
+            "sum_xg_5": 0.5 * (h["xgf_ewm5"] + a["xga_ewm5"]) + 0.5 * (a["xgf_ewm5"] + h["xga_ewm5"]),
+            "sum_xg_12": 0.5 * (h["xgf_ewm12"] + a["xga_ewm12"]) + 0.5 * (a["xgf_ewm12"] + h["xga_ewm12"]),
+            "sum_sot_5": 0.5 * (h["sotf_ewm5"] + a["sota_ewm5"]) + 0.5 * (a["sotf_ewm5"] + h["sota_ewm5"]),
+            "sum_luck_5": h["luck_f_ewm5"] + a["luck_f_ewm5"],
+        }
+        m1 = art["m_1x2"]
+        X1 = pd.DataFrame([[feats[c] for c in m1["features"]]], columns=m1["features"])
+        p1 = m1["pipeline"].predict_proba(X1)[0]
+        out = {"p_h": float(p1[0]), "p_d": float(p1[1]), "p_a": float(p1[2])}
+        if abs(float(linea_tot) - 2.5) <= 0.05:
+            m2 = art["m_ou"]
+            X2 = pd.DataFrame([[feats[c] for c in m2["features"]]], columns=m2["features"])
+            p_o = float(m2["pipeline"].predict_proba(X2)[0, 1])
+            out["p_o25"] = p_o
+            out["p_u25"] = 1.0 - p_o
+        return out
+    except Exception:
+        return None
 
 
 def desparasitar_cuotas_1x2(p_h: float, p_d: float, p_a: float) -> Tuple[float, float, float]:
@@ -197,30 +271,45 @@ def proyectar_partido_futbol(partido: Dict[str, Any]) -> Dict[str, Any]:
     max_g = 10
     grid = construir_matriz_dixon_coles(xg_local, xg_visita, rho=rho_liga, max_goles=max_g)
 
-    # 1X2 Dixon-Coles
+    # 1X2 Dixon-Coles + Ensamble xG/Tiros Fase 2 (si disponible)
     p_dc_home = float(np.sum(np.tril(grid, -1)))
     p_dc_draw = float(np.sum(np.diag(grid)))
     p_dc_away = float(np.sum(np.triu(grid, 1)))
 
-    # Ponderación Bayesiana calibrada en backtest OOS (30% Dixon-Coles MLE por equipo / 70% Mercado sin vig)
-    w_dc = 0.30 if modelo_fuente == "dixon_coles_mle_v3" else 0.15
+    i_idx, j_idx = np.meshgrid(np.arange(max_g), np.arange(max_g), indexing="ij")
+    p_dc_over = float(np.sum(grid[i_idx + j_idx > linea_tot]))
+    p_dc_under = float(np.sum(grid[i_idx + j_idx < linea_tot]))
+
+    pred_xg2 = _predecir_xg_fase2(liga_cod, home_team, away_team, linea_tot)
+    if pred_xg2 is not None and modelo_fuente == "dixon_coles_mle_v3":
+        # Ensamble propio: 55% xG/Tiros Fase 2 + 45% Dixon-Coles MLE
+        p_mod_home = 0.55 * pred_xg2["p_h"] + 0.45 * p_dc_home
+        p_mod_draw = 0.55 * pred_xg2["p_d"] + 0.45 * p_dc_draw
+        p_mod_away = 0.55 * pred_xg2["p_a"] + 0.45 * p_dc_away
+        if "p_o25" in pred_xg2:
+            p_mod_over = 0.55 * pred_xg2["p_o25"] + 0.45 * p_dc_over
+            p_mod_under = 0.55 * pred_xg2["p_u25"] + 0.45 * p_dc_under
+        else:
+            p_mod_over, p_mod_under = p_dc_over, p_dc_under
+        modelo_fuente = "ensamble_xg_dixon_coles_v3"
+    else:
+        p_mod_home, p_mod_draw, p_mod_away = p_dc_home, p_dc_draw, p_dc_away
+        p_mod_over, p_mod_under = p_dc_over, p_dc_under
+
+    # Ponderación Bayesiana calibrada en backtest OOS (30% Modelo propio / 70% Mercado sin vig)
+    w_dc = 0.30 if modelo_fuente != "fallback_mercado" else 0.15
     w_mkt = 1.0 - w_dc
-    p_final_home = w_dc * p_dc_home + w_mkt * p_mkt_h
-    p_final_draw = w_dc * p_dc_draw + w_mkt * p_mkt_d
-    p_final_away = w_dc * p_dc_away + w_mkt * p_mkt_a
+    p_final_home = w_dc * p_mod_home + w_mkt * p_mkt_h
+    p_final_draw = w_dc * p_mod_draw + w_mkt * p_mkt_d
+    p_final_away = w_dc * p_mod_away + w_mkt * p_mkt_a
 
     suma_ml = p_final_home + p_final_draw + p_final_away
     p_final_home = round(p_final_home / suma_ml, 4)
     p_final_draw = round(p_final_draw / suma_ml, 4)
     p_final_away = round(p_final_away / suma_ml, 4)
 
-    # Totales Over / Under
-    i_idx, j_idx = np.meshgrid(np.arange(max_g), np.arange(max_g), indexing="ij")
-    p_dc_over = float(np.sum(grid[i_idx + j_idx > linea_tot]))
-    p_dc_under = float(np.sum(grid[i_idx + j_idx < linea_tot]))
-
-    p_final_over = w_dc * p_dc_over + w_mkt * p_mkt_o
-    p_final_under = w_dc * p_dc_under + w_mkt * p_mkt_u
+    p_final_over = w_dc * p_mod_over + w_mkt * p_mkt_o
+    p_final_under = w_dc * p_mod_under + w_mkt * p_mkt_u
     suma_tot = p_final_over + p_final_under
     p_final_over = round(p_final_over / suma_tot, 4)
     p_final_under = round(p_final_under / suma_tot, 4)
