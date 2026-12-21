@@ -268,7 +268,7 @@ def mostrar_prop(fila):
                 linea=lin_val,
                 equipo=str(fila.get("team")),
                 rival=str(fila.get("opponent_team") or fila.get("away_team")),
-                jugador=str(fila.get("player_name")),
+                jugador=f"{fila.get('id_jugador')} · {fila.get('player_name')}" if fila.get("id_jugador") else str(fila.get("player_name")),
                 key_suffix=f"prop_{fila.get('player_name', '')}_{fila.get('tipo_prop', '')}_{getattr(fila, 'name', '')}",
             )
         except Exception as e_cov_p:
@@ -380,7 +380,7 @@ def mostrar_prop_compacto(fila, ranking_pos: int | None = None):
         estrellas=estrellas,
         tendencia=tendencia,
         alerta_contexto=alerta,
-        jugador=p_name,
+        jugador=f"{fila.get('id_jugador')} · {p_name}" if fila.get("id_jugador") else p_name,
         equipo=team,
         rival=fila.get("opponent_team") or (away_t if team == home_t else home_t),
         desplegar_grafica_directa=False,

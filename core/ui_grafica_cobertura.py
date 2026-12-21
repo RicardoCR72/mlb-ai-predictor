@@ -59,23 +59,66 @@ def _norm_str(txt: str) -> str:
     return re.sub(r"[^a-z0-9]", "", s)
 
 
-def _cargar_nfl_player_stats():
-    global _CACHE_NFL_PLAYERS
-    if _CACHE_NFL_PLAYERS is not None:
-        return _CACHE_NFL_PLAYERS
+@st.cache_data(ttl=3600, show_spinner=False)
+def _cargar_nfl_player_stats_actualizado():
+    """Carga stats NFL recientes (últimas 2 temporadas) y refresca la temporada actual desde nflreadpy."""
+    from nfl.settings import TEMPORADA_ACTUAL
+
+    cols = [
+        "player_id", "player_display_name", "player_name", "season", "week", "team", "opponent_team",
+        "receiving_yards", "receptions", "rushing_yards", "passing_yards",
+        "passing_tds", "rushing_tds", "receiving_tds",
+    ]
+    min_season = TEMPORADA_ACTUAL - 1
+    df_local = pd.DataFrame()
     p = RAIZ / "data" / "nfl" / "raw" / "nfl_player_stats_2012_2026.parquet"
     if p.exists():
         try:
-            cols = [
-                "player_id", "player_display_name", "player_name", "season", "week", "opponent_team",
-                "receiving_yards", "receptions", "rushing_yards", "passing_yards",
-                "passing_tds", "rushing_tds", "receiving_tds"
-            ]
-            _CACHE_NFL_PLAYERS = pd.read_parquet(p, columns=cols)
-            return _CACHE_NFL_PLAYERS
+            df_local = pd.read_parquet(p, columns=cols, filters=[("season", ">=", min_season)])
         except Exception as e:
-            logger.warning(f"Error cargando nfl player stats: {e}")
-    return pd.DataFrame()
+            logger.warning(f"Error cargando nfl player stats local: {e}")
+
+    # Refrescar temporada actual desde nflreadpy para no quedar congelado en semanas viejas en Streamlit Cloud
+    try:
+        import nflreadpy as nfl
+        df_curr = nfl.load_player_stats([TEMPORADA_ACTUAL]).to_pandas()
+        if not df_curr.empty:
+            if "recent_team" in df_curr.columns and "team" not in df_curr.columns:
+                df_curr = df_curr.rename(columns={"recent_team": "team"})
+            cols_ok = [c for c in cols if c in df_curr.columns]
+            df_curr = df_curr[cols_ok].copy()
+            if not df_local.empty:
+                df_prev = df_local[df_local["season"] < TEMPORADA_ACTUAL]
+                df_merged = pd.concat([df_prev, df_curr], ignore_index=True)
+            else:
+                df_merged = df_curr
+            return df_merged.drop_duplicates(subset=["player_id", "season", "week"], keep="last").reset_index(drop=True)
+    except Exception as e_live:
+        logger.debug(f"nflreadpy live refresh omitido (usando parquet local): {e_live}")
+
+    return df_local
+
+
+def _cargar_nfl_player_stats():
+    global _CACHE_NFL_PLAYERS
+    try:
+        return _cargar_nfl_player_stats_actualizado()
+    except Exception:
+        if _CACHE_NFL_PLAYERS is not None:
+            return _CACHE_NFL_PLAYERS
+        p = RAIZ / "data" / "nfl" / "raw" / "nfl_player_stats_2012_2026.parquet"
+        if p.exists():
+            try:
+                cols = [
+                    "player_id", "player_display_name", "player_name", "season", "week", "team", "opponent_team",
+                    "receiving_yards", "receptions", "rushing_yards", "passing_yards",
+                    "passing_tds", "rushing_tds", "receiving_tds"
+                ]
+                _CACHE_NFL_PLAYERS = pd.read_parquet(p, columns=cols)
+                return _CACHE_NFL_PLAYERS
+            except Exception as e:
+                logger.warning(f"Error cargando nfl player stats: {e}")
+        return pd.DataFrame()
 
 
 def _cargar_nfl_schedules():
@@ -341,26 +384,64 @@ def obtener_datos_cobertura(
             elif jug_str.startswith("00-"):
                 sub_id = jug_str
 
-            cond = pd.Series(False, index=df_players.index)
-            if sub_id and "player_id" in df_players.columns:
-                cond = cond | (df_players["player_id"] == sub_id)
-
             clean_name = re.sub(r'^[0-9\-\s\·]+', '', jug_str).strip()
-            if clean_name:
-                cond = cond | (
-                    df_players["player_display_name"].str.contains(clean_name, case=False, na=False) |
-                    df_players["player_name"].str.contains(clean_name, case=False, na=False)
-                )
-                if "." in clean_name:
-                    apellido = clean_name.split(".")[-1].strip()
-                    if len(apellido) >= 3:
-                        cond = cond | (
-                            df_players["player_name"].str.contains(apellido, case=False, na=False) |
-                            df_players["player_display_name"].str.contains(apellido, case=False, na=False)
-                        )
+            team_norm = str(equipo or "").strip().upper()
+            has_team_col = "team" in df_players.columns
 
-            sub = df_players[cond].sort_values(["season", "week"]).copy()
+            sub = pd.DataFrame()
+
+            # Prioridad 1: Match exacto por player_id único (cero cruces entre homónimos)
+            if sub_id and "player_id" in df_players.columns:
+                sub = df_players[df_players["player_id"] == sub_id].copy()
+
+            # Prioridad 2: Match exacto por nombre (+ filtro estricto de equipo si existe)
+            if sub.empty and clean_name:
+                cn_low = clean_name.lower()
+                exact_mask = (
+                    df_players["player_name"].fillna("").str.strip().str.lower().eq(cn_low) |
+                    df_players["player_display_name"].fillna("").str.strip().str.lower().eq(cn_low)
+                )
+                if team_norm and has_team_col:
+                    sub_team = df_players[exact_mask & df_players["team"].fillna("").str.upper().eq(team_norm)].copy()
+                    sub = sub_team if not sub_team.empty else df_players[exact_mask].copy()
+                else:
+                    sub = df_players[exact_mask].copy()
+
+            # Prioridad 3: Fallback por apellido ÚNICAMENTE filtrado por equipo (evita mezclar todos los "Williams")
+            if sub.empty and clean_name:
+                apellido = clean_name.split(".")[-1].split()[-1].strip()
+                if len(apellido) >= 3:
+                    ap_mask = (
+                        df_players["player_name"].str.contains(apellido, case=False, na=False) |
+                        df_players["player_display_name"].str.contains(apellido, case=False, na=False)
+                    )
+                    if team_norm and has_team_col:
+                        sub = df_players[ap_mask & df_players["team"].fillna("").str.upper().eq(team_norm)].copy()
+                    else:
+                        sub = df_players[ap_mask].copy()
+
+            # Garantía estricta: aislar SIEMPRE un único player_id (nunca mezclar 2 jugadores en la misma gráfica)
+            if not sub.empty and "player_id" in sub.columns and sub["player_id"].nunique() > 1:
+                if team_norm and has_team_col:
+                    sub_t = sub[sub["team"].fillna("").str.upper().eq(team_norm)]
+                    if not sub_t.empty:
+                        sub = sub_t
+                if sub["player_id"].nunique() > 1:
+                    # Elegir el player_id con partidos más recientes y mayor actividad en el mercado consultado
+                    agg_stat = col_stat if col_stat in sub.columns else "receiving_yards"
+                    best_pid = (
+                        sub.groupby("player_id", as_index=False)
+                        .agg(max_s=("season", "max"), max_w=("week", "max"), tot=(agg_stat, "sum"))
+                        .sort_values(["max_s", "max_w", "tot"], ascending=[False, False, False])
+                        .iloc[0]["player_id"]
+                    )
+                    sub = sub[sub["player_id"] == best_pid].copy()
+
             if not sub.empty:
+                sub = (
+                    sub.sort_values(["season", "week"])
+                    .drop_duplicates(subset=["season", "week"], keep="last")
+                )
                 ultimos = sub.tail(n_juegos)
                 for _, r in ultimos.iterrows():
                     wk = r.get("week", "")
