@@ -525,7 +525,7 @@
     "abbr_visita": "UTA",
     "fecha_cdmx": "2026-12-20",
     "hora_cdmx": "17:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -7.5,
     "spread_detalles": "CLE -7.5",
@@ -613,9 +613,11 @@
       }
     ],
     "timestamp": "2026-12-20T11:38:02.472102-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 94,
-    "marcador_visita": 92
+    "descripcion_estado": "Final",
+    "marcador_local": 119,
+    "marcador_visita": 115,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.348
   },
   {
     "id_evento": "401910153",
@@ -626,7 +628,7 @@
     "abbr_visita": "SAC",
     "fecha_cdmx": "2026-12-20",
     "hora_cdmx": "17:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -13.5,
     "spread_detalles": "MIA -13.5",
@@ -713,9 +715,11 @@
     "confianza": "NEUTRAL",
     "candidatos": [],
     "timestamp": "2026-12-20T11:38:02.477268-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 101,
-    "marcador_visita": 88
+    "descripcion_estado": "Final",
+    "marcador_local": 119,
+    "marcador_visita": 107,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.152
   },
   {
     "id_evento": "401910154",
@@ -726,7 +730,7 @@
     "abbr_visita": "OKC",
     "fecha_cdmx": "2026-12-20",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 1.5,
     "spread_detalles": "OKC -1.5",
@@ -937,9 +941,11 @@
       }
     ],
     "timestamp": "2026-12-20T11:38:02.482412-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 45,
-    "marcador_visita": 51
+    "descripcion_estado": "Final",
+    "marcador_local": 110,
+    "marcador_visita": 120,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0
   },
   {
     "id_evento": "401910155",
@@ -950,7 +956,7 @@
     "abbr_visita": "SAS",
     "fecha_cdmx": "2026-12-20",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 10.5,
     "spread_detalles": "SA -10.5",
@@ -1099,9 +1105,11 @@
     "confianza": "NEUTRAL",
     "candidatos": [],
     "timestamp": "2026-12-20T11:38:02.487597-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 34,
-    "marcador_visita": 48
+    "descripcion_estado": "Final",
+    "marcador_local": 96,
+    "marcador_visita": 109,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.229
   },
   {
     "id_evento": "401910156",
@@ -1112,7 +1120,7 @@
     "abbr_visita": "DET",
     "fecha_cdmx": "2026-12-20",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -8.5,
     "spread_detalles": "BOS -8.5",
@@ -1200,7 +1208,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +7.8 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-20T18:59:48.426388-06:00"
+    "timestamp": "2026-12-20T18:59:48.426388-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 80,
+    "marcador_visita": 78
   },
   {
     "id_evento": "401910157",
@@ -1211,7 +1222,7 @@
     "abbr_visita": "GSW",
     "fecha_cdmx": "2026-12-20",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 8.5,
     "spread_detalles": "GS -8.5",
@@ -1371,7 +1382,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -8.2 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-20T18:59:48.431285-06:00"
+    "timestamp": "2026-12-20T18:59:48.431285-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 60,
+    "marcador_visita": 63
   },
   {
     "id_evento": "401910158",
@@ -1386,28 +1400,28 @@
     "provider": "DraftKings",
     "linea_spread": 4.5,
     "spread_detalles": "IND -4.5",
-    "linea_total": 224.5,
-    "ml_local": "+155",
-    "ml_visita": "-185",
-    "ml_local_dec": 2.55,
-    "ml_visita_dec": 1.541,
-    "margen_local_esperado": -1.0,
-    "prob_local_win": 0.4659,
-    "prob_visita_win": 0.5341,
-    "prob_local_win_cruda": 0.4632,
-    "prob_visita_win_cruda": 0.5368,
-    "prob_cover_home": 0.5802,
-    "prob_cover_away": 0.4198,
-    "total_proyectado": 225.2,
-    "prob_over": 0.5182,
-    "prob_under": 0.4818,
-    "edge_puntos_total": 0.7,
+    "linea_total": 225.5,
+    "ml_local": "+159",
+    "ml_visita": "-190",
+    "ml_local_dec": 2.59,
+    "ml_visita_dec": 1.526,
+    "margen_local_esperado": -1.02,
+    "prob_local_win": 0.4653,
+    "prob_visita_win": 0.5347,
+    "prob_local_win_cruda": 0.4625,
+    "prob_visita_win_cruda": 0.5375,
+    "prob_cover_home": 0.5798,
+    "prob_cover_away": 0.4202,
+    "total_proyectado": 225.8,
+    "prob_over": 0.509,
+    "prob_under": 0.491,
+    "edge_puntos_total": 0.3,
     "candado_lesion": false,
     "alertas_lesiones": [
       "🚨 Tyrese Haliburton (IND) CONFIRMADO OUT (-4.5 pts)"
     ],
-    "ajuste_spread_lesiones": 5.22,
-    "ajuste_totales_lesiones": -6.08,
+    "ajuste_spread_lesiones": 5.11,
+    "ajuste_totales_lesiones": -5.99,
     "lesiones_visita": [
       {
         "jugador": "Braden Smith",
@@ -1416,18 +1430,6 @@
         "estado": "QUESTIONABLE",
         "tipo_lesion": "Shoulder",
         "comentario": "Smith (shoulder) is listed as questionable for Sunday's game against the Clippers.",
-        "impacto_spread": 0.25,
-        "impacto_total": 0.2,
-        "tier": 4,
-        "es_estrella": false
-      },
-      {
-        "jugador": "Johnny Furphy",
-        "posicion": "G",
-        "estado_raw": "Out",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Knee",
-        "comentario": "Furphy (reconditioning) is listed as questionable for Sunday's game against the Clippers.",
         "impacto_spread": 0.25,
         "impacto_total": 0.2,
         "tier": 4,
@@ -1473,39 +1475,39 @@
     "lesiones_local": [],
     "pick_mercado": "Spread",
     "pick_seleccion": "Los Angeles Clippers +4.5",
-    "pick_probabilidad": 0.5802,
-    "pick_edge": 0.0564,
-    "pick_ev": 0.1076,
-    "pick_cuota": "-110",
-    "pick_cuota_dec": 1.909,
+    "pick_probabilidad": 0.5798,
+    "pick_edge": 0.0675,
+    "pick_ev": 0.1318,
+    "pick_cuota": "-105",
+    "pick_cuota_dec": 1.952,
     "pick_detalle": "Margen Proyectado: -1.0 pts (Spread: +4.5)",
     "confianza": "ALTA",
     "candidatos": [
       {
         "mercado": "Spread",
         "seleccion": "Los Angeles Clippers +4.5",
-        "probabilidad": 0.5802,
-        "probabilidad_cruda": 0.5833,
-        "edge": 0.0564,
-        "ev": 0.1076,
-        "cuota": "-110",
-        "cuota_dec": 1.909,
+        "probabilidad": 0.5798,
+        "probabilidad_cruda": 0.5829,
+        "edge": 0.0675,
+        "ev": 0.1318,
+        "cuota": "-105",
+        "cuota_dec": 1.952,
         "confianza": "ALTA",
         "detalle": "Margen Proyectado: -1.0 pts (Spread: +4.5)"
       },
       {
         "mercado": "Moneyline",
         "seleccion": "Los Angeles Clippers ML",
-        "probabilidad": 0.4659,
-        "probabilidad_cruda": 0.4632,
-        "edge": 0.0892,
-        "ev": 0.188,
-        "cuota": "+155",
-        "cuota_dec": 2.55,
+        "probabilidad": 0.4653,
+        "probabilidad_cruda": 0.4625,
+        "edge": 0.0945,
+        "ev": 0.2051,
+        "cuota": "+159",
+        "cuota_dec": 2.59,
         "confianza": "MEDIA",
-        "detalle": "Prob Calibrada: 46.6% vs Book: 37.7% (Edge: +8.9%, EV: +18.8%)"
+        "detalle": "Prob Calibrada: 46.5% vs Book: 37.1% (Edge: +9.5%, EV: +20.5%)"
       }
     ],
-    "timestamp": "2026-12-20T18:59:48.436194-06:00"
+    "timestamp": "2026-12-20T20:33:07.687277-06:00"
   }
 ]
