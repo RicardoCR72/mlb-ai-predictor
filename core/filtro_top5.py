@@ -13,7 +13,7 @@ import pandas as pd
 
 TOP_N_PICKS: int = 5
 
-MERCADOS_PROPS_NBA_EXCLUIDOS_TOP5 = frozenset({"Total Assists"})
+MERCADOS_PROPS_NBA_EXCLUIDOS_TOP5 = frozenset({"Total Assists", "Total PRA", "Total PA"})
 
 CONFIANZAS_EXCLUIDAS = frozenset({
     "NEUTRAL",
