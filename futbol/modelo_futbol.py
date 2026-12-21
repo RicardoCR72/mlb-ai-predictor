@@ -10,12 +10,32 @@ Innovaciones V2:
 """
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 from scipy.stats import poisson
 
 from futbol.constantes import obtener_info_liga
+
+_CACHE_MODELO_DC: Optional[Dict[str, Any]] = None
+_RUTA_MODELO_DC = Path(__file__).resolve().parents[1] / "modelos_futbol" / "dixon_coles_8_ligas.json"
+
+
+def _cargar_modelo_dixon_coles() -> Dict[str, Any]:
+    """Carga y cachea el artefacto entrenado Dixon-Coles MLE por equipo."""
+    global _CACHE_MODELO_DC
+    if _CACHE_MODELO_DC is not None:
+        return _CACHE_MODELO_DC
+    if _RUTA_MODELO_DC.exists():
+        try:
+            _CACHE_MODELO_DC = json.loads(_RUTA_MODELO_DC.read_text(encoding="utf-8"))
+            return _CACHE_MODELO_DC
+        except Exception:
+            pass
+    _CACHE_MODELO_DC = {}
+    return _CACHE_MODELO_DC
 
 
 def desparasitar_cuotas_1x2(p_h: float, p_d: float, p_a: float) -> Tuple[float, float, float]:
@@ -142,17 +162,36 @@ def proyectar_partido_futbol(partido: Dict[str, Any]) -> Dict[str, Any]:
     p_mkt_h, p_mkt_d, p_mkt_a = desparasitar_cuotas_1x2(p_raw_h, p_raw_d, p_raw_a)
     p_mkt_o, p_mkt_u = desparasitar_cuotas_totales(p_raw_o, p_raw_u)
 
-    # 2. Inferencia de xG Local y Visita
-    xg_local, xg_visita = estimar_xg_partido(
-        p_home_real=p_mkt_h,
-        p_draw_real=p_mkt_d,
-        p_away_real=p_mkt_a,
-        linea_total=linea_tot,
-        p_over_real=p_mkt_o,
-        media_liga_tot=media_liga_tot,
-        media_local_liga=media_local,
-        media_visita_liga=media_visita,
-    )
+    # 2. Inferencia de xG Local y Visita: usar fuerzas reales entrenadas Dixon-Coles MLE por equipo
+    home_team = partido.get("equipo_local", "Local")
+    away_team = partido.get("equipo_visita", "Visita")
+    modelo_fuente = "fallback_mercado"
+    modelo_dc = _cargar_modelo_dixon_coles()
+    liga_dc = (modelo_dc.get("ligas") or {}).get(liga_cod)
+
+    pred_dc = None
+    if liga_dc:
+        try:
+            from futbol.entrenar_dixon_coles import predecir_lambdas_dixon_coles
+            pred_dc = predecir_lambdas_dixon_coles(liga_dc, home_team, away_team)
+        except Exception:
+            pred_dc = None
+
+    if pred_dc is not None:
+        xg_local, xg_visita, rho_dc, _ = pred_dc
+        rho_liga = float(rho_dc)
+        modelo_fuente = "dixon_coles_mle_v3"
+    else:
+        xg_local, xg_visita = estimar_xg_partido(
+            p_home_real=p_mkt_h,
+            p_draw_real=p_mkt_d,
+            p_away_real=p_mkt_a,
+            linea_total=linea_tot,
+            p_over_real=p_mkt_o,
+            media_liga_tot=media_liga_tot,
+            media_local_liga=media_local,
+            media_visita_liga=media_visita,
+        )
 
     # 3. Matriz bivariada 10x10 Dixon-Coles
     max_g = 10
@@ -163,10 +202,12 @@ def proyectar_partido_futbol(partido: Dict[str, Any]) -> Dict[str, Any]:
     p_dc_draw = float(np.sum(np.diag(grid)))
     p_dc_away = float(np.sum(np.triu(grid, 1)))
 
-    # Ponderación Bayesiana (50% Modelo Dixon-Coles + 50% Mercado sin vig)
-    p_final_home = 0.50 * p_dc_home + 0.50 * p_mkt_h
-    p_final_draw = 0.50 * p_dc_draw + 0.50 * p_mkt_d
-    p_final_away = 0.50 * p_dc_away + 0.50 * p_mkt_a
+    # Ponderación Bayesiana calibrada en backtest OOS (30% Dixon-Coles MLE por equipo / 70% Mercado sin vig)
+    w_dc = 0.30 if modelo_fuente == "dixon_coles_mle_v3" else 0.15
+    w_mkt = 1.0 - w_dc
+    p_final_home = w_dc * p_dc_home + w_mkt * p_mkt_h
+    p_final_draw = w_dc * p_dc_draw + w_mkt * p_mkt_d
+    p_final_away = w_dc * p_dc_away + w_mkt * p_mkt_a
 
     suma_ml = p_final_home + p_final_draw + p_final_away
     p_final_home = round(p_final_home / suma_ml, 4)
@@ -178,8 +219,8 @@ def proyectar_partido_futbol(partido: Dict[str, Any]) -> Dict[str, Any]:
     p_dc_over = float(np.sum(grid[i_idx + j_idx > linea_tot]))
     p_dc_under = float(np.sum(grid[i_idx + j_idx < linea_tot]))
 
-    p_final_over = 0.50 * p_dc_over + 0.50 * p_mkt_o
-    p_final_under = 0.50 * p_dc_under + 0.50 * p_mkt_u
+    p_final_over = w_dc * p_dc_over + w_mkt * p_mkt_o
+    p_final_under = w_dc * p_dc_under + w_mkt * p_mkt_u
     suma_tot = p_final_over + p_final_under
     p_final_over = round(p_final_over / suma_tot, 4)
     p_final_under = round(p_final_under / suma_tot, 4)
@@ -299,12 +340,12 @@ def proyectar_partido_futbol(partido: Dict[str, Any]) -> Dict[str, Any]:
             "detalle": f"Superioridad visitante proyectada (Prob Calibrada: {p_final_away_cal*100:.1f}%, xG: {xg_visita:.2f} vs {xg_local:.2f}, EV: +{ev_away*100:.1f}%)",
         })
 
-    # Mercado Doble Oportunidad (1X / X2): Absorbe el valor en partidos cerrados o underdogs sin arriesgar empate
-    cuota_dec_1x = round(1.0 / (1.0 / cuota_dec_home + 1.0 / cuota_dec_draw) * 1.05, 2) if cuota_dec_home > 1.0 and cuota_dec_draw > 1.0 else 1.35
-    p_1x_impl = 1.0 / cuota_dec_1x
+    # Mercado Doble Oportunidad (1X / X2): cuota sintética realista con vig del bookmaker (* 0.95, nunca * 1.05)
+    cuota_dec_1x = round(1.0 / (1.0 / cuota_dec_home + 1.0 / cuota_dec_draw) * 0.95, 2) if cuota_dec_home > 1.0 and cuota_dec_draw > 1.0 else 1.25
+    p_1x_impl = 1.0 / cuota_dec_1x if cuota_dec_1x > 1.0 else 1.0
     edge_1x = round(p_1x - p_1x_impl, 4)
     ev_1x = calcular_ev(p_1x, cuota_dec_1x)
-    if p_1x >= 0.65 and edge_1x >= 0.025 and ev_1x >= 0.020 and p_final_home_cal >= 0.38:
+    if cuota_dec_1x >= 1.25 and p_1x >= 0.65 and edge_1x >= 0.025 and ev_1x >= 0.020 and p_final_home_cal >= 0.38:
         candidatos.append({
             "mercado": "Doble Oportunidad (1X/X2)",
             "seleccion": f"{home_team} o Empate (1X)",
@@ -317,11 +358,11 @@ def proyectar_partido_futbol(partido: Dict[str, Any]) -> Dict[str, Any]:
             "detalle": f"Doble Oportunidad Local sólida (Prob 1X: {p_1x*100:.1f}%, EV: {ev_1x*100:+.1f}%)",
         })
 
-    cuota_dec_x2 = round(1.0 / (1.0 / cuota_dec_away + 1.0 / cuota_dec_draw) * 1.05, 2) if cuota_dec_away > 1.0 and cuota_dec_draw > 1.0 else 1.35
-    p_x2_impl = 1.0 / cuota_dec_x2
+    cuota_dec_x2 = round(1.0 / (1.0 / cuota_dec_away + 1.0 / cuota_dec_draw) * 0.95, 2) if cuota_dec_away > 1.0 and cuota_dec_draw > 1.0 else 1.25
+    p_x2_impl = 1.0 / cuota_dec_x2 if cuota_dec_x2 > 1.0 else 1.0
     edge_x2 = round(p_x2 - p_x2_impl, 4)
     ev_x2 = calcular_ev(p_x2, cuota_dec_x2)
-    if p_x2 >= 0.65 and edge_x2 >= 0.025 and ev_x2 >= 0.020 and p_final_away_cal >= 0.38:
+    if cuota_dec_x2 >= 1.25 and p_x2 >= 0.65 and edge_x2 >= 0.025 and ev_x2 >= 0.020 and p_final_away_cal >= 0.38:
         candidatos.append({
             "mercado": "Doble Oportunidad (1X/X2)",
             "seleccion": f"Empate o {away_team} (X2)",
@@ -348,10 +389,10 @@ def proyectar_partido_futbol(partido: Dict[str, Any]) -> Dict[str, Any]:
             "detalle": f"Empate de alto valor proyectado (Prob Calibrada: {p_final_draw_cal*100:.1f}%, xG: {xg_local:.2f} vs {xg_visita:.2f}, EV: +{ev_draw*100:.1f}%)",
         })
 
-    # Mercado Ambos Anotan (BTTS): SÍ
-    cuota_dec_btts_si_raw = partido.get("btts_si_momio_dec") or partido.get("btts_momio_dec") or 1.85
-    cuota_dec_btts_si = float(cuota_dec_btts_si_raw)
-    if cuota_dec_btts_si > 1.0:
+    # Mercado Ambos Anotan (BTTS): SÍ — SOLO si existe cuota real publicada (nunca inventar 1.85)
+    cuota_dec_btts_si_raw = partido.get("btts_si_momio_dec") or partido.get("btts_momio_dec")
+    cuota_dec_btts_si = float(cuota_dec_btts_si_raw) if cuota_dec_btts_si_raw else 0.0
+    if cuota_dec_btts_si > 1.05:
         cuota_btts_si_str = partido.get("btts_si_momio") or partido.get("btts_momio") or f"{cuota_dec_btts_si:.2f}"
         p_btts_si_impl = 1.0 / cuota_dec_btts_si
         p_btts_si_cal = float(calibrar_probabilidad(p_btts_si, cuota_dec_btts_si))
@@ -370,10 +411,10 @@ def proyectar_partido_futbol(partido: Dict[str, Any]) -> Dict[str, Any]:
                 "detalle": f"Flujo ofensivo mutuo alto (xG {xg_local:.2f} y {xg_visita:.2f}, BTTS SÍ Calibrado: {p_btts_si_cal*100:.1f}%, EV: {ev_btts_si*100:+.1f}%)",
             })
 
-    # Mercado Ambos Anotan (BTTS): NO (Convicción defensiva / bajo flujo ofensivo)
-    cuota_dec_btts_no_raw = partido.get("btts_no_momio_dec") or 1.95
-    cuota_dec_btts_no = float(cuota_dec_btts_no_raw)
-    if cuota_dec_btts_no > 1.0:
+    # Mercado Ambos Anotan (BTTS): NO — SOLO si existe cuota real publicada (nunca inventar 1.95)
+    cuota_dec_btts_no_raw = partido.get("btts_no_momio_dec")
+    cuota_dec_btts_no = float(cuota_dec_btts_no_raw) if cuota_dec_btts_no_raw else 0.0
+    if cuota_dec_btts_no > 1.05:
         cuota_btts_no_str = partido.get("btts_no_momio") or f"{cuota_dec_btts_no:.2f}"
         p_btts_no_impl = 1.0 / cuota_dec_btts_no
         p_btts_no_cal = float(calibrar_probabilidad(p_btts_no, cuota_dec_btts_no))
@@ -446,6 +487,7 @@ def proyectar_partido_futbol(partido: Dict[str, Any]) -> Dict[str, Any]:
         confianza = "NEUTRAL"
 
     return {
+        "modelo_fuente": modelo_fuente,
         "xg_local": xg_local,
         "xg_visita": xg_visita,
         "total_proyectado": round(xg_local + xg_visita, 2),

@@ -1,0 +1,1332 @@
+{
+  "version": "dixon_coles_mle_v3",
+  "entrenado_utc": "2026-12-21T01:36:43Z",
+  "xi": 0.002,
+  "l2_reg": 0.08,
+  "ligas": {
+    "eng.1": {
+      "mu": 0.21744,
+      "home_adv": 0.18066,
+      "rho": -0.09999,
+      "xi": 0.002,
+      "l2_reg": 0.08,
+      "n_partidos": 1290,
+      "n_equipos": 27,
+      "fecha_min": "2023-08-11",
+      "fecha_max": "2026-12-14",
+      "converged": true,
+      "equipos": {
+        "arsenal": {
+          "nombre": "Arsenal",
+          "ataque": 0.35047,
+          "defensa": -0.66301,
+          "n_juegos": 129
+        },
+        "aston villa": {
+          "nombre": "Aston Villa",
+          "ataque": 0.24904,
+          "defensa": -0.05151,
+          "n_juegos": 129
+        },
+        "bournemouth": {
+          "nombre": "Bournemouth",
+          "ataque": 0.15505,
+          "defensa": -0.08675,
+          "n_juegos": 129
+        },
+        "brentford": {
+          "nombre": "Brentford",
+          "ataque": 0.25625,
+          "defensa": -0.16934,
+          "n_juegos": 129
+        },
+        "brighton": {
+          "nombre": "Brighton",
+          "ataque": 0.198,
+          "defensa": -0.24948,
+          "n_juegos": 129
+        },
+        "burnley": {
+          "nombre": "Burnley",
+          "ataque": -0.2231,
+          "defensa": 0.25812,
+          "n_juegos": 76
+        },
+        "chelsea": {
+          "nombre": "Chelsea",
+          "ataque": 0.30613,
+          "defensa": -0.00625,
+          "n_juegos": 129
+        },
+        "coventry": {
+          "nombre": "Coventry",
+          "ataque": -0.14992,
+          "defensa": 0.4033,
+          "n_juegos": 15
+        },
+        "crystal palace": {
+          "nombre": "Crystal Palace",
+          "ataque": -0.0033,
+          "defensa": 0.11078,
+          "n_juegos": 129
+        },
+        "everton": {
+          "nombre": "Everton",
+          "ataque": -0.10577,
+          "defensa": -0.15295,
+          "n_juegos": 129
+        },
+        "fulham": {
+          "nombre": "Fulham",
+          "ataque": -0.07447,
+          "defensa": -0.10788,
+          "n_juegos": 129
+        },
+        "hull": {
+          "nombre": "Hull",
+          "ataque": 0.05848,
+          "defensa": -0.47059,
+          "n_juegos": 15
+        },
+        "ipswich": {
+          "nombre": "Ipswich",
+          "ataque": -0.17906,
+          "defensa": 0.35184,
+          "n_juegos": 53
+        },
+        "leeds": {
+          "nombre": "Leeds",
+          "ataque": 0.00383,
+          "defensa": -0.2721,
+          "n_juegos": 53
+        },
+        "leicester": {
+          "nombre": "Leicester",
+          "ataque": -0.46244,
+          "defensa": 0.32059,
+          "n_juegos": 38
+        },
+        "liverpool": {
+          "nombre": "Liverpool",
+          "ataque": 0.3139,
+          "defensa": -0.21426,
+          "n_juegos": 129
+        },
+        "luton": {
+          "nombre": "Luton",
+          "ataque": 0.03631,
+          "defensa": 0.40194,
+          "n_juegos": 38
+        },
+        "man city": {
+          "nombre": "Man City",
+          "ataque": 0.43143,
+          "defensa": -0.32476,
+          "n_juegos": 129
+        },
+        "man united": {
+          "nombre": "Man United",
+          "ataque": 0.14393,
+          "defensa": 0.04814,
+          "n_juegos": 129
+        },
+        "newcastle": {
+          "nombre": "Newcastle",
+          "ataque": 0.18305,
+          "defensa": -0.06358,
+          "n_juegos": 129
+        },
+        "nott m forest": {
+          "nombre": "Nott'm Forest",
+          "ataque": -0.0121,
+          "defensa": -0.12436,
+          "n_juegos": 129
+        },
+        "sheffield united": {
+          "nombre": "Sheffield United",
+          "ataque": -0.33611,
+          "defensa": 0.57758,
+          "n_juegos": 38
+        },
+        "southampton": {
+          "nombre": "Southampton",
+          "ataque": -0.64173,
+          "defensa": 0.40268,
+          "n_juegos": 38
+        },
+        "sunderland": {
+          "nombre": "Sunderland",
+          "ataque": -0.23229,
+          "defensa": -0.12429,
+          "n_juegos": 53
+        },
+        "tottenham": {
+          "nombre": "Tottenham",
+          "ataque": 0.01638,
+          "defensa": -0.04169,
+          "n_juegos": 129
+        },
+        "west ham": {
+          "nombre": "West Ham",
+          "ataque": -0.01467,
+          "defensa": 0.10998,
+          "n_juegos": 114
+        },
+        "wolves": {
+          "nombre": "Wolves",
+          "ataque": -0.2673,
+          "defensa": 0.13784,
+          "n_juegos": 114
+        }
+      }
+    },
+    "esp.1": {
+      "mu": 0.12264,
+      "home_adv": 0.24108,
+      "rho": -0.05979,
+      "xi": 0.002,
+      "l2_reg": 0.08,
+      "n_partidos": 1302,
+      "n_equipos": 29,
+      "fecha_min": "2023-08-11",
+      "fecha_max": "2026-12-14",
+      "converged": true,
+      "equipos": {
+        "alaves": {
+          "nombre": "Alaves",
+          "ataque": 0.0295,
+          "defensa": -0.05026,
+          "n_juegos": 130
+        },
+        "almeria": {
+          "nombre": "Almeria",
+          "ataque": -0.00733,
+          "defensa": 0.26609,
+          "n_juegos": 38
+        },
+        "ath bilbao": {
+          "nombre": "Ath Bilbao",
+          "ataque": 0.13792,
+          "defensa": -0.19894,
+          "n_juegos": 130
+        },
+        "ath madrid": {
+          "nombre": "Ath Madrid",
+          "ataque": 0.42953,
+          "defensa": -0.25066,
+          "n_juegos": 131
+        },
+        "barcelona": {
+          "nombre": "Barcelona",
+          "ataque": 0.87857,
+          "defensa": -0.33427,
+          "n_juegos": 131
+        },
+        "betis": {
+          "nombre": "Betis",
+          "ataque": 0.26627,
+          "defensa": -0.1045,
+          "n_juegos": 130
+        },
+        "cadiz": {
+          "nombre": "Cadiz",
+          "ataque": -0.5553,
+          "defensa": -0.01096,
+          "n_juegos": 38
+        },
+        "celta": {
+          "nombre": "Celta",
+          "ataque": 0.04762,
+          "defensa": -0.12381,
+          "n_juegos": 130
+        },
+        "elche": {
+          "nombre": "Elche",
+          "ataque": 0.00861,
+          "defensa": 0.02419,
+          "n_juegos": 54
+        },
+        "espanol": {
+          "nombre": "Espanol",
+          "ataque": -0.11625,
+          "defensa": -0.12979,
+          "n_juegos": 92
+        },
+        "getafe": {
+          "nombre": "Getafe",
+          "ataque": -0.46451,
+          "defensa": -0.20302,
+          "n_juegos": 130
+        },
+        "girona": {
+          "nombre": "Girona",
+          "ataque": 0.0255,
+          "defensa": -0.04056,
+          "n_juegos": 114
+        },
+        "granada": {
+          "nombre": "Granada",
+          "ataque": -0.20806,
+          "defensa": 0.3412,
+          "n_juegos": 38
+        },
+        "la coruna": {
+          "nombre": "La Coruna",
+          "ataque": -0.03645,
+          "defensa": 0.0172,
+          "n_juegos": 16
+        },
+        "las palmas": {
+          "nombre": "Las Palmas",
+          "ataque": -0.22711,
+          "defensa": 0.01566,
+          "n_juegos": 76
+        },
+        "leganes": {
+          "nombre": "Leganes",
+          "ataque": -0.11938,
+          "defensa": -0.0039,
+          "n_juegos": 38
+        },
+        "levante": {
+          "nombre": "Levante",
+          "ataque": 0.07974,
+          "defensa": 0.14669,
+          "n_juegos": 54
+        },
+        "malaga": {
+          "nombre": "Malaga",
+          "ataque": -0.37845,
+          "defensa": 0.48367,
+          "n_juegos": 16
+        },
+        "mallorca": {
+          "nombre": "Mallorca",
+          "ataque": -0.07361,
+          "defensa": -0.09051,
+          "n_juegos": 114
+        },
+        "osasuna": {
+          "nombre": "Osasuna",
+          "ataque": -0.05886,
+          "defensa": 0.02077,
+          "n_juegos": 130
+        },
+        "oviedo": {
+          "nombre": "Oviedo",
+          "ataque": -0.5017,
+          "defensa": 0.03933,
+          "n_juegos": 38
+        },
+        "real madrid": {
+          "nombre": "Real Madrid",
+          "ataque": 0.58955,
+          "defensa": -0.50539,
+          "n_juegos": 131
+        },
+        "santander": {
+          "nombre": "Santander",
+          "ataque": 0.2312,
+          "defensa": 0.40929,
+          "n_juegos": 16
+        },
+        "sevilla": {
+          "nombre": "Sevilla",
+          "ataque": 0.11762,
+          "defensa": 0.0089,
+          "n_juegos": 130
+        },
+        "sociedad": {
+          "nombre": "Sociedad",
+          "ataque": 0.19308,
+          "defensa": 0.1027,
+          "n_juegos": 131
+        },
+        "valencia": {
+          "nombre": "Valencia",
+          "ataque": -0.04454,
+          "defensa": -0.08219,
+          "n_juegos": 130
+        },
+        "valladolid": {
+          "nombre": "Valladolid",
+          "ataque": -0.51249,
+          "defensa": 0.48018,
+          "n_juegos": 38
+        },
+        "vallecano": {
+          "nombre": "Vallecano",
+          "ataque": -0.12417,
+          "defensa": -0.09761,
+          "n_juegos": 130
+        },
+        "villarreal": {
+          "nombre": "Villarreal",
+          "ataque": 0.39353,
+          "defensa": -0.12949,
+          "n_juegos": 130
+        }
+      }
+    },
+    "fra.1": {
+      "mu": 0.18061,
+      "home_adv": 0.19355,
+      "rho": -0.01935,
+      "xi": 0.002,
+      "l2_reg": 0.08,
+      "n_partidos": 1044,
+      "n_equipos": 24,
+      "fecha_min": "2023-08-11",
+      "fecha_max": "2026-12-13",
+      "converged": true,
+      "equipos": {
+        "angers": {
+          "nombre": "Angers",
+          "ataque": -0.36547,
+          "defensa": 0.12581,
+          "n_juegos": 82
+        },
+        "auxerre": {
+          "nombre": "Auxerre",
+          "ataque": -0.10086,
+          "defensa": 0.03635,
+          "n_juegos": 82
+        },
+        "brest": {
+          "nombre": "Brest",
+          "ataque": 0.12052,
+          "defensa": 0.00336,
+          "n_juegos": 116
+        },
+        "clermont": {
+          "nombre": "Clermont",
+          "ataque": -0.48529,
+          "defensa": 0.19426,
+          "n_juegos": 34
+        },
+        "le havre": {
+          "nombre": "Le Havre",
+          "ataque": -0.20889,
+          "defensa": 0.1092,
+          "n_juegos": 116
+        },
+        "le mans": {
+          "nombre": "Le Mans",
+          "ataque": -0.00517,
+          "defensa": 0.07766,
+          "n_juegos": 14
+        },
+        "lens": {
+          "nombre": "Lens",
+          "ataque": 0.27708,
+          "defensa": -0.18358,
+          "n_juegos": 116
+        },
+        "lille": {
+          "nombre": "Lille",
+          "ataque": 0.05389,
+          "defensa": -0.37206,
+          "n_juegos": 116
+        },
+        "lorient": {
+          "nombre": "Lorient",
+          "ataque": -0.01837,
+          "defensa": -0.17416,
+          "n_juegos": 82
+        },
+        "lyon": {
+          "nombre": "Lyon",
+          "ataque": 0.21022,
+          "defensa": -0.16966,
+          "n_juegos": 116
+        },
+        "marseille": {
+          "nombre": "Marseille",
+          "ataque": 0.3942,
+          "defensa": -0.09006,
+          "n_juegos": 116
+        },
+        "metz": {
+          "nombre": "Metz",
+          "ataque": -0.25685,
+          "defensa": 0.34921,
+          "n_juegos": 68
+        },
+        "monaco": {
+          "nombre": "Monaco",
+          "ataque": 0.3101,
+          "defensa": -0.05416,
+          "n_juegos": 116
+        },
+        "montpellier": {
+          "nombre": "Montpellier",
+          "ataque": -0.42918,
+          "defensa": 0.30903,
+          "n_juegos": 68
+        },
+        "nantes": {
+          "nombre": "Nantes",
+          "ataque": -0.32971,
+          "defensa": 0.01053,
+          "n_juegos": 102
+        },
+        "nice": {
+          "nombre": "Nice",
+          "ataque": 0.09284,
+          "defensa": -0.02601,
+          "n_juegos": 116
+        },
+        "paris": {
+          "nombre": "Paris FC",
+          "ataque": 0.11368,
+          "defensa": -0.22711,
+          "n_juegos": 48
+        },
+        "paris sg": {
+          "nombre": "Paris SG",
+          "ataque": 0.57202,
+          "defensa": -0.47362,
+          "n_juegos": 116
+        },
+        "reims": {
+          "nombre": "Reims",
+          "ataque": -0.28096,
+          "defensa": -0.06863,
+          "n_juegos": 68
+        },
+        "rennes": {
+          "nombre": "Rennes",
+          "ataque": 0.38655,
+          "defensa": 0.13601,
+          "n_juegos": 116
+        },
+        "st etienne": {
+          "nombre": "St Etienne",
+          "ataque": -0.07127,
+          "defensa": 0.4296,
+          "n_juegos": 34
+        },
+        "strasbourg": {
+          "nombre": "Strasbourg",
+          "ataque": 0.21011,
+          "defensa": 0.04239,
+          "n_juegos": 116
+        },
+        "toulouse": {
+          "nombre": "Toulouse",
+          "ataque": 0.0624,
+          "defensa": -0.09642,
+          "n_juegos": 116
+        },
+        "troyes": {
+          "nombre": "Troyes",
+          "ataque": -0.25161,
+          "defensa": 0.11207,
+          "n_juegos": 14
+        }
+      }
+    },
+    "ger.1": {
+      "mu": 0.28636,
+      "home_adv": 0.23514,
+      "rho": -0.05922,
+      "xi": 0.002,
+      "l2_reg": 0.08,
+      "n_partidos": 1035,
+      "n_equipos": 24,
+      "fecha_min": "2023-08-18",
+      "fecha_max": "2026-12-13",
+      "converged": true,
+      "equipos": {
+        "augsburg": {
+          "nombre": "Augsburg",
+          "ataque": 0.0797,
+          "defensa": 0.02289,
+          "n_juegos": 115
+        },
+        "bayern munich": {
+          "nombre": "Bayern Munich",
+          "ataque": 0.71139,
+          "defensa": -0.39272,
+          "n_juegos": 115
+        },
+        "bochum": {
+          "nombre": "Bochum",
+          "ataque": -0.32812,
+          "defensa": 0.17188,
+          "n_juegos": 68
+        },
+        "darmstadt": {
+          "nombre": "Darmstadt",
+          "ataque": -0.54846,
+          "defensa": 0.38506,
+          "n_juegos": 34
+        },
+        "dortmund": {
+          "nombre": "Dortmund",
+          "ataque": 0.28292,
+          "defensa": -0.43656,
+          "n_juegos": 115
+        },
+        "ein frankfurt": {
+          "nombre": "Ein Frankfurt",
+          "ataque": 0.18015,
+          "defensa": 0.04152,
+          "n_juegos": 115
+        },
+        "elversberg": {
+          "nombre": "Elversberg",
+          "ataque": 0.38414,
+          "defensa": 0.19432,
+          "n_juegos": 13
+        },
+        "freiburg": {
+          "nombre": "Freiburg",
+          "ataque": 0.1104,
+          "defensa": -0.13117,
+          "n_juegos": 115
+        },
+        "hamburg": {
+          "nombre": "Hamburg",
+          "ataque": -0.22866,
+          "defensa": 0.05855,
+          "n_juegos": 47
+        },
+        "heidenheim": {
+          "nombre": "Heidenheim",
+          "ataque": -0.16391,
+          "defensa": 0.13884,
+          "n_juegos": 102
+        },
+        "hoffenheim": {
+          "nombre": "Hoffenheim",
+          "ataque": 0.15313,
+          "defensa": 0.0499,
+          "n_juegos": 115
+        },
+        "holstein kiel": {
+          "nombre": "Holstein Kiel",
+          "ataque": -7e-05,
+          "defensa": 0.30989,
+          "n_juegos": 34
+        },
+        "koln": {
+          "nombre": "FC Koln",
+          "ataque": -0.05057,
+          "defensa": -0.01691,
+          "n_juegos": 81
+        },
+        "leverkusen": {
+          "nombre": "Leverkusen",
+          "ataque": 0.40082,
+          "defensa": -0.24013,
+          "n_juegos": 115
+        },
+        "m gladbach": {
+          "nombre": "M'gladbach",
+          "ataque": -0.02797,
+          "defensa": 0.1042,
+          "n_juegos": 115
+        },
+        "mainz": {
+          "nombre": "Mainz",
+          "ataque": 0.0464,
+          "defensa": -0.01719,
+          "n_juegos": 115
+        },
+        "paderborn": {
+          "nombre": "Paderborn",
+          "ataque": -0.07246,
+          "defensa": -0.08442,
+          "n_juegos": 13
+        },
+        "rb leipzig": {
+          "nombre": "RB Leipzig",
+          "ataque": 0.36459,
+          "defensa": -0.09469,
+          "n_juegos": 115
+        },
+        "schalke 04": {
+          "nombre": "Schalke 04",
+          "ataque": -0.65472,
+          "defensa": -0.0496,
+          "n_juegos": 13
+        },
+        "st pauli": {
+          "nombre": "St Pauli",
+          "ataque": -0.56327,
+          "defensa": -0.08017,
+          "n_juegos": 68
+        },
+        "stuttgart": {
+          "nombre": "Stuttgart",
+          "ataque": 0.28497,
+          "defensa": -0.09637,
+          "n_juegos": 115
+        },
+        "union berlin": {
+          "nombre": "Union Berlin",
+          "ataque": -0.2773,
+          "defensa": 0.07173,
+          "n_juegos": 115
+        },
+        "werder bremen": {
+          "nombre": "Werder Bremen",
+          "ataque": -0.01657,
+          "defensa": 0.00793,
+          "n_juegos": 115
+        },
+        "wolfsburg": {
+          "nombre": "Wolfsburg",
+          "ataque": -0.06654,
+          "defensa": 0.08324,
+          "n_juegos": 102
+        }
+      }
+    },
+    "ita.1": {
+      "mu": 0.13785,
+      "home_adv": 0.13962,
+      "rho": 0.00958,
+      "xi": 0.002,
+      "l2_reg": 0.08,
+      "n_partidos": 1290,
+      "n_equipos": 25,
+      "fecha_min": "2023-08-19",
+      "fecha_max": "2026-12-14",
+      "converged": true,
+      "equipos": {
+        "atalanta": {
+          "nombre": "Atalanta",
+          "ataque": 0.33945,
+          "defensa": -0.111,
+          "n_juegos": 129
+        },
+        "bologna": {
+          "nombre": "Bologna",
+          "ataque": 0.11365,
+          "defensa": -0.15346,
+          "n_juegos": 129
+        },
+        "cagliari": {
+          "nombre": "Cagliari",
+          "ataque": -0.19853,
+          "defensa": 0.03701,
+          "n_juegos": 129
+        },
+        "como": {
+          "nombre": "Como",
+          "ataque": 0.28854,
+          "defensa": -0.38647,
+          "n_juegos": 91
+        },
+        "cremonese": {
+          "nombre": "Cremonese",
+          "ataque": -0.35455,
+          "defensa": 0.12295,
+          "n_juegos": 38
+        },
+        "empoli": {
+          "nombre": "Empoli",
+          "ataque": -0.33483,
+          "defensa": 0.10169,
+          "n_juegos": 76
+        },
+        "fiorentina": {
+          "nombre": "Fiorentina",
+          "ataque": 0.09009,
+          "defensa": 0.05588,
+          "n_juegos": 129
+        },
+        "frosinone": {
+          "nombre": "Frosinone",
+          "ataque": 0.53306,
+          "defensa": 0.2753,
+          "n_juegos": 53
+        },
+        "genoa": {
+          "nombre": "Genoa",
+          "ataque": -0.11351,
+          "defensa": -0.00702,
+          "n_juegos": 129
+        },
+        "inter": {
+          "nombre": "Inter",
+          "ataque": 0.7037,
+          "defensa": -0.18495,
+          "n_juegos": 129
+        },
+        "juventus": {
+          "nombre": "Juventus",
+          "ataque": 0.24763,
+          "defensa": -0.30681,
+          "n_juegos": 129
+        },
+        "lazio": {
+          "nombre": "Lazio",
+          "ataque": 0.24584,
+          "defensa": -0.22193,
+          "n_juegos": 129
+        },
+        "lecce": {
+          "nombre": "Lecce",
+          "ataque": -0.39344,
+          "defensa": 0.08195,
+          "n_juegos": 129
+        },
+        "milan": {
+          "nombre": "Milan",
+          "ataque": 0.32581,
+          "defensa": -0.25151,
+          "n_juegos": 129
+        },
+        "monza": {
+          "nombre": "Monza",
+          "ataque": 0.04217,
+          "defensa": 0.26687,
+          "n_juegos": 91
+        },
+        "napoli": {
+          "nombre": "Napoli",
+          "ataque": 0.18495,
+          "defensa": -0.35203,
+          "n_juegos": 129
+        },
+        "parma": {
+          "nombre": "Parma",
+          "ataque": -0.35019,
+          "defensa": 0.00072,
+          "n_juegos": 91
+        },
+        "pisa": {
+          "nombre": "Pisa",
+          "ataque": -0.5392,
+          "defensa": 0.34517,
+          "n_juegos": 38
+        },
+        "roma": {
+          "nombre": "Roma",
+          "ataque": 0.46278,
+          "defensa": -0.36947,
+          "n_juegos": 129
+        },
+        "salernitana": {
+          "nombre": "Salernitana",
+          "ataque": -0.33423,
+          "defensa": 0.41068,
+          "n_juegos": 38
+        },
+        "sassuolo": {
+          "nombre": "Sassuolo",
+          "ataque": 0.00835,
+          "defensa": 0.21229,
+          "n_juegos": 91
+        },
+        "torino": {
+          "nombre": "Torino",
+          "ataque": 0.00321,
+          "defensa": 0.07301,
+          "n_juegos": 129
+        },
+        "udinese": {
+          "nombre": "Udinese",
+          "ataque": -0.06788,
+          "defensa": 0.12725,
+          "n_juegos": 129
+        },
+        "venezia": {
+          "nombre": "Venezia",
+          "ataque": -0.45536,
+          "defensa": 0.10384,
+          "n_juegos": 53
+        },
+        "verona": {
+          "nombre": "Verona",
+          "ataque": -0.4475,
+          "defensa": 0.13004,
+          "n_juegos": 114
+        }
+      }
+    },
+    "mex.1": {
+      "mu": 0.1895,
+      "home_adv": 0.24735,
+      "rho": -0.06029,
+      "xi": 0.002,
+      "l2_reg": 0.08,
+      "n_partidos": 1183,
+      "n_equipos": 19,
+      "fecha_min": "2023-07-01",
+      "fecha_max": "2026-12-14",
+      "converged": true,
+      "equipos": {
+        "america": {
+          "nombre": "Club America",
+          "ataque": 0.2357,
+          "defensa": -0.24633,
+          "n_juegos": 150
+        },
+        "atl san luis": {
+          "nombre": "Atl. San Luis",
+          "ataque": -0.03509,
+          "defensa": 0.09687,
+          "n_juegos": 128
+        },
+        "atlante": {
+          "nombre": "Atlante",
+          "ataque": -0.38591,
+          "defensa": 0.10115,
+          "n_juegos": 17
+        },
+        "atlas": {
+          "nombre": "Atlas",
+          "ataque": -0.0099,
+          "defensa": 0.15792,
+          "n_juegos": 125
+        },
+        "cruz azul": {
+          "nombre": "Cruz Azul",
+          "ataque": 0.31766,
+          "defensa": -0.18664,
+          "n_juegos": 149
+        },
+        "guadalajara chivas": {
+          "nombre": "Guadalajara Chivas",
+          "ataque": 0.12692,
+          "defensa": -0.30689,
+          "n_juegos": 138
+        },
+        "juarez": {
+          "nombre": "Juarez",
+          "ataque": -0.10874,
+          "defensa": 0.25236,
+          "n_juegos": 123
+        },
+        "leon": {
+          "nombre": "Club Leon",
+          "ataque": -0.0546,
+          "defensa": 0.09401,
+          "n_juegos": 127
+        },
+        "mazatlan": {
+          "nombre": "Mazatlan FC",
+          "ataque": -0.18951,
+          "defensa": 0.21184,
+          "n_juegos": 103
+        },
+        "monterrey": {
+          "nombre": "Monterrey",
+          "ataque": 0.16929,
+          "defensa": -0.0955,
+          "n_juegos": 143
+        },
+        "necaxa": {
+          "nombre": "Necaxa",
+          "ataque": -0.05825,
+          "defensa": 0.16245,
+          "n_juegos": 123
+        },
+        "pachuca": {
+          "nombre": "Pachuca",
+          "ataque": 0.11244,
+          "defensa": -0.14213,
+          "n_juegos": 133
+        },
+        "puebla": {
+          "nombre": "Puebla",
+          "ataque": -0.28182,
+          "defensa": 0.17117,
+          "n_juegos": 121
+        },
+        "queretaro": {
+          "nombre": "Queretaro",
+          "ataque": -0.2579,
+          "defensa": 0.03839,
+          "n_juegos": 120
+        },
+        "santos laguna": {
+          "nombre": "Santos Laguna",
+          "ataque": -0.11986,
+          "defensa": 0.1795,
+          "n_juegos": 121
+        },
+        "tigres uanl": {
+          "nombre": "Tigres UANL",
+          "ataque": 0.06596,
+          "defensa": -0.21513,
+          "n_juegos": 141
+        },
+        "tijuana": {
+          "nombre": "Club Tijuana",
+          "ataque": 0.06201,
+          "defensa": -0.02838,
+          "n_juegos": 126
+        },
+        "toluca": {
+          "nombre": "Toluca",
+          "ataque": 0.31653,
+          "defensa": -0.19974,
+          "n_juegos": 141
+        },
+        "unam pumas": {
+          "nombre": "UNAM Pumas",
+          "ataque": 0.09506,
+          "defensa": -0.0449,
+          "n_juegos": 137
+        }
+      }
+    },
+    "ned.1": {
+      "mu": 0.33562,
+      "home_adv": 0.14765,
+      "rho": -0.0558,
+      "xi": 0.002,
+      "l2_reg": 0.08,
+      "n_partidos": 1060,
+      "n_equipos": 24,
+      "fecha_min": "2023-08-11",
+      "fecha_max": "2026-12-13",
+      "converged": true,
+      "equipos": {
+        "ajax": {
+          "nombre": "Ajax",
+          "ataque": 0.35715,
+          "defensa": -0.37657,
+          "n_juegos": 118
+        },
+        "almere city": {
+          "nombre": "Almere City",
+          "ataque": -0.60889,
+          "defensa": 0.05501,
+          "n_juegos": 68
+        },
+        "az alkmaar": {
+          "nombre": "AZ Alkmaar",
+          "ataque": 0.19211,
+          "defensa": -0.24933,
+          "n_juegos": 118
+        },
+        "cambuur": {
+          "nombre": "Cambuur",
+          "ataque": 0.34929,
+          "defensa": 0.21125,
+          "n_juegos": 16
+        },
+        "den haag": {
+          "nombre": "Den Haag",
+          "ataque": -0.1242,
+          "defensa": 0.16036,
+          "n_juegos": 15
+        },
+        "excelsior": {
+          "nombre": "Excelsior",
+          "ataque": -0.04693,
+          "defensa": 0.06502,
+          "n_juegos": 83
+        },
+        "feyenoord": {
+          "nombre": "Feyenoord",
+          "ataque": 0.46206,
+          "defensa": -0.19581,
+          "n_juegos": 118
+        },
+        "for sittard": {
+          "nombre": "For Sittard",
+          "ataque": -0.12124,
+          "defensa": -0.05651,
+          "n_juegos": 118
+        },
+        "go ahead eagles": {
+          "nombre": "Go Ahead Eagles",
+          "ataque": 0.08978,
+          "defensa": 0.0409,
+          "n_juegos": 118
+        },
+        "groningen": {
+          "nombre": "Groningen",
+          "ataque": 0.18047,
+          "defensa": 0.04101,
+          "n_juegos": 84
+        },
+        "heerenveen": {
+          "nombre": "Heerenveen",
+          "ataque": 0.16808,
+          "defensa": -0.13211,
+          "n_juegos": 118
+        },
+        "heracles": {
+          "nombre": "Heracles",
+          "ataque": -0.27867,
+          "defensa": 0.27775,
+          "n_juegos": 102
+        },
+        "nac breda": {
+          "nombre": "NAC Breda",
+          "ataque": -0.35674,
+          "defensa": -0.00233,
+          "n_juegos": 68
+        },
+        "nijmegen": {
+          "nombre": "Nijmegen",
+          "ataque": 0.23071,
+          "defensa": -0.12389,
+          "n_juegos": 118
+        },
+        "psv eindhoven": {
+          "nombre": "PSV Eindhoven",
+          "ataque": 0.75011,
+          "defensa": -0.33532,
+          "n_juegos": 118
+        },
+        "sparta rotterdam": {
+          "nombre": "Sparta Rotterdam",
+          "ataque": -0.08578,
+          "defensa": 0.10479,
+          "n_juegos": 117
+        },
+        "telstar": {
+          "nombre": "Telstar",
+          "ataque": -0.01889,
+          "defensa": 0.04165,
+          "n_juegos": 50
+        },
+        "twente": {
+          "nombre": "Twente",
+          "ataque": 0.28877,
+          "defensa": -0.3467,
+          "n_juegos": 117
+        },
+        "utrecht": {
+          "nombre": "Utrecht",
+          "ataque": 0.14513,
+          "defensa": 0.01536,
+          "n_juegos": 118
+        },
+        "vitesse": {
+          "nombre": "Vitesse",
+          "ataque": -0.43883,
+          "defensa": 0.26744,
+          "n_juegos": 34
+        },
+        "volendam": {
+          "nombre": "Volendam",
+          "ataque": -0.36475,
+          "defensa": 0.03999,
+          "n_juegos": 68
+        },
+        "waalwijk": {
+          "nombre": "Waalwijk",
+          "ataque": -0.12661,
+          "defensa": 0.17371,
+          "n_juegos": 68
+        },
+        "willem ii": {
+          "nombre": "Willem II",
+          "ataque": -0.46392,
+          "defensa": 0.24215,
+          "n_juegos": 50
+        },
+        "zwolle": {
+          "nombre": "Zwolle",
+          "ataque": -0.17822,
+          "defensa": 0.08217,
+          "n_juegos": 118
+        }
+      }
+    },
+    "usa.1": {
+      "mu": 0.2945,
+      "home_adv": 0.25328,
+      "rho": -0.01404,
+      "xi": 0.002,
+      "l2_reg": 0.08,
+      "n_partidos": 1841,
+      "n_equipos": 30,
+      "fecha_min": "2023-07-02",
+      "fecha_max": "2026-12-13",
+      "converged": true,
+      "equipos": {
+        "atlanta utd": {
+          "nombre": "Atlanta Utd",
+          "ataque": -0.18669,
+          "defensa": 0.087,
+          "n_juegos": 124
+        },
+        "austin": {
+          "nombre": "Austin FC",
+          "ataque": -0.24352,
+          "defensa": 0.10265,
+          "n_juegos": 119
+        },
+        "charlotte": {
+          "nombre": "Charlotte",
+          "ataque": 0.09789,
+          "defensa": -0.12371,
+          "n_juegos": 127
+        },
+        "chicago fire": {
+          "nombre": "Chicago Fire",
+          "ataque": 0.15003,
+          "defensa": 0.08785,
+          "n_juegos": 122
+        },
+        "cincinnati": {
+          "nombre": "FC Cincinnati",
+          "ataque": 0.13,
+          "defensa": 0.07733,
+          "n_juegos": 132
+        },
+        "colorado rapids": {
+          "nombre": "Colorado Rapids",
+          "ataque": -0.13931,
+          "defensa": 0.03615,
+          "n_juegos": 119
+        },
+        "columbus crew": {
+          "nombre": "Columbus Crew",
+          "ataque": 0.13239,
+          "defensa": -0.12129,
+          "n_juegos": 131
+        },
+        "dallas": {
+          "nombre": "FC Dallas",
+          "ataque": 0.07006,
+          "defensa": -0.00835,
+          "n_juegos": 125
+        },
+        "dc united": {
+          "nombre": "DC United",
+          "ataque": -0.31427,
+          "defensa": 0.16941,
+          "n_juegos": 116
+        },
+        "houston dynamo": {
+          "nombre": "Houston Dynamo",
+          "ataque": -0.19775,
+          "defensa": -0.13211,
+          "n_juegos": 127
+        },
+        "inter miami": {
+          "nombre": "Inter Miami",
+          "ataque": 0.40759,
+          "defensa": 0.06146,
+          "n_juegos": 129
+        },
+        "los angeles": {
+          "nombre": "Los Angeles FC",
+          "ataque": 0.08856,
+          "defensa": -0.22539,
+          "n_juegos": 133
+        },
+        "los angeles galaxy": {
+          "nombre": "Los Angeles Galaxy",
+          "ataque": 0.04784,
+          "defensa": 0.12659,
+          "n_juegos": 123
+        },
+        "minnesota united": {
+          "nombre": "Minnesota United",
+          "ataque": 0.07066,
+          "defensa": 0.02715,
+          "n_juegos": 125
+        },
+        "montreal": {
+          "nombre": "CF Montreal",
+          "ataque": -0.33305,
+          "defensa": 0.18362,
+          "n_juegos": 118
+        },
+        "nashville": {
+          "nombre": "Nashville SC",
+          "ataque": 0.07083,
+          "defensa": -0.40077,
+          "n_juegos": 123
+        },
+        "new england revolution": {
+          "nombre": "New England Revolution",
+          "ataque": -0.04469,
+          "defensa": -0.08328,
+          "n_juegos": 124
+        },
+        "new york city": {
+          "nombre": "New York City",
+          "ataque": -0.0893,
+          "defensa": -0.19868,
+          "n_juegos": 125
+        },
+        "new york red bulls": {
+          "nombre": "New York Red Bulls",
+          "ataque": -0.07904,
+          "defensa": 0.01966,
+          "n_juegos": 125
+        },
+        "orlando city": {
+          "nombre": "Orlando City",
+          "ataque": 0.16925,
+          "defensa": 0.18914,
+          "n_juegos": 127
+        },
+        "philadelphia union": {
+          "nombre": "Philadelphia Union",
+          "ataque": 0.15372,
+          "defensa": -0.13071,
+          "n_juegos": 126
+        },
+        "portland timbers": {
+          "nombre": "Portland Timbers",
+          "ataque": 0.05124,
+          "defensa": 0.11434,
+          "n_juegos": 123
+        },
+        "real salt lake": {
+          "nombre": "Real Salt Lake",
+          "ataque": -0.09891,
+          "defensa": -0.05359,
+          "n_juegos": 125
+        },
+        "san diego": {
+          "nombre": "San Diego FC",
+          "ataque": 0.09781,
+          "defensa": 0.05492,
+          "n_juegos": 73
+        },
+        "san jose earthquakes": {
+          "nombre": "San Jose Earthquakes",
+          "ataque": 0.06574,
+          "defensa": 0.1427,
+          "n_juegos": 121
+        },
+        "seattle sounders": {
+          "nombre": "Seattle Sounders",
+          "ataque": -0.08406,
+          "defensa": -0.15255,
+          "n_juegos": 128
+        },
+        "sporting kansas city": {
+          "nombre": "Sporting Kansas City",
+          "ataque": -0.15263,
+          "defensa": 0.34366,
+          "n_juegos": 119
+        },
+        "st louis city": {
+          "nombre": "St. Louis City",
+          "ataque": 0.05199,
+          "defensa": 0.01469,
+          "n_juegos": 124
+        },
+        "toronto": {
+          "nombre": "Toronto FC",
+          "ataque": -0.1301,
+          "defensa": 0.11532,
+          "n_juegos": 116
+        },
+        "vancouver whitecaps": {
+          "nombre": "Vancouver Whitecaps",
+          "ataque": 0.23772,
+          "defensa": -0.32322,
+          "n_juegos": 133
+        }
+      }
+    }
+  }
+}

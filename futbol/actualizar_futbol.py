@@ -20,8 +20,30 @@ logging.basicConfig(
 logger = logging.getLogger("futbol_pipeline_auto")
 
 
+def _asegurar_modelo_dixon_coles_fresco(max_dias: int = 3) -> None:
+    """Reentrena automáticamente el modelo Dixon-Coles MLE si falta o tiene > max_dias de antigüedad."""
+    import time
+    from futbol.entrenar_dixon_coles import RUTA_MODELO_DC, entrenar_todas_las_ligas
+    from futbol.descargar_historico import descargar_historico_8_ligas
+
+    necesita = not RUTA_MODELO_DC.exists()
+    if not necesita:
+        edad_dias = (time.time() - RUTA_MODELO_DC.stat().st_mtime) / 86400.0
+        necesita = edad_dias >= max_dias
+
+    if necesita:
+        try:
+            logger.info("⚽ [0/3] Actualizando histórico 8 ligas y reentrenando Dixon-Coles MLE...")
+            descargar_historico_8_ligas()
+            entrenar_todas_las_ligas()
+        except Exception as exc:
+            logger.warning(f"Aviso reentrenamiento Dixon-Coles (se usa artefacto previo si existe): {exc}")
+
+
 def ejecutar_pipeline_futbol():
     from futbol.predecir_jornada import liquidar_partidos_pendientes_futbol, predecir_futbol_mundial
+
+    _asegurar_modelo_dixon_coles_fresco(max_dias=3)
 
     logger.info("⚽ [1/2] Liquidando partidos de fútbol concluidos en las 8 ligas...")
     res_liq = liquidar_partidos_pendientes_futbol()
