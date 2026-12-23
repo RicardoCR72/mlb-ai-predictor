@@ -8,7 +8,7 @@
     "abbr_visita": "TOR",
     "fecha_cdmx": "2026-12-22",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -1.5,
     "spread_detalles": "WSH -1.5",
@@ -159,9 +159,11 @@
       }
     ],
     "timestamp": "2026-12-22T13:50:10.220756-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 75,
-    "marcador_visita": 76
+    "descripcion_estado": "Final",
+    "marcador_local": 109,
+    "marcador_visita": 102,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.855
   },
   {
     "id_evento": "401910170",
@@ -348,8 +350,8 @@
     "candidatos": [],
     "timestamp": "2026-12-22T13:50:10.225049-06:00",
     "descripcion_estado": "In Progress",
-    "marcador_local": 42,
-    "marcador_visita": 42
+    "marcador_local": 114,
+    "marcador_visita": 122
   },
   {
     "id_evento": "401910171",
@@ -364,30 +366,30 @@
     "provider": "Draft Kings",
     "linea_spread": 3.5,
     "spread_detalles": "DAL -3.5",
-    "linea_total": 221.5,
+    "linea_total": 222.5,
     "ml_local": "+129",
     "ml_visita": "-153",
     "ml_local_dec": 2.29,
     "ml_visita_dec": 1.654,
-    "margen_local_esperado": -1.53,
-    "prob_local_win": 0.4477,
-    "prob_visita_win": 0.5523,
-    "prob_local_win_cruda": 0.4435,
-    "prob_visita_win_cruda": 0.5565,
-    "prob_cover_home": 0.5462,
-    "prob_cover_away": 0.4538,
-    "total_proyectado": 220.4,
-    "prob_over": 0.4703,
-    "prob_under": 0.5297,
-    "edge_puntos_total": -1.1,
+    "margen_local_esperado": -1.56,
+    "prob_local_win": 0.4468,
+    "prob_visita_win": 0.5532,
+    "prob_local_win_cruda": 0.4426,
+    "prob_visita_win_cruda": 0.5574,
+    "prob_cover_home": 0.5456,
+    "prob_cover_away": 0.4544,
+    "total_proyectado": 221.1,
+    "prob_over": 0.4613,
+    "prob_under": 0.5387,
+    "edge_puntos_total": -1.4,
     "candado_lesion": false,
     "alertas_lesiones": [
       "🚨 Kyrie Irving (DAL) CONFIRMADO OUT (-3.8 pts)",
       "🚨 Stephen Curry (GSW) CONFIRMADO OUT (-5.5 pts)",
       "🚨 Jimmy Butler III (GSW) CONFIRMADO OUT (-3.8 pts)"
     ],
-    "ajuste_spread_lesiones": -3.56,
-    "ajuste_totales_lesiones": -11.41,
+    "ajuste_spread_lesiones": -3.7,
+    "ajuste_totales_lesiones": -11.3,
     "lesiones_visita": [
       {
         "jugador": "Tarik Biberovic",
@@ -402,36 +404,12 @@
         "es_estrella": false
       },
       {
-        "jugador": "Naji Marshall",
-        "posicion": "F",
-        "estado_raw": "Day-To-Day",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Shoulder",
-        "comentario": "Marshall (shoulder) is listed as questionable for Tuesday's game against the Warriors, Mike Curtis of The Dallas Morning News reports.",
-        "impacto_spread": 0.25,
-        "impacto_total": 0.2,
-        "tier": 4,
-        "es_estrella": false
-      },
-      {
         "jugador": "Jett Howard",
         "posicion": "G",
         "estado_raw": "Out",
         "estado": "OUT",
         "tipo_lesion": "Knee",
         "comentario": "Howard (knee) will remain on the inactive list for Tuesday's game against the Warriors.",
-        "impacto_spread": 0.25,
-        "impacto_total": 0.2,
-        "tier": 4,
-        "es_estrella": false
-      },
-      {
-        "jugador": "Sergio de Larrea",
-        "posicion": "F",
-        "estado_raw": "Out",
-        "estado": "PROBABLE",
-        "tipo_lesion": "Knee",
-        "comentario": "De Larrea (knee) is probable for Tuesday's game against the Warriors.",
         "impacto_spread": 0.25,
         "impacto_total": 0.2,
         "tier": 4,
@@ -476,6 +454,18 @@
     ],
     "lesiones_local": [
       {
+        "jugador": "De'Anthony Melton",
+        "posicion": "G",
+        "estado_raw": "Out",
+        "estado": "OUT",
+        "tipo_lesion": "Knee",
+        "comentario": "Melton (knee) has been ruled out for Tuesday's game against the Mavericks.",
+        "impacto_spread": 0.25,
+        "impacto_total": 0.2,
+        "tier": 4,
+        "es_estrella": false
+      },
+      {
         "jugador": "Al Horford",
         "posicion": "C",
         "estado_raw": "Out",
@@ -510,18 +500,6 @@
         "impacto_total": 6.0,
         "tier": 1,
         "es_estrella": true
-      },
-      {
-        "jugador": "De'Anthony Melton",
-        "posicion": "G",
-        "estado_raw": "Out",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Knee",
-        "comentario": "Melton (knee) is questionable for Tuesday's game against the Mavericks, Anthony Slater of ESPN.com reports.",
-        "impacto_spread": 0.25,
-        "impacto_total": 0.2,
-        "tier": 4,
-        "es_estrella": false
       },
       {
         "jugador": "Moses Moody",
@@ -562,14 +540,14 @@
     ],
     "pick_mercado": "Moneyline",
     "pick_seleccion": "Dallas Mavericks ML",
-    "pick_probabilidad": 0.5523,
-    "pick_edge": -0.0283,
-    "pick_ev": -0.0865,
+    "pick_probabilidad": 0.5532,
+    "pick_edge": -0.0274,
+    "pick_ev": -0.085,
     "pick_cuota": "-153",
     "pick_cuota_dec": 1.654,
-    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -1.5 pts)",
+    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -1.6 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-22T20:00:35.580508-06:00"
+    "timestamp": "2026-12-22T21:35:04.492114-06:00"
   }
 ]
