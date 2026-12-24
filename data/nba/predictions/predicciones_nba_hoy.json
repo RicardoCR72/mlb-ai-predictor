@@ -1797,7 +1797,7 @@
     "abbr_visita": "IND",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "20:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -2.5,
     "spread_detalles": "PHX -2.5",
@@ -1995,9 +1995,11 @@
       }
     ],
     "timestamp": "2026-12-23T13:29:49.093546-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 56,
-    "marcador_visita": 70
+    "descripcion_estado": "Final",
+    "marcador_local": 82,
+    "marcador_visita": 111,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0
   },
   {
     "id_evento": "401910184",
@@ -2008,7 +2010,7 @@
     "abbr_visita": "DEN",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "21:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -3.5,
     "spread_detalles": "LAL -3.5",
@@ -2083,9 +2085,11 @@
       }
     ],
     "timestamp": "2026-12-23T20:19:14.627103-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 35,
-    "marcador_visita": 35
+    "descripcion_estado": "Final",
+    "marcador_local": 110,
+    "marcador_visita": 132,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0
   },
   {
     "id_evento": "401910185",
@@ -2096,7 +2100,7 @@
     "abbr_visita": "DAL",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "21:00",
-    "estado": "STATUS_END_PERIOD",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 7.5,
     "spread_detalles": "DAL -7.5",
@@ -2257,9 +2261,11 @@
     "confianza": "NEUTRAL",
     "candidatos": [],
     "timestamp": "2026-12-23T20:19:14.632076-06:00",
-    "descripcion_estado": "End of Period",
-    "marcador_local": 21,
-    "marcador_visita": 31
+    "descripcion_estado": "Final",
+    "marcador_local": 111,
+    "marcador_visita": 117,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.37
   },
   {
     "id_evento": "401910186",
@@ -2270,7 +2276,7 @@
     "abbr_visita": "GSW",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "21:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 5.5,
     "spread_detalles": "GS -5.5",
@@ -2382,6 +2388,11 @@
         "detalle": "Prob Calibrada: 43.4% vs Book: 34.3% (Edge: +9.1%, EV: +21.5%)"
       }
     ],
-    "timestamp": "2026-12-23T21:39:13.838655-06:00"
+    "timestamp": "2026-12-23T21:39:13.838655-06:00",
+    "marcador_local": 114,
+    "marcador_visita": 109,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.952,
+    "descripcion_estado": "Final"
   }
 ]
