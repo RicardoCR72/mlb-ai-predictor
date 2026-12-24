@@ -8,7 +8,7 @@
     "abbr_visita": "DET",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "Draft Kings",
     "linea_spread": -2.5,
     "spread_detalles": "ATL -2.5",
@@ -169,7 +169,10 @@
         "detalle": "Prob Calibrada: 49.4% vs Book: 43.8% (Edge: +5.7%, EV: +8.2%)"
       }
     ],
-    "timestamp": "2026-12-23T13:29:49.047259-06:00"
+    "timestamp": "2026-12-23T13:29:49.047259-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 127,
+    "marcador_visita": 100
   },
   {
     "id_evento": "401910173",
@@ -180,7 +183,7 @@
     "abbr_visita": "CHA",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -3.5,
     "spread_detalles": "ORL -3.5",
@@ -328,7 +331,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +3.0 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-23T13:29:49.051586-06:00"
+    "timestamp": "2026-12-23T13:29:49.051586-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 101,
+    "marcador_visita": 109
   },
   {
     "id_evento": "401910174",
@@ -339,7 +345,7 @@
     "abbr_visita": "CLE",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 8.5,
     "spread_detalles": "CLE -8.5",
@@ -476,7 +482,10 @@
         "detalle": "Proyección Calibrada: 227.3 pts vs línea 224.5 (Edge: +4.9%, EV: +9.3%) (⚠️ Candado Lesión: Monitorear estatus previo al juego)"
       }
     ],
-    "timestamp": "2026-12-23T13:29:49.055820-06:00"
+    "timestamp": "2026-12-23T13:29:49.055820-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 109,
+    "marcador_visita": 115
   },
   {
     "id_evento": "401910175",
@@ -487,7 +496,7 @@
     "abbr_visita": "POR",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -10.5,
     "spread_detalles": "BOS -10.5",
@@ -612,7 +621,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +10.9 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-23T13:29:49.059975-06:00"
+    "timestamp": "2026-12-23T13:29:49.059975-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 66,
+    "marcador_visita": 66
   },
   {
     "id_evento": "401910176",
@@ -623,7 +635,7 @@
     "abbr_visita": "SAS",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 11.5,
     "spread_detalles": "SA -11.5",
@@ -736,7 +748,10 @@
         "detalle": "Proyección Calibrada: 217.7 pts vs línea 215.5 (Edge: +3.6%, EV: +6.8%)"
       }
     ],
-    "timestamp": "2026-12-23T13:29:49.064144-06:00"
+    "timestamp": "2026-12-23T13:29:49.064144-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 58,
+    "marcador_visita": 60
   },
   {
     "id_evento": "401910177",
@@ -747,7 +762,7 @@
     "abbr_visita": "CHI",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -9.5,
     "spread_detalles": "MIA -9.5",
@@ -832,7 +847,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +8.9 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-23T13:29:49.068286-06:00"
+    "timestamp": "2026-12-23T13:29:49.068286-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 83,
+    "marcador_visita": 94
   },
   {
     "id_evento": "401910178",
@@ -843,7 +861,7 @@
     "abbr_visita": "UTA",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -6.5,
     "spread_detalles": "NY -6.5",
@@ -992,7 +1010,10 @@
         "detalle": "Proyección Calibrada: 220.9 pts vs línea 223.5 (Edge: +4.7%, EV: +9.0%)"
       }
     ],
-    "timestamp": "2026-12-23T13:29:49.072703-06:00"
+    "timestamp": "2026-12-23T13:29:49.072703-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 85,
+    "marcador_visita": 101
   },
   {
     "id_evento": "401910179",
@@ -1003,7 +1024,7 @@
     "abbr_visita": "HOU",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 5.5,
     "spread_detalles": "HOU -5.5",
@@ -1128,7 +1149,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -4.0 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-23T13:29:49.076869-06:00"
+    "timestamp": "2026-12-23T13:29:49.076869-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 57,
+    "marcador_visita": 78
   },
   {
     "id_evento": "401910180",
@@ -1139,7 +1163,7 @@
     "abbr_visita": "TOR",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_HALFTIME",
     "provider": "DraftKings",
     "linea_spread": -6.5,
     "spread_detalles": "MEM -6.5",
@@ -1361,7 +1385,10 @@
         "detalle": "Proyección Calibrada: 219.7 pts vs línea 217.5 (Edge: +4.1%, EV: +7.9%)"
       }
     ],
-    "timestamp": "2026-12-23T13:29:49.081068-06:00"
+    "timestamp": "2026-12-23T13:29:49.081068-06:00",
+    "descripcion_estado": "Halftime",
+    "marcador_local": 75,
+    "marcador_visita": 52
   },
   {
     "id_evento": "401910181",
@@ -1372,7 +1399,7 @@
     "abbr_visita": "MIN",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_HALFTIME",
     "provider": "DraftKings",
     "linea_spread": 11.5,
     "spread_detalles": "MIN -11.5",
@@ -1545,7 +1572,10 @@
         "detalle": "Proyección Calibrada: 225.4 pts vs línea 227.5 (Edge: +4.1%, EV: +8.0%)"
       }
     ],
-    "timestamp": "2026-12-23T13:29:49.085259-06:00"
+    "timestamp": "2026-12-23T13:29:49.085259-06:00",
+    "descripcion_estado": "Halftime",
+    "marcador_local": 47,
+    "marcador_visita": 51
   },
   {
     "id_evento": "401910182",
@@ -1556,7 +1586,7 @@
     "abbr_visita": "OKC",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_HALFTIME",
     "provider": "DraftKings",
     "linea_spread": 2.5,
     "spread_detalles": "OKC -2.5",
@@ -1731,7 +1761,10 @@
         "detalle": "Prob Calibrada: 61.9% vs Book: 54.1% (Edge: +7.8%, EV: +9.8%)"
       }
     ],
-    "timestamp": "2026-12-23T13:29:49.089372-06:00"
+    "timestamp": "2026-12-23T13:29:49.089372-06:00",
+    "descripcion_estado": "Halftime",
+    "marcador_local": 53,
+    "marcador_visita": 60
   },
   {
     "id_evento": "401910183",
@@ -1742,7 +1775,7 @@
     "abbr_visita": "IND",
     "fecha_cdmx": "2026-12-23",
     "hora_cdmx": "20:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -2.5,
     "spread_detalles": "PHX -2.5",
@@ -1939,7 +1972,10 @@
         "detalle": "Prob Calibrada: 63.2% vs Book: 55.1% (Edge: +8.0%, EV: +10.0%)"
       }
     ],
-    "timestamp": "2026-12-23T13:29:49.093546-06:00"
+    "timestamp": "2026-12-23T13:29:49.093546-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 11,
+    "marcador_visita": 6
   },
   {
     "id_evento": "401910184",
@@ -1954,26 +1990,26 @@
     "provider": "DraftKings",
     "linea_spread": -3.5,
     "spread_detalles": "LAL -3.5",
-    "linea_total": 234.5,
-    "ml_local": "-166",
-    "ml_visita": "+139",
-    "ml_local_dec": 1.602,
-    "ml_visita_dec": 2.39,
-    "margen_local_esperado": 4.57,
-    "prob_local_win": 0.6515,
-    "prob_visita_win": 0.3485,
-    "prob_local_win_cruda": 0.6628,
-    "prob_visita_win_cruda": 0.3372,
-    "prob_cover_home": 0.5252,
-    "prob_cover_away": 0.4748,
-    "total_proyectado": 231.3,
-    "prob_over": 0.4152,
-    "prob_under": 0.5848,
-    "edge_puntos_total": -3.2,
+    "linea_total": 232.5,
+    "ml_local": "-148",
+    "ml_visita": "+125",
+    "ml_local_dec": 1.676,
+    "ml_visita_dec": 2.25,
+    "margen_local_esperado": 4.59,
+    "prob_local_win": 0.6521,
+    "prob_visita_win": 0.3479,
+    "prob_local_win_cruda": 0.6634,
+    "prob_visita_win_cruda": 0.3366,
+    "prob_cover_home": 0.5257,
+    "prob_cover_away": 0.4743,
+    "total_proyectado": 230.0,
+    "prob_over": 0.433,
+    "prob_under": 0.567,
+    "edge_puntos_total": -2.5,
     "candado_lesion": false,
     "alertas_lesiones": [],
-    "ajuste_spread_lesiones": 0.14,
-    "ajuste_totales_lesiones": -0.29,
+    "ajuste_spread_lesiones": 0.25,
+    "ajuste_totales_lesiones": -0.2,
     "lesiones_visita": [
       {
         "jugador": "Trevon Brazile",
@@ -1988,56 +2024,43 @@
         "es_estrella": false
       }
     ],
-    "lesiones_local": [
-      {
-        "jugador": "Adou Thiero",
-        "posicion": "F",
-        "estado_raw": "Day-To-Day",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Face",
-        "comentario": "Thiero (face) is questionable for Wednesday's game versus the Nuggets.",
-        "impacto_spread": 0.25,
-        "impacto_total": 0.2,
-        "tier": 4,
-        "es_estrella": false
-      }
-    ],
+    "lesiones_local": [],
     "pick_mercado": "Moneyline",
     "pick_seleccion": "Los Angeles Lakers ML",
-    "pick_probabilidad": 0.6515,
-    "pick_edge": 0.0528,
-    "pick_ev": 0.0437,
-    "pick_cuota": "-166",
-    "pick_cuota_dec": 1.602,
-    "pick_detalle": "Prob Calibrada: 65.1% vs Book: 59.9% (Edge: +5.3%, EV: +4.4%)",
-    "confianza": "MEDIA",
+    "pick_probabilidad": 0.6521,
+    "pick_edge": 0.079,
+    "pick_ev": 0.0929,
+    "pick_cuota": "-148",
+    "pick_cuota_dec": 1.676,
+    "pick_detalle": "Prob Calibrada: 65.2% vs Book: 57.3% (Edge: +7.9%, EV: +9.3%)",
+    "confianza": "ALTA",
     "candidatos": [
       {
         "mercado": "Moneyline",
         "seleccion": "Los Angeles Lakers ML",
-        "probabilidad": 0.6515,
-        "probabilidad_cruda": 0.6628,
-        "edge": 0.0528,
-        "ev": 0.0437,
-        "cuota": "-166",
-        "cuota_dec": 1.602,
-        "confianza": "MEDIA",
-        "detalle": "Prob Calibrada: 65.1% vs Book: 59.9% (Edge: +5.3%, EV: +4.4%)"
+        "probabilidad": 0.6521,
+        "probabilidad_cruda": 0.6634,
+        "edge": 0.079,
+        "ev": 0.0929,
+        "cuota": "-148",
+        "cuota_dec": 1.676,
+        "confianza": "ALTA",
+        "detalle": "Prob Calibrada: 65.2% vs Book: 57.3% (Edge: +7.9%, EV: +9.3%)"
       },
       {
         "mercado": "Totales (UNDER)",
-        "seleccion": "UNDER 234.5",
-        "probabilidad": 0.5816,
-        "probabilidad_cruda": 0.5848,
-        "edge": 0.0533,
-        "ev": 0.101,
-        "cuota": "-112",
-        "cuota_dec": 1.893,
+        "seleccion": "UNDER 232.5",
+        "probabilidad": 0.5645,
+        "probabilidad_cruda": 0.567,
+        "edge": 0.0522,
+        "ev": 0.1019,
+        "cuota": "-105",
+        "cuota_dec": 1.952,
         "confianza": "ALTA",
-        "detalle": "Proyección Calibrada: 231.3 pts vs línea 234.5 (Edge: +5.3%, EV: +10.1%)"
+        "detalle": "Proyección Calibrada: 230.0 pts vs línea 232.5 (Edge: +5.2%, EV: +10.2%)"
       }
     ],
-    "timestamp": "2026-12-23T13:29:49.097730-06:00"
+    "timestamp": "2026-12-23T20:19:14.627103-06:00"
   },
   {
     "id_evento": "401910185",
@@ -2053,36 +2076,47 @@
     "linea_spread": 7.5,
     "spread_detalles": "DAL -7.5",
     "linea_total": 227.5,
-    "ml_local": "+242",
-    "ml_visita": "-297",
-    "ml_local_dec": 3.42,
-    "ml_visita_dec": 1.337,
-    "margen_local_esperado": -7.6,
-    "prob_local_win": 0.2609,
-    "prob_visita_win": 0.7391,
-    "prob_local_win_cruda": 0.2452,
-    "prob_visita_win_cruda": 0.7548,
-    "prob_cover_home": 0.4977,
-    "prob_cover_away": 0.5023,
-    "total_proyectado": 227.1,
-    "prob_over": 0.4896,
-    "prob_under": 0.5104,
-    "edge_puntos_total": -0.4,
+    "ml_local": "+221",
+    "ml_visita": "-270",
+    "ml_local_dec": 3.21,
+    "ml_visita_dec": 1.37,
+    "margen_local_esperado": -7.25,
+    "prob_local_win": 0.2703,
+    "prob_visita_win": 0.7297,
+    "prob_local_win_cruda": 0.2549,
+    "prob_visita_win_cruda": 0.7451,
+    "prob_cover_home": 0.506,
+    "prob_cover_away": 0.494,
+    "total_proyectado": 227.4,
+    "prob_over": 0.496,
+    "prob_under": 0.504,
+    "edge_puntos_total": -0.1,
     "candado_lesion": false,
     "alertas_lesiones": [
-      "🚨 Kyrie Irving (DAL) CONFIRMADO OUT (-3.8 pts)",
-      "⚠️ Domantas Sabonis (SAC) EN DUDA (QUESTIONABLE)"
+      "🚨 Kyrie Irving (DAL) CONFIRMADO OUT (-3.8 pts)"
     ],
-    "ajuste_spread_lesiones": 2.29,
-    "ajuste_totales_lesiones": -7.24,
+    "ajuste_spread_lesiones": 4.28,
+    "ajuste_totales_lesiones": -5.58,
     "lesiones_visita": [
+      {
+        "jugador": "Tobi Lawal",
+        "posicion": "F",
+        "estado_raw": "Out",
+        "estado": "OUT",
+        "tipo_lesion": "Ankle",
+        "comentario": "Lawal (ankle) has been ruled out for Wednesday's game against the Kings.",
+        "impacto_spread": 0.25,
+        "impacto_total": 0.2,
+        "tier": 4,
+        "es_estrella": false
+      },
       {
         "jugador": "Tarik Biberovic",
         "posicion": "F",
         "estado_raw": "Out",
-        "estado": "OUT",
+        "estado": "QUESTIONABLE",
         "tipo_lesion": "Heel",
-        "comentario": "Biberovic (heel) is listed as out for Tuesday's game against the Warriors.",
+        "comentario": "Biberovic (heel) is listed as questionable for Wednesday's game against the Kings.",
         "impacto_spread": 0.25,
         "impacto_total": 0.2,
         "tier": 4,
@@ -2094,7 +2128,19 @@
         "estado_raw": "Out",
         "estado": "OUT",
         "tipo_lesion": "Knee",
-        "comentario": "Howard (knee) will remain on the inactive list for Tuesday's game against the Warriors.",
+        "comentario": "Howard (knee) has been ruled out for Wednesday's game against the Kings.",
+        "impacto_spread": 0.25,
+        "impacto_total": 0.2,
+        "tier": 4,
+        "es_estrella": false
+      },
+      {
+        "jugador": "Naji Marshall",
+        "posicion": "F",
+        "estado_raw": "Day-To-Day",
+        "estado": "QUESTIONABLE",
+        "tipo_lesion": "Shoulder",
+        "comentario": "Marshall (right shoulder stinger) is questionable for Wednesday's game against the Kings.",
         "impacto_spread": 0.25,
         "impacto_total": 0.2,
         "tier": 4,
@@ -2139,48 +2185,24 @@
     ],
     "lesiones_local": [
       {
-        "jugador": "Leaky Black",
-        "posicion": "F",
-        "estado_raw": "Day-To-Day",
-        "estado": "DOUBTFUL",
-        "tipo_lesion": "Ankle",
-        "comentario": "Black (ankle) is listed as doubtful for Wednesday's game against Dallas.",
-        "impacto_spread": 0.25,
-        "impacto_total": 0.2,
-        "tier": 4,
-        "es_estrella": false
-      },
-      {
-        "jugador": "Domantas Sabonis",
-        "posicion": "F",
-        "estado_raw": "Day-To-Day",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Thigh",
-        "comentario": "Sabonis (thigh) is listed as questionable for Wednesday's game against Dallas.",
-        "impacto_spread": 3.8,
-        "impacto_total": 4.0,
-        "tier": 2,
-        "es_estrella": true
-      },
-      {
         "jugador": "Keegan Murray",
         "posicion": "F",
         "estado_raw": "Out",
         "estado": "OUT",
         "tipo_lesion": "Ankle",
-        "comentario": "Murray (ankle) has been ruled out for Wednesday's game against the Mavericks.",
+        "comentario": "Murray will miss at least one more week as he continues to recover from a left ankle injury, Sean Cunningham of Fox 40 Sacramento reports.",
         "impacto_spread": 0.25,
         "impacto_total": 0.2,
         "tier": 4,
         "es_estrella": false
       },
       {
-        "jugador": "Daeqwon Plowden",
-        "posicion": "G",
-        "estado_raw": "Day-To-Day",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Shoulder",
-        "comentario": "Plowden is questionable to play Wednesday against the Mavs due to left shoulder soreness.",
+        "jugador": "Leaky Black",
+        "posicion": "F",
+        "estado_raw": "Out",
+        "estado": "OUT",
+        "tipo_lesion": "Ankle",
+        "comentario": "Black (ankle) is listed as out for Wednesday's game against Dallas.",
         "impacto_spread": 0.25,
         "impacto_total": 0.2,
         "tier": 4,
@@ -2201,15 +2223,15 @@
     ],
     "pick_mercado": "Moneyline",
     "pick_seleccion": "Dallas Mavericks ML",
-    "pick_probabilidad": 0.7391,
-    "pick_edge": 0.0202,
-    "pick_ev": -0.0118,
-    "pick_cuota": "-297",
-    "pick_cuota_dec": 1.337,
-    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -7.6 pts)",
+    "pick_probabilidad": 0.7297,
+    "pick_edge": 0.0288,
+    "pick_ev": -0.0003,
+    "pick_cuota": "-270",
+    "pick_cuota_dec": 1.37,
+    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -7.2 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-23T13:29:49.101870-06:00"
+    "timestamp": "2026-12-23T20:19:14.632076-06:00"
   },
   {
     "id_evento": "401910186",
@@ -2225,10 +2247,10 @@
     "linea_spread": 4.5,
     "spread_detalles": "GS -4.5",
     "linea_total": 229.5,
-    "ml_local": "+146",
-    "ml_visita": "-174",
-    "ml_local_dec": 2.46,
-    "ml_visita_dec": 1.575,
+    "ml_local": "+151",
+    "ml_visita": "-180",
+    "ml_local_dec": 2.51,
+    "ml_visita_dec": 1.556,
     "margen_local_esperado": -1.2,
     "prob_local_win": 0.4591,
     "prob_visita_win": 0.5409,
@@ -2240,37 +2262,25 @@
     "prob_over": 0.4551,
     "prob_under": 0.5449,
     "edge_puntos_total": -1.7,
-    "candado_lesion": false,
+    "candado_lesion": true,
     "alertas_lesiones": [
-      "🚨 Stephen Curry (GSW) CONFIRMADO OUT (-5.5 pts)",
+      "⚠️ Stephen Curry (GSW) EN DUDA (QUESTIONABLE)",
       "🚨 Jimmy Butler III (GSW) CONFIRMADO OUT (-3.8 pts)"
     ],
     "ajuste_spread_lesiones": 8.5,
     "ajuste_totales_lesiones": -6.5,
     "lesiones_visita": [
       {
-        "jugador": "Al Horford",
+        "jugador": "Charles Bassey",
         "posicion": "C",
         "estado_raw": "Day-To-Day",
-        "estado": "OUT",
-        "tipo_lesion": "Back",
-        "comentario": "Horford (back) is out for Tuesday's game against the Mavericks.",
+        "estado": "PROBABLE",
+        "tipo_lesion": "Illness",
+        "comentario": "Bassey (illness) is probable for Wednesday's game against the Clippers.",
         "impacto_spread": 0.25,
         "impacto_total": 0.2,
         "tier": 4,
         "es_estrella": false
-      },
-      {
-        "jugador": "Stephen Curry",
-        "posicion": "G",
-        "estado_raw": "Day-To-Day",
-        "estado": "OUT",
-        "tipo_lesion": "Elbow",
-        "comentario": "Curry (elbow) is out for Tuesday's game against the Mavericks, per Brett Siegel of ClutchPoints.com.",
-        "impacto_spread": 5.5,
-        "impacto_total": 6.0,
-        "tier": 1,
-        "es_estrella": true
       },
       {
         "jugador": "De'Anthony Melton",
@@ -2278,7 +2288,7 @@
         "estado_raw": "Out",
         "estado": "OUT",
         "tipo_lesion": "Knee",
-        "comentario": "Melton (knee) has been ruled out for Tuesday's game against the Mavericks.",
+        "comentario": "Melton (left knee injury management) is out for Wednesday's game against the Clippers.",
         "impacto_spread": 0.25,
         "impacto_total": 0.2,
         "tier": 4,
@@ -2288,13 +2298,25 @@
         "jugador": "Draymond Green",
         "posicion": "F",
         "estado_raw": "Out",
-        "estado": "OUT",
+        "estado": "QUESTIONABLE",
         "tipo_lesion": "Abdomen",
-        "comentario": "Green (left abdominal injury management) is out for Tuesday's game against the Mavericks.",
+        "comentario": "Green (left abdominal injury management) is questionable for Wednesday's game against the Clippers",
         "impacto_spread": 2.6,
         "impacto_total": 0.0,
         "tier": 3,
         "es_estrella": false
+      },
+      {
+        "jugador": "Stephen Curry",
+        "posicion": "G",
+        "estado_raw": "Day-To-Day",
+        "estado": "QUESTIONABLE",
+        "tipo_lesion": "Elbow",
+        "comentario": "Curry (right elbow injury management) is questionable for Wednesday's game against the Clippers.",
+        "impacto_spread": 5.5,
+        "impacto_total": 6.0,
+        "tier": 1,
+        "es_estrella": true
       },
       {
         "jugador": "Moses Moody",
@@ -2337,11 +2359,11 @@
     "pick_mercado": "Spread",
     "pick_seleccion": "Los Angeles Clippers +4.5",
     "pick_probabilidad": 0.5758,
-    "pick_edge": 0.0475,
-    "pick_ev": 0.09,
-    "pick_cuota": "-112",
-    "pick_cuota_dec": 1.893,
-    "pick_detalle": "Margen Proyectado: -1.2 pts (Spread: +4.5)",
+    "pick_edge": 0.0611,
+    "pick_ev": 0.1188,
+    "pick_cuota": "-106",
+    "pick_cuota_dec": 1.943,
+    "pick_detalle": "Margen Proyectado: -1.2 pts (Spread: +4.5) (⚠️ Candado Lesión: Monitorear estatus previo al juego)",
     "confianza": "MEDIA",
     "candidatos": [
       {
@@ -2349,26 +2371,26 @@
         "seleccion": "Los Angeles Clippers +4.5",
         "probabilidad": 0.5758,
         "probabilidad_cruda": 0.5788,
-        "edge": 0.0475,
-        "ev": 0.09,
-        "cuota": "-112",
-        "cuota_dec": 1.893,
+        "edge": 0.0611,
+        "ev": 0.1188,
+        "cuota": "-106",
+        "cuota_dec": 1.943,
         "confianza": "MEDIA",
-        "detalle": "Margen Proyectado: -1.2 pts (Spread: +4.5)"
+        "detalle": "Margen Proyectado: -1.2 pts (Spread: +4.5) (⚠️ Candado Lesión: Monitorear estatus previo al juego)"
       },
       {
         "mercado": "Moneyline",
         "seleccion": "Los Angeles Clippers ML",
         "probabilidad": 0.4591,
         "probabilidad_cruda": 0.4558,
-        "edge": 0.0688,
-        "ev": 0.1294,
-        "cuota": "+146",
-        "cuota_dec": 2.46,
+        "edge": 0.0764,
+        "ev": 0.1523,
+        "cuota": "+151",
+        "cuota_dec": 2.51,
         "confianza": "MEDIA",
-        "detalle": "Prob Calibrada: 45.9% vs Book: 39.0% (Edge: +6.9%, EV: +12.9%)"
+        "detalle": "Prob Calibrada: 45.9% vs Book: 38.3% (Edge: +7.6%, EV: +15.2%)"
       }
     ],
-    "timestamp": "2026-12-23T13:29:49.106034-06:00"
+    "timestamp": "2026-12-23T20:19:14.636940-06:00"
   }
 ]
