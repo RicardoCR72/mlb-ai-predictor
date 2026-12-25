@@ -9,7 +9,7 @@
     "fecha_cdmx": "2026-12-25",
     "hora_cdmx": "11:00",
     "estado": "STATUS_SCHEDULED",
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "linea_spread": 5.5,
     "spread_detalles": "SA -5.5",
     "linea_total": 213.5,
@@ -169,7 +169,7 @@
         "detalle": "Prob Calibrada: 44.7% vs Book: 34.3% (Edge: +10.4%, EV: +25.1%)"
       }
     ],
-    "timestamp": "2026-12-24T20:16:00.273057-06:00"
+    "timestamp": "2026-12-24T21:20:28.122158-06:00"
   },
   {
     "id_evento": "401909098",
@@ -242,7 +242,7 @@
         "detalle": "Prob Calibrada: 74.5% vs Book: 66.9% (Edge: +7.6%, EV: +7.0%)"
       }
     ],
-    "timestamp": "2026-12-24T20:16:00.277988-06:00"
+    "timestamp": "2026-12-24T21:20:28.126685-06:00"
   },
   {
     "id_evento": "401909099",
@@ -257,7 +257,7 @@
     "provider": "DraftKings",
     "linea_spread": 1.5,
     "spread_detalles": "PHI -1.5",
-    "linea_total": 220.5,
+    "linea_total": 219.5,
     "ml_local": "-104",
     "ml_visita": "-114",
     "ml_local_dec": 1.962,
@@ -269,10 +269,10 @@
     "prob_visita_win_cruda": 0.4131,
     "prob_cover_home": 0.5879,
     "prob_cover_away": 0.4121,
-    "total_proyectado": 220.6,
-    "prob_over": 0.5038,
-    "prob_under": 0.4962,
-    "edge_puntos_total": 0.1,
+    "total_proyectado": 220.0,
+    "prob_over": 0.5134,
+    "prob_under": 0.4866,
+    "edge_puntos_total": 0.5,
     "candado_lesion": false,
     "alertas_lesiones": [
       "🚨 Joel Embiid (PHI) CONFIRMADO OUT (-5.5 pts)",
@@ -379,7 +379,7 @@
         "detalle": "Margen Proyectado: +2.4 pts (Spread: +1.5)"
       }
     ],
-    "timestamp": "2026-12-24T20:16:00.282778-06:00"
+    "timestamp": "2026-12-24T21:20:28.131034-06:00"
   },
   {
     "id_evento": "401909100",
@@ -576,7 +576,7 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +5.2 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-24T20:16:00.287493-06:00"
+    "timestamp": "2026-12-24T21:20:28.135162-06:00"
   },
   {
     "id_evento": "401909101",
@@ -736,6 +736,6 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -3.0 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-24T20:16:00.292243-06:00"
+    "timestamp": "2026-12-24T21:20:28.139286-06:00"
   }
 ]
