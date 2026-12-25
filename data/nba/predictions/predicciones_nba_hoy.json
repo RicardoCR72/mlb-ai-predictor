@@ -13,10 +13,10 @@
     "linea_spread": 5.5,
     "spread_detalles": "SA -5.5",
     "linea_total": 213.5,
-    "ml_local": "+180",
-    "ml_visita": "-216",
-    "ml_local_dec": 2.8,
-    "ml_visita_dec": 1.463,
+    "ml_local": "+170",
+    "ml_visita": "-204",
+    "ml_local_dec": 2.7,
+    "ml_visita_dec": 1.49,
     "margen_local_esperado": -1.56,
     "prob_local_win": 0.4467,
     "prob_visita_win": 0.5533,
@@ -137,23 +137,23 @@
     "pick_mercado": "Spread",
     "pick_seleccion": "New York Knicks +5.5",
     "pick_probabilidad": 0.5892,
-    "pick_edge": 0.0587,
-    "pick_ev": 0.1106,
-    "pick_cuota": "-113",
-    "pick_cuota_dec": 1.885,
+    "pick_edge": 0.0478,
+    "pick_ev": 0.0883,
+    "pick_cuota": "-118",
+    "pick_cuota_dec": 1.847,
     "pick_detalle": "Margen Proyectado: -1.6 pts (Spread: +5.5)",
-    "confianza": "ALTA",
+    "confianza": "MEDIA",
     "candidatos": [
       {
         "mercado": "Spread",
         "seleccion": "New York Knicks +5.5",
         "probabilidad": 0.5892,
         "probabilidad_cruda": 0.5927,
-        "edge": 0.0587,
-        "ev": 0.1106,
-        "cuota": "-113",
-        "cuota_dec": 1.885,
-        "confianza": "ALTA",
+        "edge": 0.0478,
+        "ev": 0.0883,
+        "cuota": "-118",
+        "cuota_dec": 1.847,
+        "confianza": "MEDIA",
         "detalle": "Margen Proyectado: -1.6 pts (Spread: +5.5)"
       },
       {
@@ -161,15 +161,15 @@
         "seleccion": "New York Knicks ML",
         "probabilidad": 0.4467,
         "probabilidad_cruda": 0.4425,
-        "edge": 0.1035,
-        "ev": 0.2508,
-        "cuota": "+180",
-        "cuota_dec": 2.8,
+        "edge": 0.0911,
+        "ev": 0.2061,
+        "cuota": "+170",
+        "cuota_dec": 2.7,
         "confianza": "MEDIA",
-        "detalle": "Prob Calibrada: 44.7% vs Book: 34.3% (Edge: +10.4%, EV: +25.1%)"
+        "detalle": "Prob Calibrada: 44.7% vs Book: 35.6% (Edge: +9.1%, EV: +20.6%)"
       }
     ],
-    "timestamp": "2026-12-24T21:20:28.122158-06:00"
+    "timestamp": "2026-12-25T06:28:25.049001-06:00"
   },
   {
     "id_evento": "401909098",
@@ -185,10 +185,10 @@
     "linea_spread": -6.5,
     "spread_detalles": "BOS -6.5",
     "linea_total": 226.5,
-    "ml_local": "-229",
-    "ml_visita": "+190",
-    "ml_local_dec": 1.437,
-    "ml_visita_dec": 2.9,
+    "ml_local": "-230",
+    "ml_visita": "+191",
+    "ml_local_dec": 1.435,
+    "ml_visita_dec": 2.91,
     "margen_local_esperado": 7.81,
     "prob_local_win": 0.7448,
     "prob_visita_win": 0.2552,
@@ -222,11 +222,11 @@
     "pick_mercado": "Moneyline",
     "pick_seleccion": "Boston Celtics ML",
     "pick_probabilidad": 0.7448,
-    "pick_edge": 0.0761,
-    "pick_ev": 0.0703,
-    "pick_cuota": "-229",
-    "pick_cuota_dec": 1.437,
-    "pick_detalle": "Prob Calibrada: 74.5% vs Book: 66.9% (Edge: +7.6%, EV: +7.0%)",
+    "pick_edge": 0.075,
+    "pick_ev": 0.0688,
+    "pick_cuota": "-230",
+    "pick_cuota_dec": 1.435,
+    "pick_detalle": "Prob Calibrada: 74.5% vs Book: 67.0% (Edge: +7.5%, EV: +6.9%)",
     "confianza": "ALTA",
     "candidatos": [
       {
@@ -234,15 +234,15 @@
         "seleccion": "Boston Celtics ML",
         "probabilidad": 0.7448,
         "probabilidad_cruda": 0.7607,
-        "edge": 0.0761,
-        "ev": 0.0703,
-        "cuota": "-229",
-        "cuota_dec": 1.437,
+        "edge": 0.075,
+        "ev": 0.0688,
+        "cuota": "-230",
+        "cuota_dec": 1.435,
         "confianza": "ALTA",
-        "detalle": "Prob Calibrada: 74.5% vs Book: 66.9% (Edge: +7.6%, EV: +7.0%)"
+        "detalle": "Prob Calibrada: 74.5% vs Book: 67.0% (Edge: +7.5%, EV: +6.9%)"
       }
     ],
-    "timestamp": "2026-12-24T21:20:28.126685-06:00"
+    "timestamp": "2026-12-25T06:28:25.052690-06:00"
   },
   {
     "id_evento": "401909099",
@@ -371,15 +371,15 @@
         "seleccion": "Los Angeles Lakers +1.5",
         "probabilidad": 0.5879,
         "probabilidad_cruda": 0.5913,
-        "edge": 0.0574,
-        "ev": 0.1082,
-        "cuota": "-113",
-        "cuota_dec": 1.885,
+        "edge": 0.0551,
+        "ev": 0.1035,
+        "cuota": "-114",
+        "cuota_dec": 1.877,
         "confianza": "ALTA",
         "detalle": "Margen Proyectado: +2.4 pts (Spread: +1.5)"
       }
     ],
-    "timestamp": "2026-12-24T21:20:28.131034-06:00"
+    "timestamp": "2026-12-25T06:28:25.056211-06:00"
   },
   {
     "id_evento": "401909100",
@@ -395,10 +395,10 @@
     "linea_spread": -5.5,
     "spread_detalles": "MIN -5.5",
     "linea_total": 223.5,
-    "ml_local": "-213",
-    "ml_visita": "+177",
-    "ml_local_dec": 1.469,
-    "ml_visita_dec": 2.77,
+    "ml_local": "-204",
+    "ml_visita": "+170",
+    "ml_local_dec": 1.49,
+    "ml_visita_dec": 2.7,
     "margen_local_esperado": 5.15,
     "prob_local_win": 0.6695,
     "prob_visita_win": 0.3305,
@@ -569,14 +569,14 @@
     "pick_mercado": "Moneyline",
     "pick_seleccion": "Minnesota Timberwolves ML",
     "pick_probabilidad": 0.6695,
-    "pick_edge": 0.016,
-    "pick_ev": -0.0165,
-    "pick_cuota": "-213",
-    "pick_cuota_dec": 1.469,
+    "pick_edge": 0.0251,
+    "pick_ev": -0.0024,
+    "pick_cuota": "-204",
+    "pick_cuota_dec": 1.49,
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +5.2 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-24T21:20:28.135162-06:00"
+    "timestamp": "2026-12-25T06:28:25.059573-06:00"
   },
   {
     "id_evento": "401909101",
@@ -591,7 +591,7 @@
     "provider": "DraftKings",
     "linea_spread": 4.5,
     "spread_detalles": "DEN -4.5",
-    "linea_total": 233.5,
+    "linea_total": 234.5,
     "ml_local": "+160",
     "ml_visita": "-191",
     "ml_local_dec": 2.6,
@@ -603,10 +603,10 @@
     "prob_visita_win_cruda": 0.6101,
     "prob_cover_home": 0.5348,
     "prob_cover_away": 0.4652,
-    "total_proyectado": 228.3,
-    "prob_over": 0.3712,
-    "prob_under": 0.6288,
-    "edge_puntos_total": -5.2,
+    "total_proyectado": 229.0,
+    "prob_over": 0.3643,
+    "prob_under": 0.6357,
+    "edge_puntos_total": -5.5,
     "candado_lesion": true,
     "alertas_lesiones": [
       "⚠️ Stephen Curry (GSW) EN DUDA (QUESTIONABLE)",
@@ -736,6 +736,6 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -3.0 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-24T21:20:28.139286-06:00"
+    "timestamp": "2026-12-25T06:28:25.062931-06:00"
   }
 ]
