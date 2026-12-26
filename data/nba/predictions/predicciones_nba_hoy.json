@@ -8,7 +8,7 @@
     "abbr_visita": "SAS",
     "fecha_cdmx": "2026-12-25",
     "hora_cdmx": "11:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 5.5,
     "spread_detalles": "SA -5.5",
@@ -170,9 +170,11 @@
       }
     ],
     "timestamp": "2026-12-25T06:28:25.049001-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 63,
-    "marcador_visita": 70
+    "descripcion_estado": "Final",
+    "marcador_local": 91,
+    "marcador_visita": 93,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.847
   },
   {
     "id_evento": "401909098",
@@ -183,7 +185,7 @@
     "abbr_visita": "MIA",
     "fecha_cdmx": "2026-12-25",
     "hora_cdmx": "13:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -6.5,
     "spread_detalles": "BOS -6.5",
@@ -245,7 +247,12 @@
         "detalle": "Prob Calibrada: 74.5% vs Book: 67.0% (Edge: +7.5%, EV: +6.9%)"
       }
     ],
-    "timestamp": "2026-12-25T13:14:30.211146-06:00"
+    "timestamp": "2026-12-25T13:14:30.211146-06:00",
+    "marcador_local": 131,
+    "marcador_visita": 85,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.435,
+    "descripcion_estado": "Final"
   },
   {
     "id_evento": "401909099",
@@ -256,7 +263,7 @@
     "abbr_visita": "PHI",
     "fecha_cdmx": "2026-12-25",
     "hora_cdmx": "16:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -1.5,
     "spread_detalles": "LAL -1.5",
@@ -382,7 +389,12 @@
         "detalle": "Margen Proyectado: +3.9 pts (Spread: -1.5)"
       }
     ],
-    "timestamp": "2026-12-25T13:14:30.216064-06:00"
+    "timestamp": "2026-12-25T13:14:30.216064-06:00",
+    "marcador_local": 104,
+    "marcador_visita": 126,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0,
+    "descripcion_estado": "Final"
   },
   {
     "id_evento": "401909100",
@@ -393,7 +405,7 @@
     "abbr_visita": "OKC",
     "fecha_cdmx": "2026-12-25",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -4.5,
     "spread_detalles": "MIN -4.5",
@@ -579,7 +591,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +4.7 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-25T13:14:30.220918-06:00"
+    "timestamp": "2026-12-25T13:14:30.220918-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 54,
+    "marcador_visita": 48
   },
   {
     "id_evento": "401909101",
@@ -591,33 +606,45 @@
     "fecha_cdmx": "2026-12-25",
     "hora_cdmx": "21:30",
     "estado": "STATUS_SCHEDULED",
-    "provider": "DraftKings",
-    "linea_spread": 4.5,
-    "spread_detalles": "DEN -4.5",
-    "linea_total": 235.5,
-    "ml_local": "+155",
-    "ml_visita": "-185",
-    "ml_local_dec": 2.55,
-    "ml_visita_dec": 1.541,
-    "margen_local_esperado": -3.03,
-    "prob_local_win": 0.3978,
-    "prob_visita_win": 0.6022,
-    "prob_local_win_cruda": 0.3899,
-    "prob_visita_win_cruda": 0.6101,
-    "prob_cover_home": 0.5348,
-    "prob_cover_away": 0.4652,
-    "total_proyectado": 229.6,
-    "prob_over": 0.3578,
-    "prob_under": 0.6422,
-    "edge_puntos_total": -5.9,
+    "provider": "Draft Kings",
+    "linea_spread": 3.5,
+    "spread_detalles": "DEN -3.5",
+    "linea_total": 237.5,
+    "ml_local": "+138",
+    "ml_visita": "-164",
+    "ml_local_dec": 2.38,
+    "ml_visita_dec": 1.61,
+    "margen_local_esperado": -2.48,
+    "prob_local_win": 0.4158,
+    "prob_visita_win": 0.5842,
+    "prob_local_win_cruda": 0.4092,
+    "prob_visita_win_cruda": 0.5908,
+    "prob_cover_home": 0.5241,
+    "prob_cover_away": 0.4759,
+    "total_proyectado": 230.9,
+    "prob_over": 0.3451,
+    "prob_under": 0.6549,
+    "edge_puntos_total": -6.6,
     "candado_lesion": true,
     "alertas_lesiones": [
       "⚠️ Stephen Curry (GSW) EN DUDA (QUESTIONABLE)",
       "🚨 Jimmy Butler III (GSW) CONFIRMADO OUT (-3.8 pts)"
     ],
-    "ajuste_spread_lesiones": -5.4,
-    "ajuste_totales_lesiones": -9.5,
+    "ajuste_spread_lesiones": -5.15,
+    "ajuste_totales_lesiones": -9.7,
     "lesiones_visita": [
+      {
+        "jugador": "Rui Hachimura",
+        "posicion": "F",
+        "estado_raw": "Out",
+        "estado": "OUT",
+        "tipo_lesion": "Illness",
+        "comentario": "Hachimura (illness) has been ruled out for Friday's game against the Warriors.",
+        "impacto_spread": 0.25,
+        "impacto_total": 0.2,
+        "tier": 4,
+        "es_estrella": false
+      },
       {
         "jugador": "Spencer Jones",
         "posicion": "F",
@@ -731,14 +758,14 @@
     ],
     "pick_mercado": "Moneyline",
     "pick_seleccion": "Denver Nuggets ML",
-    "pick_probabilidad": 0.6022,
-    "pick_edge": -0.0211,
-    "pick_ev": -0.072,
-    "pick_cuota": "-185",
-    "pick_cuota_dec": 1.541,
-    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -3.0 pts)",
+    "pick_probabilidad": 0.5842,
+    "pick_edge": -0.0123,
+    "pick_ev": -0.0594,
+    "pick_cuota": "-164",
+    "pick_cuota_dec": 1.61,
+    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -2.5 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-25T13:14:30.225544-06:00"
+    "timestamp": "2026-12-25T20:06:13.438607-06:00"
   }
 ]
