@@ -696,7 +696,7 @@ id,id_juego,fecha,hora_cdmx,equipo_local,equipo_visitante,mercado,seleccion,line
 ,401910192_ml,2026-12-26,19:00,Chicago Bulls,Detroit Pistons,Moneyline,Detroit Pistons ML,0.0,1.625,0.653,0.062,ALTA,,,PENDIENTE,,2026-12-26 11:49:54.682614,,,,
 ,401910193_ml,2026-12-26,19:00,Dallas Mavericks,Phoenix Suns,Moneyline,Phoenix Suns ML,0.0,2.31,0.459,0.043,MEDIA,,,PENDIENTE,,2026-12-26 11:49:54.682614,,,,
 ,401910190_ml,2026-12-26,17:00,Brooklyn Nets,New Orleans Pelicans,Moneyline,New Orleans Pelicans ML,0.0,2.14,0.493,0.045,MEDIA,,,PENDIENTE,,2026-12-26 17:56:37.548743,,,,
-,401910194_tot,2026-12-26,21:30,Los Angeles Clippers,Memphis Grizzlies,Totales (OVER),OVER 221.5,221.5,1.917,0.614,0.092,ALTA,,,PENDIENTE,,2026-12-26 17:56:37.548743,,,,
+,401910194_tot,2026-12-26,21:30,Los Angeles Clippers,Memphis Grizzlies,Totales (OVER),OVER 221.5,221.5,1.917,0.614,0.092,ALTA,,,PENDIENTE,,2026-12-26 17:56:37.548743,222.5,1.9434,,1.0
 ,401910189_ml,2026-12-26,16:00,Utah Jazz,Indiana Pacers,Moneyline,Utah Jazz ML,0.0,2.29,0.478,0.059,MEDIA,114.0,118.0,PERDIDA,-1.0,2026-12-27 01:17:22.479073,,,,
 ,401910189_tot,2026-12-26,16:00,Utah Jazz,Indiana Pacers,Totales (UNDER),UNDER 232.5,232.5,1.926,0.585,0.065,ALTA,114.0,118.0,GANADA,0.926,2026-12-27 01:17:22.479073,,,,
 16901.0,401909305_ml,2026-11-20,18:00,Atlanta Hawks,Charlotte Hornets,Moneyline,Atlanta Hawks ML,0.0,1.435,0.743,0.046,MEDIA,107.0,111.0,PERDIDA,-1.0,2026-12-27 01:17:22.479073,,,,
