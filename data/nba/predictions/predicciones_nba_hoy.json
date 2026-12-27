@@ -537,7 +537,7 @@
     "abbr_visita": "NOP",
     "fecha_cdmx": "2026-12-26",
     "hora_cdmx": "17:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -2.5,
     "spread_detalles": "BKN -2.5",
@@ -625,9 +625,11 @@
       }
     ],
     "timestamp": "2026-12-26T11:56:37.516474-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 101,
-    "marcador_visita": 100
+    "descripcion_estado": "Final",
+    "marcador_local": 113,
+    "marcador_visita": 110,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0
   },
   {
     "id_evento": "401910191",
@@ -638,7 +640,7 @@
     "abbr_visita": "TOR",
     "fecha_cdmx": "2026-12-26",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_HALFTIME",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -3.5,
     "spread_detalles": "ORL -3.5",
@@ -825,9 +827,11 @@
     "confianza": "NEUTRAL",
     "candidatos": [],
     "timestamp": "2026-12-26T11:56:37.521510-06:00",
-    "descripcion_estado": "Halftime",
-    "marcador_local": 43,
-    "marcador_visita": 53
+    "descripcion_estado": "Final",
+    "marcador_local": 94,
+    "marcador_visita": 84,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.621
   },
   {
     "id_evento": "401910192",
@@ -964,8 +968,8 @@
     "candidatos": [],
     "timestamp": "2026-12-26T11:56:37.527110-06:00",
     "descripcion_estado": "In Progress",
-    "marcador_local": 10,
-    "marcador_visita": 8
+    "marcador_local": 74,
+    "marcador_visita": 83
   },
   {
     "id_evento": "401910193",
@@ -1150,8 +1154,8 @@
     "candidatos": [],
     "timestamp": "2026-12-26T11:56:37.532325-06:00",
     "descripcion_estado": "In Progress",
-    "marcador_local": 8,
-    "marcador_visita": 4
+    "marcador_local": 75,
+    "marcador_visita": 79
   },
   {
     "id_evento": "401910194",
@@ -1264,11 +1268,11 @@
     "pick_mercado": "Totales (OVER)",
     "pick_seleccion": "OVER 222.5",
     "pick_probabilidad": 0.6063,
-    "pick_edge": 0.094,
-    "pick_ev": 0.1835,
-    "pick_cuota": "-105",
-    "pick_cuota_dec": 1.952,
-    "pick_detalle": "Proyección Calibrada: 226.8 pts vs línea 222.5 (Edge: +9.4%, EV: +18.3%)",
+    "pick_edge": 0.0916,
+    "pick_ev": 0.178,
+    "pick_cuota": "-106",
+    "pick_cuota_dec": 1.943,
+    "pick_detalle": "Proyección Calibrada: 226.8 pts vs línea 222.5 (Edge: +9.2%, EV: +17.8%)",
     "confianza": "ALTA",
     "candidatos": [
       {
@@ -1276,14 +1280,14 @@
         "seleccion": "OVER 222.5",
         "probabilidad": 0.6063,
         "probabilidad_cruda": 0.6104,
-        "edge": 0.094,
-        "ev": 0.1835,
-        "cuota": "-105",
-        "cuota_dec": 1.952,
+        "edge": 0.0916,
+        "ev": 0.178,
+        "cuota": "-106",
+        "cuota_dec": 1.943,
         "confianza": "ALTA",
-        "detalle": "Proyección Calibrada: 226.8 pts vs línea 222.5 (Edge: +9.4%, EV: +18.3%)"
+        "detalle": "Proyección Calibrada: 226.8 pts vs línea 222.5 (Edge: +9.2%, EV: +17.8%)"
       }
     ],
-    "timestamp": "2026-12-26T19:17:36.872158-06:00"
+    "timestamp": "2026-12-26T20:46:27.698384-06:00"
   }
 ]
