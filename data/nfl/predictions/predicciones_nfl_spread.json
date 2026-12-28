@@ -11,10 +11,10 @@
     "rol": "Neutral",
     "linea_pick": 0.0,
     "prob_seleccion": 0.5306,
-    "edge_vs_bep": -0.21,
+    "edge_vs_bep": -1.07,
     "ev_esperado_pct": 0.0,
-    "cuota_pick": "-114",
-    "cuota_pick_dec": 1.8772,
+    "cuota_pick": "-118",
+    "cuota_pick_dec": 1.8475,
     "game_id": "401873155",
     "fecha": "2026-12-28",
     "estado": "STATUS_SCHEDULED"
