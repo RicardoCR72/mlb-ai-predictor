@@ -24,10 +24,10 @@
     "under_momio": "-130",
     "over_momio_dec": 2.05,
     "under_momio_dec": 1.769,
-    "moneyline_local": "+330",
+    "moneyline_local": "+340",
     "moneyline_empate": "+255",
     "moneyline_visita": "-115",
-    "ml_local_dec": 4.3,
+    "ml_local_dec": 4.4,
     "ml_empate_dec": 3.55,
     "ml_visita_dec": 1.87,
     "xg_local": 1.746,
@@ -35,20 +35,20 @@
     "total_proyectado": 2.65,
     "marcador_mas_probable": "1 - 1",
     "prob_marcador_mas_probable": 0.123,
-    "prob_local": 0.3185,
-    "prob_empate": 0.2653,
-    "prob_visita": 0.4162,
+    "prob_local": 0.3158,
+    "prob_empate": 0.2662,
+    "prob_visita": 0.4179,
     "prob_over": 0.483,
     "prob_under": 0.517,
     "prob_btts_si": 0.5132,
     "prob_btts_no": 0.4868,
-    "prob_1x": 0.5838,
-    "prob_x2": 0.6815,
-    "prob_dnb_local": 0.4335,
-    "prob_dnb_visita": 0.5665,
-    "edge_local": 0.0859,
-    "edge_visita": -0.1186,
-    "edge_empate": -0.0164,
+    "prob_1x": 0.582,
+    "prob_x2": 0.6841,
+    "prob_dnb_local": 0.4304,
+    "prob_dnb_visita": 0.5696,
+    "edge_local": 0.0885,
+    "edge_visita": -0.1169,
+    "edge_empate": -0.0155,
     "edge_over": -0.0048,
     "edge_under": -0.0483,
     "pick_mercado": "Totales (Over/Under)",
@@ -63,7 +63,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.338082-06:00"
+    "timestamp": "2026-12-28T21:09:15.826563-06:00"
   },
   {
     "id_evento": "401879186",
@@ -129,7 +129,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.342443-06:00"
+    "timestamp": "2026-12-28T21:09:15.834994-06:00"
   },
   {
     "id_evento": "401879192",
@@ -195,7 +195,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.346847-06:00"
+    "timestamp": "2026-12-28T21:09:15.843434-06:00"
   },
   {
     "id_evento": "401878730",
@@ -261,7 +261,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.351329-06:00"
+    "timestamp": "2026-12-28T21:09:15.851886-06:00"
   },
   {
     "id_evento": "401879193",
@@ -327,7 +327,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.355709-06:00"
+    "timestamp": "2026-12-28T21:09:15.860371-06:00"
   },
   {
     "id_evento": "401879191",
@@ -393,7 +393,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.360084-06:00"
+    "timestamp": "2026-12-28T21:09:15.868664-06:00"
   },
   {
     "id_evento": "401879188",
@@ -416,50 +416,50 @@
     "marcador_visita": 0,
     "provider": "DraftKings",
     "linea_total": 2.5,
-    "over_momio": "-155",
-    "under_momio": "+125",
-    "over_momio_dec": 1.645,
-    "under_momio_dec": 2.25,
-    "moneyline_local": "-170",
-    "moneyline_empate": "+340",
+    "over_momio": "-150",
+    "under_momio": "+120",
+    "over_momio_dec": 1.667,
+    "under_momio_dec": 2.2,
+    "moneyline_local": "-175",
+    "moneyline_empate": "+350",
     "moneyline_visita": "+425",
-    "ml_local_dec": 1.588,
-    "ml_empate_dec": 4.4,
+    "ml_local_dec": 1.571,
+    "ml_empate_dec": 4.5,
     "ml_visita_dec": 5.25,
     "xg_local": 1.519,
     "xg_visita": 1.034,
     "total_proyectado": 2.55,
     "marcador_mas_probable": "1 - 1",
     "prob_marcador_mas_probable": 0.134,
-    "prob_local": 0.5785,
-    "prob_empate": 0.2321,
-    "prob_visita": 0.1894,
-    "prob_over": 0.5689,
-    "prob_under": 0.4311,
+    "prob_local": 0.5821,
+    "prob_empate": 0.2286,
+    "prob_visita": 0.1892,
+    "prob_over": 0.5627,
+    "prob_under": 0.4373,
     "prob_btts_si": 0.5229,
     "prob_btts_no": 0.4771,
-    "prob_1x": 0.8106,
-    "prob_x2": 0.4215,
-    "prob_dnb_local": 0.7534,
-    "prob_dnb_visita": 0.2466,
-    "edge_local": -0.0512,
-    "edge_visita": -0.0011,
-    "edge_empate": 0.0048,
-    "edge_over": -0.0538,
-    "edge_under": -0.0133,
+    "prob_1x": 0.8107,
+    "prob_x2": 0.4178,
+    "prob_dnb_local": 0.7547,
+    "prob_dnb_visita": 0.2453,
+    "edge_local": -0.0544,
+    "edge_visita": -0.0013,
+    "edge_empate": 0.0064,
+    "edge_over": -0.0477,
+    "edge_under": -0.0172,
     "pick_mercado": "Totales (Over/Under)",
     "pick_seleccion": "OVER 2.5 Goles",
-    "pick_probabilidad": 0.5541,
-    "pick_edge": -0.0538,
-    "pick_ev": -0.0885,
-    "pick_cuota": "-155",
-    "pick_cuota_dec": 1.645,
+    "pick_probabilidad": 0.5522,
+    "pick_edge": -0.0477,
+    "pick_ev": -0.0794,
+    "pick_cuota": "-150",
+    "pick_cuota_dec": 1.667,
     "pick_detalle": "Línea de mercado eficiente (xG Total: 2.55 vs línea 2.5). Descartado para proteger bankroll.",
     "confianza": "NEUTRAL",
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.364451-06:00"
+    "timestamp": "2026-12-28T21:09:15.877150-06:00"
   },
   {
     "id_evento": "401879187",
@@ -525,7 +525,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.368903-06:00"
+    "timestamp": "2026-12-28T21:09:15.885571-06:00"
   },
   {
     "id_evento": "401879194",
@@ -591,7 +591,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.372502-06:00"
+    "timestamp": "2026-12-28T21:09:15.892736-06:00"
   },
   {
     "id_evento": "401879189",
@@ -613,51 +613,51 @@
     "marcador_local": 0,
     "marcador_visita": 0,
     "provider": "DraftKings",
-    "linea_total": 3.5,
-    "over_momio": "+135",
-    "under_momio": "-170",
-    "over_momio_dec": 2.35,
-    "under_momio_dec": 1.588,
+    "linea_total": 2.5,
+    "over_momio": "-160",
+    "under_momio": "+130",
+    "over_momio_dec": 1.625,
+    "under_momio_dec": 2.3,
     "moneyline_local": "+400",
-    "moneyline_empate": "+350",
-    "moneyline_visita": "-170",
+    "moneyline_empate": "+340",
+    "moneyline_visita": "-165",
     "ml_local_dec": 5.0,
-    "ml_empate_dec": 4.5,
-    "ml_visita_dec": 1.588,
+    "ml_empate_dec": 4.4,
+    "ml_visita_dec": 1.606,
     "xg_local": 1.237,
     "xg_visita": 2.4,
     "total_proyectado": 3.64,
     "marcador_mas_probable": "1 - 2",
     "prob_marcador_mas_probable": 0.094,
-    "prob_local": 0.1941,
-    "prob_empate": 0.2231,
-    "prob_visita": 0.5828,
-    "prob_over": 0.43,
-    "prob_under": 0.57,
+    "prob_local": 0.1943,
+    "prob_empate": 0.2267,
+    "prob_visita": 0.579,
+    "prob_over": 0.5986,
+    "prob_under": 0.4014,
     "prob_btts_si": 0.6192,
     "prob_btts_no": 0.3808,
-    "prob_1x": 0.4172,
-    "prob_x2": 0.8059,
-    "prob_dnb_local": 0.2498,
-    "prob_dnb_visita": 0.7502,
-    "edge_local": -0.0059,
-    "edge_visita": -0.0469,
-    "edge_empate": 0.0009,
-    "edge_over": 0.0045,
-    "edge_under": -0.0753,
+    "prob_1x": 0.421,
+    "prob_x2": 0.8057,
+    "prob_dnb_local": 0.2513,
+    "prob_dnb_visita": 0.7487,
+    "edge_local": -0.0057,
+    "edge_visita": -0.0437,
+    "edge_empate": -0.0006,
+    "edge_over": -0.0521,
+    "edge_under": -0.0334,
     "pick_mercado": "Totales (Over/Under)",
-    "pick_seleccion": "UNDER 3.5 Goles",
-    "pick_probabilidad": 0.5545,
-    "pick_edge": -0.0753,
-    "pick_ev": -0.1195,
-    "pick_cuota": "-170",
-    "pick_cuota_dec": 1.588,
-    "pick_detalle": "Línea de mercado eficiente (xG Total: 3.64 vs línea 3.5). Descartado para proteger bankroll.",
+    "pick_seleccion": "OVER 2.5 Goles",
+    "pick_probabilidad": 0.5633,
+    "pick_edge": -0.0521,
+    "pick_ev": -0.0847,
+    "pick_cuota": "-160",
+    "pick_cuota_dec": 1.625,
+    "pick_detalle": "Línea de mercado eficiente (xG Total: 3.64 vs línea 2.5). Descartado para proteger bankroll.",
     "confianza": "NEUTRAL",
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.376080-06:00"
+    "timestamp": "2026-12-28T21:09:15.901140-06:00"
   },
   {
     "id_evento": "401875057",
@@ -723,7 +723,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.380423-06:00"
+    "timestamp": "2026-12-28T21:09:15.909657-06:00"
   },
   {
     "id_evento": "401882750",
@@ -789,7 +789,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.384835-06:00"
+    "timestamp": "2026-12-28T21:09:15.918209-06:00"
   },
   {
     "id_evento": "401875014",
@@ -855,7 +855,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.389217-06:00"
+    "timestamp": "2026-12-28T21:09:15.926644-06:00"
   },
   {
     "id_evento": "401875042",
@@ -921,7 +921,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.393637-06:00"
+    "timestamp": "2026-12-28T21:09:15.935220-06:00"
   },
   {
     "id_evento": "401882753",
@@ -987,7 +987,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.398053-06:00"
+    "timestamp": "2026-12-28T21:09:15.943635-06:00"
   },
   {
     "id_evento": "401876367",
@@ -1053,7 +1053,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.402431-06:00"
+    "timestamp": "2026-12-28T21:09:15.952063-06:00"
   },
   {
     "id_evento": "401875076",
@@ -1119,7 +1119,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.406046-06:00"
+    "timestamp": "2026-12-28T21:09:15.959371-06:00"
   },
   {
     "id_evento": "401882748",
@@ -1185,7 +1185,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.410411-06:00"
+    "timestamp": "2026-12-28T21:09:15.968187-06:00"
   },
   {
     "id_evento": "401874986",
@@ -1251,7 +1251,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.414805-06:00"
+    "timestamp": "2026-12-28T21:09:15.977073-06:00"
   },
   {
     "id_evento": "401882754",
@@ -1317,7 +1317,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.418363-06:00"
+    "timestamp": "2026-12-28T21:09:15.984326-06:00"
   },
   {
     "id_evento": "401876363",
@@ -1383,7 +1383,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.422762-06:00"
+    "timestamp": "2026-12-28T21:09:15.992754-06:00"
   },
   {
     "id_evento": "401876364",
@@ -1449,7 +1449,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.427130-06:00"
+    "timestamp": "2026-12-28T21:09:16.001285-06:00"
   },
   {
     "id_evento": "401876361",
@@ -1515,7 +1515,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.431472-06:00"
+    "timestamp": "2026-12-28T21:09:16.009676-06:00"
   },
   {
     "id_evento": "401876360",
@@ -1581,7 +1581,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.435866-06:00"
+    "timestamp": "2026-12-28T21:09:16.018113-06:00"
   },
   {
     "id_evento": "401944096",
@@ -1647,7 +1647,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.440230-06:00"
+    "timestamp": "2026-12-28T21:09:16.026629-06:00"
   },
   {
     "id_evento": "401943976",
@@ -1713,7 +1713,7 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.444596-06:00"
+    "timestamp": "2026-12-28T21:09:16.035214-06:00"
   },
   {
     "id_evento": "401944065",
@@ -1779,6 +1779,6 @@
     "resultado_pick": "PENDIENTE",
     "beneficio_unidades": null,
     "candidatos": [],
-    "timestamp": "2026-12-28T15:44:42.449007-06:00"
+    "timestamp": "2026-12-28T21:09:16.043780-06:00"
   }
 ]
