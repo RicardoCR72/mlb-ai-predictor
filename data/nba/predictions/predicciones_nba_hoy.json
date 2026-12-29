@@ -8,7 +8,7 @@
     "abbr_visita": "NOP",
     "fecha_cdmx": "2026-12-28",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -4.5,
     "spread_detalles": "TOR -4.5",
@@ -108,7 +108,12 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +3.3 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-28T17:13:35.658143-06:00"
+    "timestamp": "2026-12-28T17:13:35.658143-06:00",
+    "descripcion_estado": "Final",
+    "marcador_local": 108,
+    "marcador_visita": 95,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.559
   },
   {
     "id_evento": "401910208",
@@ -119,7 +124,7 @@
     "abbr_visita": "CLE",
     "fecha_cdmx": "2026-12-28",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -9.5,
     "spread_detalles": "BOS -9.5",
@@ -180,7 +185,12 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +9.1 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-28T17:13:35.661616-06:00"
+    "timestamp": "2026-12-28T17:13:35.661616-06:00",
+    "descripcion_estado": "Final",
+    "marcador_local": 134,
+    "marcador_visita": 120,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.247
   },
   {
     "id_evento": "401910209",
@@ -191,7 +201,7 @@
     "abbr_visita": "GSW",
     "fecha_cdmx": "2026-12-28",
     "hora_cdmx": "20:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -9.5,
     "spread_detalles": "PHX -9.5",
@@ -352,7 +362,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +9.2 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-28T17:13:35.664828-06:00"
+    "timestamp": "2026-12-28T17:13:35.664828-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 103,
+    "marcador_visita": 93
   },
   {
     "id_evento": "401910210",
@@ -363,7 +376,7 @@
     "abbr_visita": "MIN",
     "fecha_cdmx": "2026-12-28",
     "hora_cdmx": "21:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -6.5,
     "spread_detalles": "DEN -6.5",
@@ -524,6 +537,9 @@
         "detalle": "Proyección Calibrada: 227.8 pts vs línea 230.5 (Edge: +3.5%, EV: +6.6%)"
       }
     ],
-    "timestamp": "2026-12-28T17:13:35.668107-06:00"
+    "timestamp": "2026-12-28T17:13:35.668107-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 22,
+    "marcador_visita": 29
   }
 ]

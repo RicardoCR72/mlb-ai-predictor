@@ -10530,3 +10530,51 @@ event_id,fecha,player_id,player_name,position,team,team_name,opponent,is_home,mi
 401910206,2026-12-27,4433137,Ziaire Williams,F,LAL,Los Angeles Lakers,MEM,1,18.0,10,4,2,1,0,0,2,4,3,7,2,2,16,14,12
 401910202,2026-12-27,5106262,Zuby Ejiofor,F,ATL,Atlanta Hawks,SA,0,29.0,10,10,1,0,0,2,1,4,3,8,3,4,21,20,11
 401910204,2026-12-27,4592979,Zyon Pullin,G,MIN,Minnesota Timberwolves,GS,0,18.0,4,2,4,2,0,3,0,1,2,5,0,1,10,6,8
+401910207,2026-12-28,4702656,Alijah Martin,G,TOR,Toronto Raptors,NO,1,17.0,6,2,1,2,0,0,2,6,2,8,0,0,9,8,7
+401910207,2026-12-28,5149115,Allen Graves,F,TOR,Toronto Raptors,NO,1,18.0,2,5,0,2,1,0,0,3,1,4,0,0,7,7,2
+401910208,2026-12-28,4593841,Baylor Scheierman,G,BOS,Boston Celtics,CLE,1,16.0,7,4,4,1,0,0,1,4,3,7,0,0,15,11,11
+401910207,2026-12-28,4683634,Bennedict Mathurin,G,NO,New Orleans Pelicans,TOR,0,10.0,6,1,1,0,1,0,1,3,2,4,1,2,8,7,7
+401910207,2026-12-28,4576086,Bryce McGowens,G,NO,New Orleans Pelicans,TOR,0,7.0,0,0,0,0,1,2,0,0,0,1,0,0,0,0,0
+401910207,2026-12-28,5093267,Collin Murray-Boyles,F,TOR,Toronto Raptors,NO,1,30.0,14,13,2,2,0,1,0,1,6,11,2,4,29,27,16
+401910208,2026-12-28,4701233,Craig Porter Jr.,G,CLE,Cleveland Cavaliers,BOS,0,18.0,0,2,1,1,1,2,0,1,0,1,0,0,3,2,1
+401910207,2026-12-28,3442,DeAndre Jordan,C,NO,New Orleans Pelicans,TOR,0,15.0,0,6,0,1,0,3,0,0,0,1,0,0,6,6,0
+401910207,2026-12-28,4869780,Derik Queen,C,NO,New Orleans Pelicans,TOR,0,20.0,6,9,5,0,1,2,0,0,3,10,0,2,20,15,11
+401910208,2026-12-28,3078576,Derrick White,G,BOS,Boston Celtics,CLE,1,33.0,12,3,7,0,0,1,2,5,4,10,2,2,22,15,19
+401910208,2026-12-28,3908809,Donovan Mitchell,G,CLE,Cleveland Cavaliers,BOS,0,36.0,24,3,5,2,0,1,2,10,7,19,8,9,32,27,29
+401910208,2026-12-28,4432158,Evan Mobley,C,CLE,Cleveland Cavaliers,BOS,0,34.0,21,8,5,1,0,0,2,6,6,12,7,10,34,29,26
+401910207,2026-12-28,4277813,Herbert Jones,F,NO,New Orleans Pelicans,TOR,0,21.0,4,5,0,5,3,1,0,3,2,6,0,0,9,9,4
+401910208,2026-12-28,5175647,Hugo Gonzalez,G,BOS,Boston Celtics,CLE,1,5.0,2,1,0,0,0,0,0,1,0,1,2,2,3,3,2
+401910207,2026-12-28,4395724,Immanuel Quickley,G,TOR,Toronto Raptors,NO,1,30.0,23,4,10,2,0,3,3,8,8,15,4,8,37,27,33
+401910207,2026-12-28,4684272,Ja'Kobe Walter,G,TOR,Toronto Raptors,NO,1,21.0,9,1,0,1,0,1,3,8,3,9,0,0,10,10,9
+401910207,2026-12-28,4432737,Jaden Bradley,G,TOR,Toronto Raptors,NO,1,3.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+401910207,2026-12-28,3134908,Jakob Poeltl,C,TOR,Toronto Raptors,NO,1,29.0,20,9,4,0,1,2,0,0,10,11,0,0,33,29,24
+401910207,2026-12-28,4437244,Jalen Green,G,NO,New Orleans Pelicans,TOR,0,27.0,14,1,1,1,0,2,1,2,4,9,5,5,16,15,15
+401910207,2026-12-28,4432241,Jamal Shead,G,TOR,Toronto Raptors,NO,1,25.0,2,3,5,2,0,3,0,3,0,6,2,2,10,5,7
+401910208,2026-12-28,3992,James Harden,G,CLE,Cleveland Cavaliers,BOS,0,36.0,24,5,4,1,1,4,3,8,6,14,9,10,33,29,28
+401910207,2026-12-28,4431893,Jamison Battle,F,TOR,Toronto Raptors,NO,1,22.0,5,5,0,0,0,0,1,3,2,6,0,0,10,10,5
+401910208,2026-12-28,4066328,Jarrett Allen,C,CLE,Cleveland Cavaliers,BOS,0,27.0,10,6,4,1,0,2,0,0,4,7,2,4,20,16,14
+401910208,2026-12-28,4065648,Jayson Tatum,F,BOS,Boston Celtics,CLE,1,34.0,22,4,7,0,0,5,2,8,6,17,8,10,33,26,29
+401910207,2026-12-28,5144091,Jeremiah Fears,G,NO,New Orleans Pelicans,TOR,0,29.0,14,4,6,0,1,5,0,3,5,12,4,5,24,18,20
+401910208,2026-12-28,4683689,Jordan Walsh,G,BOS,Boston Celtics,CLE,1,18.0,8,3,1,0,1,0,2,5,3,6,0,0,12,11,9
+401910207,2026-12-28,4997538,Karlo Matkovic,F,NO,New Orleans Pelicans,TOR,0,3.0,2,1,0,0,0,0,0,1,1,2,0,0,3,3,2
+401910207,2026-12-28,2993874,Kyle Anderson,F,TOR,Toronto Raptors,NO,1,3.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+401910208,2026-12-28,4277951,Luka Garza,C,BOS,Boston Celtics,CLE,1,5.0,3,1,1,0,0,0,1,2,1,2,0,0,5,4,4
+401910207,2026-12-28,4397784,Malachi Smith,G,TOR,Toronto Raptors,NO,1,3.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+401910208,2026-12-28,5041951,Meleek Thomas,G,CLE,Cleveland Cavaliers,BOS,0,6.0,2,2,0,1,1,2,0,1,1,3,0,0,4,4,2
+401910207,2026-12-28,4278104,Michael Porter Jr.,F,NO,New Orleans Pelicans,TOR,0,25.0,10,0,2,0,0,1,2,3,4,6,0,0,12,10,12
+401910208,2026-12-28,4351852,Mitchell Robinson,C,BOS,Boston Celtics,CLE,1,20.0,10,6,0,2,0,0,0,0,3,4,4,12,16,16,10
+401910207,2026-12-28,4432586,Nate Bittle,C,TOR,Toronto Raptors,NO,1,5.0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0
+401910208,2026-12-28,4397424,Neemias Queta,C,BOS,Boston Celtics,CLE,1,23.0,16,7,1,0,1,0,0,0,7,9,2,2,24,23,17
+401910208,2026-12-28,4251,Paul George,F,BOS,Boston Celtics,CLE,1,35.0,20,8,6,5,1,2,4,8,8,16,0,0,34,28,26
+401910208,2026-12-28,4066354,Payton Pritchard,G,BOS,Boston Celtics,CLE,1,34.0,28,3,5,1,0,3,7,12,10,16,1,1,36,31,33
+401910208,2026-12-28,4576087,Peyton Watson,G,CLE,Cleveland Cavaliers,BOS,0,30.0,17,5,2,0,0,1,3,5,7,10,0,0,24,22,19
+401910207,2026-12-28,4395625,RJ Barrett,F,TOR,Toronto Raptors,NO,1,36.0,27,4,5,0,1,6,1,4,10,20,6,11,36,31,32
+401910207,2026-12-28,4397136,Saddiq Bey,F,NO,New Orleans Pelicans,TOR,0,23.0,16,3,2,1,0,1,2,5,6,11,2,2,21,19,18
+401910208,2026-12-28,4065804,Sam Hauser,F,BOS,Boston Celtics,CLE,1,17.0,6,2,1,1,0,1,2,6,2,6,0,0,9,8,7
+401910208,2026-12-28,4066757,Sam Merrill,G,CLE,Cleveland Cavaliers,BOS,0,32.0,15,6,3,0,0,0,5,10,5,11,0,0,24,21,18
+401910207,2026-12-28,3907823,Terance Mann,G,NO,New Orleans Pelicans,TOR,0,8.0,6,1,1,0,0,0,2,2,2,2,0,0,8,7,7
+401910208,2026-12-28,3934723,Thomas Bryant,C,CLE,Cleveland Cavaliers,BOS,0,11.0,2,1,0,0,0,0,0,2,1,4,0,0,3,3,2
+401910207,2026-12-28,4431675,Trendon Watford,F,NO,New Orleans Pelicans,TOR,0,16.0,3,2,1,0,1,0,1,1,1,2,0,0,6,5,4
+401910208,2026-12-28,5023693,Tyrese Proctor,G,CLE,Cleveland Cavaliers,BOS,0,12.0,5,1,0,0,0,0,1,2,2,3,0,0,6,6,5
+401910207,2026-12-28,5061589,Yves Missi,C,NO,New Orleans Pelicans,TOR,0,6.0,2,2,0,0,1,0,0,0,1,3,0,0,4,4,2
+401910207,2026-12-28,4395628,Zion Williamson,F,NO,New Orleans Pelicans,TOR,0,30.0,12,3,2,0,0,4,0,0,4,6,4,5,17,15,14
