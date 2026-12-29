@@ -10534,14 +10534,24 @@ event_id,fecha,player_id,player_name,position,team,team_name,opponent,is_home,mi
 401910207,2026-12-28,5149115,Allen Graves,F,TOR,Toronto Raptors,NO,1,18.0,2,5,0,2,1,0,0,3,1,4,0,0,7,7,2
 401910208,2026-12-28,4593841,Baylor Scheierman,G,BOS,Boston Celtics,CLE,1,16.0,7,4,4,1,0,0,1,4,3,7,0,0,15,11,11
 401910207,2026-12-28,4683634,Bennedict Mathurin,G,NO,New Orleans Pelicans,TOR,0,10.0,6,1,1,0,1,0,1,3,2,4,1,2,8,7,7
+401910209,2026-12-28,4709138,Brandin Podziemski,G,GS,Golden State Warriors,PHX,0,31.0,15,0,1,1,0,1,3,7,6,12,0,0,16,15,16
+401910209,2026-12-28,4397040,Brandon Williams,G,GS,Golden State Warriors,PHX,0,22.0,34,5,5,0,0,2,3,5,9,15,13,15,44,39,39
 401910207,2026-12-28,4576086,Bryce McGowens,G,NO,New Orleans Pelicans,TOR,0,7.0,0,0,0,0,1,2,0,0,0,1,0,0,0,0,0
+401910209,2026-12-28,4397886,Charles Bassey,C,GS,Golden State Warriors,PHX,0,30.0,6,12,3,0,2,1,0,0,3,6,0,0,21,18,9
+401910209,2026-12-28,4278585,Collin Gillespie,G,PHX,Phoenix Suns,GS,1,17.0,11,0,2,1,0,0,2,7,4,10,1,1,13,11,13
 401910207,2026-12-28,5093267,Collin Murray-Boyles,F,TOR,Toronto Raptors,NO,1,30.0,14,13,2,2,0,1,0,1,6,11,2,4,29,27,16
 401910208,2026-12-28,4701233,Craig Porter Jr.,G,CLE,Cleveland Cavaliers,BOS,0,18.0,0,2,1,1,1,2,0,1,0,1,0,0,3,2,1
 401910207,2026-12-28,3442,DeAndre Jordan,C,NO,New Orleans Pelicans,TOR,0,15.0,0,6,0,1,0,3,0,0,0,1,0,0,6,6,0
+401910209,2026-12-28,3907497,Dejounte Murray,G,PHX,Phoenix Suns,GS,1,30.0,23,2,6,3,0,2,3,6,10,18,0,0,31,25,29
 401910207,2026-12-28,4869780,Derik Queen,C,NO,New Orleans Pelicans,TOR,0,20.0,6,9,5,0,1,2,0,0,3,10,0,2,20,15,11
 401910208,2026-12-28,3078576,Derrick White,G,BOS,Boston Celtics,CLE,1,33.0,12,3,7,0,0,1,2,5,4,10,2,2,22,15,19
+401910209,2026-12-28,3136193,Devin Booker,G,PHX,Phoenix Suns,GS,1,39.0,32,1,4,1,0,1,5,10,12,19,3,4,37,33,36
 401910208,2026-12-28,3908809,Donovan Mitchell,G,CLE,Cleveland Cavaliers,BOS,0,36.0,24,3,5,2,0,1,2,10,7,19,8,9,32,27,29
 401910208,2026-12-28,4432158,Evan Mobley,C,CLE,Cleveland Cavaliers,BOS,0,34.0,21,8,5,1,0,0,2,6,6,12,7,10,34,29,26
+401910209,2026-12-28,3134903,Gary Payton II,G,GS,Golden State Warriors,PHX,0,16.0,6,2,1,1,0,0,0,0,3,3,0,0,9,8,7
+401910209,2026-12-28,2990969,Georges Niang,F,GS,Golden State Warriors,PHX,0,24.0,17,5,0,0,0,1,3,4,7,9,0,0,22,22,17
+401910209,2026-12-28,4703396,Graham Ike,F,GS,Golden State Warriors,PHX,0,16.0,4,5,3,1,0,0,0,1,1,5,2,2,12,9,7
+401910209,2026-12-28,4997536,Gui Santos,F,GS,Golden State Warriors,PHX,0,28.0,5,3,8,0,1,2,0,2,2,7,1,3,16,8,13
 401910207,2026-12-28,4277813,Herbert Jones,F,NO,New Orleans Pelicans,TOR,0,21.0,4,5,0,5,3,1,0,3,2,6,0,0,9,9,4
 401910208,2026-12-28,5175647,Hugo Gonzalez,G,BOS,Boston Celtics,CLE,1,5.0,2,1,0,0,0,0,0,1,0,1,2,2,3,3,2
 401910207,2026-12-28,4395724,Immanuel Quickley,G,TOR,Toronto Raptors,NO,1,30.0,23,4,10,2,0,3,3,8,8,15,4,8,37,27,33
@@ -10550,25 +10560,35 @@ event_id,fecha,player_id,player_name,position,team,team_name,opponent,is_home,mi
 401910207,2026-12-28,3134908,Jakob Poeltl,C,TOR,Toronto Raptors,NO,1,29.0,20,9,4,0,1,2,0,0,10,11,0,0,33,29,24
 401910207,2026-12-28,4437244,Jalen Green,G,NO,New Orleans Pelicans,TOR,0,27.0,14,1,1,1,0,2,1,2,4,9,5,5,16,15,15
 401910207,2026-12-28,4432241,Jamal Shead,G,TOR,Toronto Raptors,NO,1,25.0,2,3,5,2,0,3,0,3,0,6,2,2,10,5,7
+401910209,2026-12-28,4280245,Jamaree Bouyea,G,PHX,Phoenix Suns,GS,1,2.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 401910208,2026-12-28,3992,James Harden,G,CLE,Cleveland Cavaliers,BOS,0,36.0,24,5,4,1,1,4,3,8,6,14,9,10,33,29,28
 401910207,2026-12-28,4431893,Jamison Battle,F,TOR,Toronto Raptors,NO,1,22.0,5,5,0,0,0,0,1,3,2,6,0,0,10,10,5
 401910208,2026-12-28,4066328,Jarrett Allen,C,CLE,Cleveland Cavaliers,BOS,0,27.0,10,6,4,1,0,2,0,0,4,7,2,4,20,16,14
 401910208,2026-12-28,4065648,Jayson Tatum,F,BOS,Boston Celtics,CLE,1,34.0,22,4,7,0,0,5,2,8,6,17,8,10,33,26,29
 401910207,2026-12-28,5144091,Jeremiah Fears,G,NO,New Orleans Pelicans,TOR,0,29.0,14,4,6,0,1,5,0,3,5,12,4,5,24,18,20
+401910209,2026-12-28,4278402,Jordan Goodwin,G,PHX,Phoenix Suns,GS,1,23.0,1,5,3,3,2,0,0,4,0,4,1,2,9,6,4
 401910208,2026-12-28,4683689,Jordan Walsh,G,BOS,Boston Celtics,CLE,1,18.0,8,3,1,0,1,0,2,5,3,6,0,0,12,11,9
 401910207,2026-12-28,4997538,Karlo Matkovic,F,NO,New Orleans Pelicans,TOR,0,3.0,2,1,0,0,0,0,0,1,1,2,0,0,3,3,2
+401910209,2026-12-28,5203685,Khaman Maluach,C,PHX,Phoenix Suns,GS,1,29.0,2,9,2,1,1,2,0,0,1,2,0,0,13,11,4
 401910207,2026-12-28,2993874,Kyle Anderson,F,TOR,Toronto Raptors,NO,1,3.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+401910209,2026-12-28,4433149,LJ Cryer,G,GS,Golden State Warriors,PHX,0,6.0,0,1,2,0,0,1,0,1,0,2,0,0,3,1,2
 401910208,2026-12-28,4277951,Luka Garza,C,BOS,Boston Celtics,CLE,1,5.0,3,1,1,0,0,0,1,2,1,2,0,0,5,4,4
+401910209,2026-12-28,3913174,Luke Kennard,G,PHX,Phoenix Suns,GS,1,15.0,2,1,2,0,0,0,0,0,1,3,0,0,5,3,4
 401910207,2026-12-28,4397784,Malachi Smith,G,TOR,Toronto Raptors,NO,1,3.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+401910209,2026-12-28,4897449,Malevy Leons,F,GS,Golden State Warriors,PHX,0,21.0,0,4,0,2,0,1,0,0,0,1,0,0,4,4,0
 401910208,2026-12-28,5041951,Meleek Thomas,G,CLE,Cleveland Cavaliers,BOS,0,6.0,2,2,0,1,1,2,0,1,1,3,0,0,4,4,2
 401910207,2026-12-28,4278104,Michael Porter Jr.,F,NO,New Orleans Pelicans,TOR,0,25.0,10,0,2,0,0,1,2,3,4,6,0,0,12,10,12
+401910209,2026-12-28,4066383,Miles Bridges,F,PHX,Phoenix Suns,GS,1,35.0,21,8,2,1,1,2,1,6,7,16,6,9,31,29,23
 401910208,2026-12-28,4351852,Mitchell Robinson,C,BOS,Boston Celtics,CLE,1,20.0,10,6,0,2,0,0,0,0,3,4,4,12,16,16,10
 401910207,2026-12-28,4432586,Nate Bittle,C,TOR,Toronto Raptors,NO,1,5.0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0
 401910208,2026-12-28,4397424,Neemias Queta,C,BOS,Boston Celtics,CLE,1,23.0,16,7,1,0,1,0,0,0,7,9,2,2,24,23,17
+401910209,2026-12-28,4601023,Oso Ighodaro,F,PHX,Phoenix Suns,GS,1,18.0,4,3,1,0,0,0,0,0,2,5,0,0,8,7,5
 401910208,2026-12-28,4251,Paul George,F,BOS,Boston Celtics,CLE,1,35.0,20,8,6,5,1,2,4,8,8,16,0,0,34,28,26
 401910208,2026-12-28,4066354,Payton Pritchard,G,BOS,Boston Celtics,CLE,1,34.0,28,3,5,1,0,3,7,12,10,16,1,1,36,31,33
 401910208,2026-12-28,4576087,Peyton Watson,G,CLE,Cleveland Cavaliers,BOS,0,30.0,17,5,2,0,0,1,3,5,7,10,0,0,24,22,19
 401910207,2026-12-28,4395625,RJ Barrett,F,TOR,Toronto Raptors,NO,1,36.0,27,4,5,0,1,6,1,4,10,20,6,11,36,31,32
+401910209,2026-12-28,5105977,Rasheer Fleming,F,PHX,Phoenix Suns,GS,1,5.0,0,1,0,0,0,0,0,1,0,3,0,0,1,1,0
+401910209,2026-12-28,4888725,Ryan Dunn,F,PHX,Phoenix Suns,GS,1,29.0,14,7,3,2,0,1,1,6,6,12,1,2,24,21,17
 401910207,2026-12-28,4397136,Saddiq Bey,F,NO,New Orleans Pelicans,TOR,0,23.0,16,3,2,1,0,1,2,5,6,11,2,2,21,19,18
 401910208,2026-12-28,4065804,Sam Hauser,F,BOS,Boston Celtics,CLE,1,17.0,6,2,1,1,0,1,2,6,2,6,0,0,9,8,7
 401910208,2026-12-28,4066757,Sam Merrill,G,CLE,Cleveland Cavaliers,BOS,0,32.0,15,6,3,0,0,0,5,10,5,11,0,0,24,21,18
@@ -10576,5 +10596,7 @@ event_id,fecha,player_id,player_name,position,team,team_name,opponent,is_home,mi
 401910208,2026-12-28,3934723,Thomas Bryant,C,CLE,Cleveland Cavaliers,BOS,0,11.0,2,1,0,0,0,0,0,2,1,4,0,0,3,3,2
 401910207,2026-12-28,4431675,Trendon Watford,F,NO,New Orleans Pelicans,TOR,0,16.0,3,2,1,0,1,0,1,1,1,2,0,0,6,5,4
 401910208,2026-12-28,5023693,Tyrese Proctor,G,CLE,Cleveland Cavaliers,BOS,0,12.0,5,1,0,0,0,0,1,2,2,3,0,0,6,6,5
+401910209,2026-12-28,4897262,Will Richard,G,GS,Golden State Warriors,PHX,0,15.0,4,2,1,1,1,2,0,1,1,3,2,2,7,6,5
+401910209,2026-12-28,5175737,Yaxel Lendeborg,F,GS,Golden State Warriors,PHX,0,32.0,16,4,4,2,0,6,1,7,7,20,1,2,24,20,20
 401910207,2026-12-28,5061589,Yves Missi,C,NO,New Orleans Pelicans,TOR,0,6.0,2,2,0,0,1,0,0,0,1,3,0,0,4,4,2
 401910207,2026-12-28,4395628,Zion Williamson,F,NO,New Orleans Pelicans,TOR,0,30.0,12,3,2,0,0,4,0,0,4,6,4,5,17,15,14
