@@ -8,7 +8,7 @@
     "abbr_visita": "CHI",
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "Draft Kings",
     "linea_spread": -5.5,
     "spread_detalles": "ATL -5.5",
@@ -179,7 +179,10 @@
         "detalle": "Prob Calibrada: 71.0% vs Book: 65.7% (Edge: +5.4%, EV: +3.9%)"
       }
     ],
-    "timestamp": "2026-12-29T14:40:02.662709-06:00"
+    "timestamp": "2026-12-29T14:40:02.662709-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 112,
+    "marcador_visita": 108
   },
   {
     "id_evento": "401910212",
@@ -190,7 +193,7 @@
     "abbr_visita": "ORL",
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -1.5,
     "spread_detalles": "CHA -1.5",
@@ -387,7 +390,12 @@
         "detalle": "Proyección Calibrada: 205.7 pts vs línea 203.5 (Edge: +3.3%, EV: +6.3%)"
       }
     ],
-    "timestamp": "2026-12-29T14:40:02.667003-06:00"
+    "timestamp": "2026-12-29T14:40:02.667003-06:00",
+    "marcador_local": 102,
+    "marcador_visita": 79,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0,
+    "descripcion_estado": "Final"
   },
   {
     "id_evento": "401910213",
@@ -398,7 +406,7 @@
     "abbr_visita": "LAC",
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -9.5,
     "spread_detalles": "IND -9.5",
@@ -511,7 +519,10 @@
         "detalle": "Margen Proyectado Visita: -4.9 pts (Spread: +9.5)"
       }
     ],
-    "timestamp": "2026-12-29T14:40:02.671259-06:00"
+    "timestamp": "2026-12-29T14:40:02.671259-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 114,
+    "marcador_visita": 118
   },
   {
     "id_evento": "401910214",
@@ -522,7 +533,7 @@
     "abbr_visita": "MIA",
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_HALFTIME",
     "provider": "DraftKings",
     "linea_spread": 1.5,
     "spread_detalles": "MIA -1.5",
@@ -634,7 +645,10 @@
         "detalle": "Prob Calibrada: 57.6% vs Book: 52.7% (Edge: +4.9%, EV: +4.8%)"
       }
     ],
-    "timestamp": "2026-12-29T14:40:02.675337-06:00"
+    "timestamp": "2026-12-29T14:40:02.675337-06:00",
+    "descripcion_estado": "Halftime",
+    "marcador_local": 69,
+    "marcador_visita": 43
   },
   {
     "id_evento": "401910215",
@@ -645,7 +659,7 @@
     "abbr_visita": "SAS",
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 3.5,
     "spread_detalles": "SA -3.5",
@@ -879,7 +893,10 @@
         "detalle": "Proyección Calibrada: 221.9 pts vs línea 218.5 (Edge: +5.5%, EV: +10.4%)"
       }
     ],
-    "timestamp": "2026-12-29T14:40:02.679470-06:00"
+    "timestamp": "2026-12-29T14:40:02.679470-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 48,
+    "marcador_visita": 74
   },
   {
     "id_evento": "401910216",
@@ -890,7 +907,7 @@
     "abbr_visita": "MIL",
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -12.5,
     "spread_detalles": "OKC -12.5",
@@ -1051,7 +1068,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +11.6 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-29T14:40:02.683612-06:00"
+    "timestamp": "2026-12-29T14:40:02.683612-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 74,
+    "marcador_visita": 59
   },
   {
     "id_evento": "401910217",
@@ -1063,31 +1083,29 @@
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "21:00",
     "estado": "STATUS_SCHEDULED",
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "linea_spread": -9.5,
     "spread_detalles": "POR -9.5",
     "linea_total": 223.5,
-    "ml_local": "-373",
+    "ml_local": "-372",
     "ml_visita": "+296",
-    "ml_local_dec": 1.268,
+    "ml_local_dec": 1.269,
     "ml_visita_dec": 3.96,
-    "margen_local_esperado": 6.38,
-    "prob_local_win": 0.7057,
-    "prob_visita_win": 0.2943,
-    "prob_local_win_cruda": 0.72,
-    "prob_visita_win_cruda": 0.28,
-    "prob_cover_home": 0.428,
-    "prob_cover_away": 0.572,
-    "total_proyectado": 223.9,
-    "prob_over": 0.512,
-    "prob_under": 0.488,
-    "edge_puntos_total": 0.4,
+    "margen_local_esperado": 6.7,
+    "prob_local_win": 0.7147,
+    "prob_visita_win": 0.2853,
+    "prob_local_win_cruda": 0.7294,
+    "prob_visita_win_cruda": 0.2706,
+    "prob_cover_home": 0.4351,
+    "prob_cover_away": 0.5649,
+    "total_proyectado": 224.2,
+    "prob_over": 0.5201,
+    "prob_under": 0.4799,
+    "edge_puntos_total": 0.7,
     "candado_lesion": false,
-    "alertas_lesiones": [
-      "⚠️ Damian Lillard (POR) EN DUDA (QUESTIONABLE)"
-    ],
-    "ajuste_spread_lesiones": -3.82,
-    "ajuste_totales_lesiones": -4.72,
+    "alertas_lesiones": [],
+    "ajuste_spread_lesiones": -2.0,
+    "ajuste_totales_lesiones": -2.6,
     "lesiones_visita": [
       {
         "jugador": "Nolan Traore",
@@ -1103,30 +1121,6 @@
       }
     ],
     "lesiones_local": [
-      {
-        "jugador": "Damian Lillard",
-        "posicion": "G",
-        "estado_raw": "Out",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Calf",
-        "comentario": "Lillard (calf), who remains listed as questionable, has been cleared to return to game action by the NBA's Fitness-to-Play Panel and is aiming to return Tuesday against the Nets, Chris Haynes of NBA TV reports.",
-        "impacto_spread": 3.8,
-        "impacto_total": 4.5,
-        "tier": 2,
-        "es_estrella": true
-      },
-      {
-        "jugador": "Donovan Clingan",
-        "posicion": "C",
-        "estado_raw": "Day-To-Day",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Ankle",
-        "comentario": "Clingan (ankle) is listed as questionable for Tuesday's game against the Nets.",
-        "impacto_spread": 0.25,
-        "impacto_total": 0.2,
-        "tier": 4,
-        "es_estrella": false
-      },
       {
         "jugador": "Vit Krejci",
         "posicion": "G",
@@ -1154,28 +1148,28 @@
     ],
     "pick_mercado": "Spread",
     "pick_seleccion": "Brooklyn Nets +9.5",
-    "pick_probabilidad": 0.572,
-    "pick_edge": 0.0504,
-    "pick_ev": 0.0965,
+    "pick_probabilidad": 0.5649,
+    "pick_edge": 0.0433,
+    "pick_ev": 0.0829,
     "pick_cuota": "-109",
     "pick_cuota_dec": 1.917,
-    "pick_detalle": "Margen Proyectado Visita: -6.4 pts (Spread: +9.5)",
+    "pick_detalle": "Margen Proyectado Visita: -6.7 pts (Spread: +9.5)",
     "confianza": "MEDIA",
     "candidatos": [
       {
         "mercado": "Spread",
         "seleccion": "Brooklyn Nets +9.5",
-        "probabilidad": 0.572,
-        "probabilidad_cruda": 0.5748,
-        "edge": 0.0504,
-        "ev": 0.0965,
+        "probabilidad": 0.5649,
+        "probabilidad_cruda": 0.5675,
+        "edge": 0.0433,
+        "ev": 0.0829,
         "cuota": "-109",
         "cuota_dec": 1.917,
         "confianza": "MEDIA",
-        "detalle": "Margen Proyectado Visita: -6.4 pts (Spread: +9.5)"
+        "detalle": "Margen Proyectado Visita: -6.7 pts (Spread: +9.5)"
       }
     ],
-    "timestamp": "2026-12-29T14:40:02.687703-06:00"
+    "timestamp": "2026-12-29T20:31:48.602225-06:00"
   },
   {
     "id_evento": "401910218",
@@ -1188,40 +1182,40 @@
     "hora_cdmx": "21:00",
     "estado": "STATUS_SCHEDULED",
     "provider": "DraftKings",
-    "linea_spread": 9.5,
-    "spread_detalles": "PHI -9.5",
-    "linea_total": 228.5,
-    "ml_local": "+313",
-    "ml_visita": "-396",
-    "ml_local_dec": 4.13,
-    "ml_visita_dec": 1.253,
-    "margen_local_esperado": -9.2,
-    "prob_local_win": 0.2208,
-    "prob_visita_win": 0.7792,
-    "prob_local_win_cruda": 0.2039,
-    "prob_visita_win_cruda": 0.7961,
-    "prob_cover_home": 0.507,
-    "prob_cover_away": 0.493,
-    "total_proyectado": 228.8,
-    "prob_over": 0.5089,
-    "prob_under": 0.4911,
-    "edge_puntos_total": 0.3,
+    "linea_spread": 8.5,
+    "spread_detalles": "PHI -8.5",
+    "linea_total": 227.5,
+    "ml_local": "+286",
+    "ml_visita": "-358",
+    "ml_local_dec": 3.86,
+    "ml_visita_dec": 1.279,
+    "margen_local_esperado": -8.37,
+    "prob_local_win": 0.2411,
+    "prob_visita_win": 0.7589,
+    "prob_local_win_cruda": 0.2247,
+    "prob_visita_win_cruda": 0.7753,
+    "prob_cover_home": 0.5032,
+    "prob_cover_away": 0.4968,
+    "total_proyectado": 228.1,
+    "prob_over": 0.5168,
+    "prob_under": 0.4832,
+    "edge_puntos_total": 0.6,
     "candado_lesion": true,
     "alertas_lesiones": [
-      "⚠️ Jaylen Brown (PHI) EN DUDA (QUESTIONABLE)",
+      "🚨 Jaylen Brown (PHI) CONFIRMADO OUT (-3.5 pts)",
       "⚠️ Joel Embiid (PHI) EN DUDA (QUESTIONABLE)",
       "⚠️ LeBron James (PHI) EN DUDA (QUESTIONABLE)"
     ],
-    "ajuste_spread_lesiones": 5.71,
-    "ajuste_totales_lesiones": -6.65,
+    "ajuste_spread_lesiones": 7.63,
+    "ajuste_totales_lesiones": -7.1,
     "lesiones_visita": [
       {
         "jugador": "Jaylen Brown",
         "posicion": "G",
-        "estado_raw": "Day-To-Day",
-        "estado": "QUESTIONABLE",
+        "estado_raw": "Out",
+        "estado": "OUT",
         "tipo_lesion": "Hamstring",
-        "comentario": "Brown (hamstring) is questionable for Tuesday's game against Sacramento due to left hamstring injury management.",
+        "comentario": "Brown (left hamstring) is out for Tuesday's game against Sacramento, per Kris Rhim of ESPN.com.",
         "impacto_spread": 3.5,
         "impacto_total": 3.5,
         "tier": 2,
@@ -1244,7 +1238,7 @@
         "posicion": "F",
         "estado_raw": "Day-To-Day",
         "estado": "QUESTIONABLE",
-        "tipo_lesion": "Back",
+        "tipo_lesion": "Lesión",
         "comentario": "James (back) is listed as questionable for Tuesday's game against the Kings.",
         "impacto_spread": 4.8,
         "impacto_total": 4.5,
@@ -1304,15 +1298,15 @@
     ],
     "pick_mercado": "Moneyline",
     "pick_seleccion": "Philadelphia 76ers ML",
-    "pick_probabilidad": 0.7792,
-    "pick_edge": 0.0119,
-    "pick_ev": -0.0237,
-    "pick_cuota": "-396",
-    "pick_cuota_dec": 1.253,
-    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -9.2 pts)",
+    "pick_probabilidad": 0.7589,
+    "pick_edge": 0.0078,
+    "pick_ev": -0.0294,
+    "pick_cuota": "-358",
+    "pick_cuota_dec": 1.279,
+    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -8.4 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-29T14:40:02.691760-06:00"
+    "timestamp": "2026-12-29T20:31:48.605749-06:00"
   },
   {
     "id_evento": "401910219",
@@ -1325,31 +1319,44 @@
     "hora_cdmx": "21:30",
     "estado": "STATUS_SCHEDULED",
     "provider": "DraftKings",
-    "linea_spread": 1.5,
-    "spread_detalles": "HOU -1.5",
+    "linea_spread": 2.5,
+    "spread_detalles": "HOU -2.5",
     "linea_total": 224.5,
-    "ml_local": "-102",
-    "ml_visita": "-116",
-    "ml_local_dec": 1.98,
-    "ml_visita_dec": 1.862,
-    "margen_local_esperado": 0.02,
-    "prob_local_win": 0.5006,
-    "prob_visita_win": 0.4994,
-    "prob_local_win_cruda": 0.5007,
-    "prob_visita_win_cruda": 0.4993,
-    "prob_cover_home": 0.5358,
-    "prob_cover_away": 0.4642,
+    "ml_local": "+110",
+    "ml_visita": "-130",
+    "ml_local_dec": 2.1,
+    "ml_visita_dec": 1.769,
+    "margen_local_esperado": -0.44,
+    "prob_local_win": 0.485,
+    "prob_visita_win": 0.515,
+    "prob_local_win_cruda": 0.4838,
+    "prob_visita_win_cruda": 0.5162,
+    "prob_cover_home": 0.5484,
+    "prob_cover_away": 0.4516,
     "total_proyectado": 223.6,
-    "prob_over": 0.4759,
-    "prob_under": 0.5241,
+    "prob_over": 0.4752,
+    "prob_under": 0.5248,
     "edge_puntos_total": -0.9,
     "candado_lesion": true,
     "alertas_lesiones": [
       "⚠️ Luka Doncic (LAL) EN DUDA (QUESTIONABLE)"
     ],
-    "ajuste_spread_lesiones": -3.04,
-    "ajuste_totales_lesiones": -3.13,
-    "lesiones_visita": [],
+    "ajuste_spread_lesiones": -2.79,
+    "ajuste_totales_lesiones": -3.33,
+    "lesiones_visita": [
+      {
+        "jugador": "Tari Eason",
+        "posicion": "F",
+        "estado_raw": "Out",
+        "estado": "OUT",
+        "tipo_lesion": "Thigh",
+        "comentario": "Eason (thigh) has been ruled out for Tuesday's game against the Lakers, Benjamin Royer of The Orange County Register reports.",
+        "impacto_spread": 0.25,
+        "impacto_total": 0.2,
+        "tier": 4,
+        "es_estrella": false
+      }
+    ],
     "lesiones_local": [
       {
         "jugador": "Luka Doncic",
@@ -1377,15 +1384,15 @@
       }
     ],
     "pick_mercado": "Moneyline",
-    "pick_seleccion": "Los Angeles Lakers ML",
-    "pick_probabilidad": 0.5006,
-    "pick_edge": 0.016,
-    "pick_ev": -0.0088,
-    "pick_cuota": "-102",
-    "pick_cuota_dec": 1.98,
-    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +0.0 pts)",
+    "pick_seleccion": "Houston Rockets ML",
+    "pick_probabilidad": 0.515,
+    "pick_edge": -0.0278,
+    "pick_ev": -0.089,
+    "pick_cuota": "-130",
+    "pick_cuota_dec": 1.769,
+    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -0.4 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-29T14:40:02.695785-06:00"
+    "timestamp": "2026-12-29T20:31:48.609090-06:00"
   }
 ]
