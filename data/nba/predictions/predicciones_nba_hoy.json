@@ -8,7 +8,7 @@
     "abbr_visita": "CHI",
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "Draft Kings",
     "linea_spread": -5.5,
     "spread_detalles": "ATL -5.5",
@@ -180,9 +180,11 @@
       }
     ],
     "timestamp": "2026-12-29T14:40:02.662709-06:00",
-    "descripcion_estado": "In Progress",
+    "descripcion_estado": "Final",
     "marcador_local": 112,
-    "marcador_visita": 108
+    "marcador_visita": 111,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.463
   },
   {
     "id_evento": "401910212",
@@ -406,7 +408,7 @@
     "abbr_visita": "LAC",
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -9.5,
     "spread_detalles": "IND -9.5",
@@ -520,9 +522,11 @@
       }
     ],
     "timestamp": "2026-12-29T14:40:02.671259-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 114,
-    "marcador_visita": 118
+    "descripcion_estado": "Final",
+    "marcador_local": 120,
+    "marcador_visita": 118,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.926
   },
   {
     "id_evento": "401910214",
@@ -533,7 +537,7 @@
     "abbr_visita": "MIA",
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_HALFTIME",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 1.5,
     "spread_detalles": "MIA -1.5",
@@ -646,9 +650,9 @@
       }
     ],
     "timestamp": "2026-12-29T14:40:02.675337-06:00",
-    "descripcion_estado": "Halftime",
-    "marcador_local": 69,
-    "marcador_visita": 43
+    "descripcion_estado": "In Progress",
+    "marcador_local": 112,
+    "marcador_visita": 99
   },
   {
     "id_evento": "401910215",
@@ -659,7 +663,7 @@
     "abbr_visita": "SAS",
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 3.5,
     "spread_detalles": "SA -3.5",
@@ -894,9 +898,11 @@
       }
     ],
     "timestamp": "2026-12-29T14:40:02.679470-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 48,
-    "marcador_visita": 74
+    "descripcion_estado": "Final",
+    "marcador_local": 104,
+    "marcador_visita": 123,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0
   },
   {
     "id_evento": "401910216",
@@ -907,7 +913,7 @@
     "abbr_visita": "MIL",
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -12.5,
     "spread_detalles": "OKC -12.5",
@@ -1069,9 +1075,11 @@
     "confianza": "NEUTRAL",
     "candidatos": [],
     "timestamp": "2026-12-29T14:40:02.683612-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 74,
-    "marcador_visita": 59
+    "descripcion_estado": "Final",
+    "marcador_local": 116,
+    "marcador_visita": 104,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.161
   },
   {
     "id_evento": "401910217",
@@ -1082,7 +1090,7 @@
     "abbr_visita": "BKN",
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "21:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "Draft Kings",
     "linea_spread": -9.5,
     "spread_detalles": "POR -9.5",
@@ -1169,7 +1177,10 @@
         "detalle": "Margen Proyectado Visita: -6.7 pts (Spread: +9.5)"
       }
     ],
-    "timestamp": "2026-12-29T20:31:48.602225-06:00"
+    "timestamp": "2026-12-29T20:31:48.602225-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 29,
+    "marcador_visita": 31
   },
   {
     "id_evento": "401910218",
@@ -1180,7 +1191,7 @@
     "abbr_visita": "PHI",
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "21:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_END_PERIOD",
     "provider": "DraftKings",
     "linea_spread": 8.5,
     "spread_detalles": "PHI -8.5",
@@ -1306,7 +1317,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -8.4 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-29T20:31:48.605749-06:00"
+    "timestamp": "2026-12-29T20:31:48.605749-06:00",
+    "descripcion_estado": "End of Period",
+    "marcador_local": 11,
+    "marcador_visita": 33
   },
   {
     "id_evento": "401910219",
@@ -1318,31 +1332,29 @@
     "fecha_cdmx": "2026-12-29",
     "hora_cdmx": "21:30",
     "estado": "STATUS_SCHEDULED",
-    "provider": "DraftKings",
-    "linea_spread": 2.5,
-    "spread_detalles": "HOU -2.5",
-    "linea_total": 224.5,
-    "ml_local": "+110",
-    "ml_visita": "-130",
-    "ml_local_dec": 2.1,
-    "ml_visita_dec": 1.769,
-    "margen_local_esperado": -0.44,
-    "prob_local_win": 0.485,
-    "prob_visita_win": 0.515,
-    "prob_local_win_cruda": 0.4838,
-    "prob_visita_win_cruda": 0.5162,
-    "prob_cover_home": 0.5484,
-    "prob_cover_away": 0.4516,
-    "total_proyectado": 223.6,
-    "prob_over": 0.4752,
-    "prob_under": 0.5248,
-    "edge_puntos_total": -0.9,
-    "candado_lesion": true,
-    "alertas_lesiones": [
-      "⚠️ Luka Doncic (LAL) EN DUDA (QUESTIONABLE)"
-    ],
-    "ajuste_spread_lesiones": -2.79,
-    "ajuste_totales_lesiones": -3.33,
+    "provider": "Draft Kings",
+    "linea_spread": 1.5,
+    "spread_detalles": "HOU -1.5",
+    "linea_total": 225.5,
+    "ml_local": "+104",
+    "ml_visita": "-123",
+    "ml_local_dec": 2.04,
+    "ml_visita_dec": 1.813,
+    "margen_local_esperado": 0.55,
+    "prob_local_win": 0.5188,
+    "prob_visita_win": 0.4812,
+    "prob_local_win_cruda": 0.5203,
+    "prob_visita_win_cruda": 0.4797,
+    "prob_cover_home": 0.5481,
+    "prob_cover_away": 0.4519,
+    "total_proyectado": 224.7,
+    "prob_over": 0.4768,
+    "prob_under": 0.5232,
+    "edge_puntos_total": -0.8,
+    "candado_lesion": false,
+    "alertas_lesiones": [],
+    "ajuste_spread_lesiones": 0.0,
+    "ajuste_totales_lesiones": -0.4,
     "lesiones_visita": [
       {
         "jugador": "Tari Eason",
@@ -1359,18 +1371,6 @@
     ],
     "lesiones_local": [
       {
-        "jugador": "Luka Doncic",
-        "posicion": "G",
-        "estado_raw": "Day-To-Day",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Quadriceps",
-        "comentario": "Doncic (quadriceps) is listed as questionable for Tuesday's game against the Rockets.",
-        "impacto_spread": 6.2,
-        "impacto_total": 6.5,
-        "tier": 1,
-        "es_estrella": true
-      },
-      {
         "jugador": "Cameron Carr",
         "posicion": "G",
         "estado_raw": "Out",
@@ -1384,15 +1384,28 @@
       }
     ],
     "pick_mercado": "Moneyline",
-    "pick_seleccion": "Houston Rockets ML",
-    "pick_probabilidad": 0.515,
-    "pick_edge": -0.0278,
-    "pick_ev": -0.089,
-    "pick_cuota": "-130",
-    "pick_cuota_dec": 1.769,
-    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -0.4 pts)",
-    "confianza": "NEUTRAL",
-    "candidatos": [],
-    "timestamp": "2026-12-29T20:31:48.609090-06:00"
+    "pick_seleccion": "Los Angeles Lakers ML",
+    "pick_probabilidad": 0.5188,
+    "pick_edge": 0.0483,
+    "pick_ev": 0.0584,
+    "pick_cuota": "+104",
+    "pick_cuota_dec": 2.04,
+    "pick_detalle": "Prob Calibrada: 51.9% vs Book: 47.1% (Edge: +4.8%, EV: +5.8%)",
+    "confianza": "MEDIA",
+    "candidatos": [
+      {
+        "mercado": "Moneyline",
+        "seleccion": "Los Angeles Lakers ML",
+        "probabilidad": 0.5188,
+        "probabilidad_cruda": 0.5203,
+        "edge": 0.0483,
+        "ev": 0.0584,
+        "cuota": "+104",
+        "cuota_dec": 2.04,
+        "confianza": "MEDIA",
+        "detalle": "Prob Calibrada: 51.9% vs Book: 47.1% (Edge: +4.8%, EV: +5.8%)"
+      }
+    ],
+    "timestamp": "2026-12-29T21:41:51.348678-06:00"
   }
 ]
