@@ -8,7 +8,7 @@
     "abbr_visita": "NOP",
     "fecha_cdmx": "2026-12-30",
     "hora_cdmx": "18:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -9.5,
     "spread_detalles": "DET -9.5",
@@ -157,7 +157,10 @@
         "detalle": "Proyección Calibrada: 220.9 pts vs línea 217.5 (Edge: +5.5%, EV: +10.4%)"
       }
     ],
-    "timestamp": "2026-12-30T14:05:38.162047-06:00"
+    "timestamp": "2026-12-30T14:05:38.162047-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 100,
+    "marcador_visita": 80
   },
   {
     "id_evento": "401910221",
@@ -168,7 +171,7 @@
     "abbr_visita": "WAS",
     "fecha_cdmx": "2026-12-30",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -8.5,
     "spread_detalles": "TOR -8.5",
@@ -390,7 +393,10 @@
         "detalle": "Margen Proyectado Visita: -5.1 pts (Spread: +8.5)"
       }
     ],
-    "timestamp": "2026-12-30T14:05:38.166443-06:00"
+    "timestamp": "2026-12-30T14:05:38.166443-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 79,
+    "marcador_visita": 68
   },
   {
     "id_evento": "401910222",
@@ -401,7 +407,7 @@
     "abbr_visita": "BOS",
     "fecha_cdmx": "2026-12-30",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_HALFTIME",
     "provider": "DraftKings",
     "linea_spread": 12.5,
     "spread_detalles": "BOS -12.5",
@@ -487,7 +493,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -10.0 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-30T14:05:38.170718-06:00"
+    "timestamp": "2026-12-30T14:05:38.170718-06:00",
+    "descripcion_estado": "Halftime",
+    "marcador_local": 51,
+    "marcador_visita": 57
   },
   {
     "id_evento": "401910223",
@@ -498,7 +507,7 @@
     "abbr_visita": "PHI",
     "fecha_cdmx": "2026-12-30",
     "hora_cdmx": "20:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -3.5,
     "spread_detalles": "PHX -3.5",
@@ -598,7 +607,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +3.2 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-30T14:05:38.174892-06:00"
+    "timestamp": "2026-12-30T14:05:38.174892-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 14,
+    "marcador_visita": 6
   },
   {
     "id_evento": "401910224",
@@ -609,7 +621,7 @@
     "abbr_visita": "NYK",
     "fecha_cdmx": "2026-12-30",
     "hora_cdmx": "20:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 5.5,
     "spread_detalles": "NY -5.5",
@@ -731,7 +743,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -4.9 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-30T14:05:38.179051-06:00"
+    "timestamp": "2026-12-30T14:05:38.179051-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 7,
+    "marcador_visita": 12
   },
   {
     "id_evento": "401910225",
@@ -744,33 +759,83 @@
     "hora_cdmx": "21:00",
     "estado": "STATUS_SCHEDULED",
     "provider": "DraftKings",
-    "linea_spread": 8.5,
-    "spread_detalles": "HOU -8.5",
-    "linea_total": 222.5,
-    "ml_local": "+250",
-    "ml_visita": "-308",
-    "ml_local_dec": 3.5,
-    "ml_visita_dec": 1.325,
-    "margen_local_esperado": -7.18,
-    "prob_local_win": 0.2721,
-    "prob_visita_win": 0.7279,
-    "prob_local_win_cruda": 0.2568,
-    "prob_visita_win_cruda": 0.7432,
-    "prob_cover_home": 0.5312,
-    "prob_cover_away": 0.4688,
-    "total_proyectado": 221.4,
-    "prob_over": 0.4688,
-    "prob_under": 0.5312,
-    "edge_puntos_total": -1.1,
+    "linea_spread": 4.5,
+    "spread_detalles": "HOU -4.5",
+    "linea_total": 219.5,
+    "ml_local": "+155",
+    "ml_visita": "-185",
+    "ml_local_dec": 2.55,
+    "ml_visita_dec": 1.541,
+    "margen_local_esperado": -3.75,
+    "prob_local_win": 0.3741,
+    "prob_visita_win": 0.6259,
+    "prob_local_win_cruda": 0.3645,
+    "prob_visita_win_cruda": 0.6355,
+    "prob_cover_home": 0.5177,
+    "prob_cover_away": 0.4823,
+    "total_proyectado": 218.5,
+    "prob_over": 0.4737,
+    "prob_under": 0.5263,
+    "edge_puntos_total": -1.0,
     "candado_lesion": false,
     "alertas_lesiones": [
+      "⚠️ Alperen Sengun (HOU) EN DUDA (QUESTIONABLE)",
+      "🚨 Kevin Durant (HOU) CONFIRMADO OUT (-5.0 pts)",
       "🚨 Stephen Curry (GSW) CONFIRMADO OUT (-5.5 pts)",
       "🚨 Anthony Davis (GSW) CONFIRMADO OUT (-5.0 pts)",
       "🚨 Jimmy Butler III (GSW) CONFIRMADO OUT (-3.8 pts)"
     ],
-    "ajuste_spread_lesiones": -8.14,
-    "ajuste_totales_lesiones": -6.79,
+    "ajuste_spread_lesiones": 0.0,
+    "ajuste_totales_lesiones": -13.0,
     "lesiones_visita": [
+      {
+        "jugador": "Tari Eason",
+        "posicion": "F",
+        "estado_raw": "Out",
+        "estado": "OUT",
+        "tipo_lesion": "Thigh",
+        "comentario": "Eason (thigh) has been ruled out for Wednesday's game against the Warriors, Varun Shankar of the Houston Chronicle reports.",
+        "impacto_spread": 0.25,
+        "impacto_total": 0.2,
+        "tier": 4,
+        "es_estrella": false
+      },
+      {
+        "jugador": "Fred VanVleet",
+        "posicion": "G",
+        "estado_raw": "Out",
+        "estado": "OUT",
+        "tipo_lesion": "Knee",
+        "comentario": "VanVleet (right knee injury management) is out for Wednesday's game against the Warriors.",
+        "impacto_spread": 2.3,
+        "impacto_total": 2.5,
+        "tier": 3,
+        "es_estrella": false
+      },
+      {
+        "jugador": "Alperen Sengun",
+        "posicion": "C",
+        "estado_raw": "Day-To-Day",
+        "estado": "QUESTIONABLE",
+        "tipo_lesion": "Hand",
+        "comentario": "Sengun (right hand sprain) is questionable for Wednesday's game against the Warriors.",
+        "impacto_spread": 3.4,
+        "impacto_total": 3.5,
+        "tier": 2,
+        "es_estrella": true
+      },
+      {
+        "jugador": "Kevin Durant",
+        "posicion": "F",
+        "estado_raw": "Out",
+        "estado": "OUT",
+        "tipo_lesion": "Rest",
+        "comentario": "Durant (rest) is out for Wednesday's game against the Warriors.",
+        "impacto_spread": 5.0,
+        "impacto_total": 4.8,
+        "tier": 1,
+        "es_estrella": true
+      },
       {
         "jugador": "Julian Phillips",
         "posicion": "F",
@@ -782,28 +847,28 @@
         "impacto_total": 0.2,
         "tier": 4,
         "es_estrella": false
-      },
-      {
-        "jugador": "Tari Eason",
-        "posicion": "F",
-        "estado_raw": "Day-To-Day",
-        "estado": "OUT",
-        "tipo_lesion": "Thigh",
-        "comentario": "Eason (thigh) has been ruled out for Tuesday's game against the Lakers, Benjamin Royer of The Orange County Register reports.",
-        "impacto_spread": 0.25,
-        "impacto_total": 0.2,
-        "tier": 4,
-        "es_estrella": false
       }
     ],
     "lesiones_local": [
       {
-        "jugador": "Will Richard",
+        "jugador": "Stephen Curry",
         "posicion": "G",
-        "estado_raw": "Day-To-Day",
-        "estado": "QUESTIONABLE",
-        "tipo_lesion": "Back",
-        "comentario": "Richard (back) is listed as questionable for Wednesday's game against the Rockets.",
+        "estado_raw": "Out",
+        "estado": "OUT",
+        "tipo_lesion": "Knee",
+        "comentario": "Head coach Steve Kerr said that Curry (knee) is day-to-day and it's a \"possibility\" that he could return for Saturday's game versus the Nets, Marc J. Spears of ESPN.com reports.",
+        "impacto_spread": 5.5,
+        "impacto_total": 6.0,
+        "tier": 1,
+        "es_estrella": true
+      },
+      {
+        "jugador": "Gary Payton II",
+        "posicion": "G",
+        "estado_raw": "Out",
+        "estado": "OUT",
+        "tipo_lesion": "Knee",
+        "comentario": "Payton (knee) is out for Wednesday's game against the Rockets.",
         "impacto_spread": 0.25,
         "impacto_total": 0.2,
         "tier": 4,
@@ -820,18 +885,6 @@
         "impacto_total": 0.2,
         "tier": 4,
         "es_estrella": false
-      },
-      {
-        "jugador": "Stephen Curry",
-        "posicion": "G",
-        "estado_raw": "Out",
-        "estado": "OUT",
-        "tipo_lesion": "Knee",
-        "comentario": "Curry (knee) has been ruled out for Wednesday's game against Houston.",
-        "impacto_spread": 5.5,
-        "impacto_total": 6.0,
-        "tier": 1,
-        "es_estrella": true
       },
       {
         "jugador": "Anthony Davis",
@@ -860,14 +913,14 @@
     ],
     "pick_mercado": "Moneyline",
     "pick_seleccion": "Houston Rockets ML",
-    "pick_probabilidad": 0.7279,
-    "pick_edge": 0.0025,
+    "pick_probabilidad": 0.6259,
+    "pick_edge": 0.0026,
     "pick_ev": -0.0355,
-    "pick_cuota": "-308",
-    "pick_cuota_dec": 1.325,
-    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -7.2 pts)",
+    "pick_cuota": "-185",
+    "pick_cuota_dec": 1.541,
+    "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -3.8 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2026-12-30T14:05:38.183133-06:00"
+    "timestamp": "2026-12-30T20:19:21.244673-06:00"
   }
 ]
