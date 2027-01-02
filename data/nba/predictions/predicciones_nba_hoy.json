@@ -244,7 +244,7 @@
     "abbr_visita": "ORL",
     "fecha_cdmx": "2027-01-01",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_END_PERIOD",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -6.5,
     "spread_detalles": "DET -6.5",
@@ -419,9 +419,11 @@
       }
     ],
     "timestamp": "2027-01-01T14:42:19.617894-06:00",
-    "descripcion_estado": "End of Period",
-    "marcador_local": 97,
-    "marcador_visita": 86
+    "descripcion_estado": "Final",
+    "marcador_local": 119,
+    "marcador_visita": 104,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.386
   },
   {
     "id_evento": "401910237",
@@ -432,7 +434,7 @@
     "abbr_visita": "LAC",
     "fecha_cdmx": "2027-01-01",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": -9.5,
     "spread_detalles": "TOR -9.5",
@@ -558,9 +560,11 @@
       }
     ],
     "timestamp": "2027-01-01T14:42:19.624259-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 90,
-    "marcador_visita": 77
+    "descripcion_estado": "Final",
+    "marcador_local": 130,
+    "marcador_visita": 95,
+    "resultado": "PERDIDA",
+    "unidades_ganadas": -1.0
   },
   {
     "id_evento": "401910238",
@@ -571,7 +575,7 @@
     "abbr_visita": "PHI",
     "fecha_cdmx": "2027-01-01",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_IN_PROGRESS",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 12.5,
     "spread_detalles": "PHI -12.5",
@@ -694,9 +698,11 @@
     "confianza": "NEUTRAL",
     "candidatos": [],
     "timestamp": "2027-01-01T14:42:19.630472-06:00",
-    "descripcion_estado": "In Progress",
-    "marcador_local": 62,
-    "marcador_visita": 60
+    "descripcion_estado": "Final",
+    "marcador_local": 101,
+    "marcador_visita": 113,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.183
   },
   {
     "id_evento": "401910239",
@@ -881,8 +887,8 @@
     "candidatos": [],
     "timestamp": "2027-01-01T14:42:19.636765-06:00",
     "descripcion_estado": "In Progress",
-    "marcador_local": 39,
-    "marcador_visita": 47
+    "marcador_local": 94,
+    "marcador_visita": 108
   },
   {
     "id_evento": "401910240",
@@ -893,7 +899,7 @@
     "abbr_visita": "BOS",
     "fecha_cdmx": "2027-01-01",
     "hora_cdmx": "20:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 8.5,
     "spread_detalles": "BOS -8.5",
@@ -1066,6 +1072,9 @@
         "detalle": "Proyección Calibrada: 221.7 pts vs línea 224.5 (Edge: +5.6%, EV: +10.7%)"
       }
     ],
-    "timestamp": "2027-01-01T20:30:19.104205-06:00"
+    "timestamp": "2027-01-01T20:30:19.104205-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 64,
+    "marcador_visita": 69
   }
 ]
