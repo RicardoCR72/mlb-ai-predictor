@@ -8,7 +8,7 @@
     "abbr_visita": "SAS",
     "fecha_cdmx": "2027-01-01",
     "hora_cdmx": "16:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_FINAL",
     "provider": "DraftKings",
     "linea_spread": 12.5,
     "spread_detalles": "SA -12.5",
@@ -228,7 +228,12 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -10.7 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2027-01-01T14:42:19.611325-06:00"
+    "timestamp": "2027-01-01T14:42:19.611325-06:00",
+    "descripcion_estado": "Final",
+    "marcador_local": 101,
+    "marcador_visita": 120,
+    "resultado": "GANADA",
+    "unidades_ganadas": 0.187
   },
   {
     "id_evento": "401910236",
@@ -239,7 +244,7 @@
     "abbr_visita": "ORL",
     "fecha_cdmx": "2027-01-01",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_END_PERIOD",
     "provider": "DraftKings",
     "linea_spread": -6.5,
     "spread_detalles": "DET -6.5",
@@ -413,7 +418,10 @@
         "detalle": "Prob Calibrada: 78.0% vs Book: 69.2% (Edge: +8.7%, EV: +8.1%)"
       }
     ],
-    "timestamp": "2027-01-01T14:42:19.617894-06:00"
+    "timestamp": "2027-01-01T14:42:19.617894-06:00",
+    "descripcion_estado": "End of Period",
+    "marcador_local": 97,
+    "marcador_visita": 86
   },
   {
     "id_evento": "401910237",
@@ -424,7 +432,7 @@
     "abbr_visita": "LAC",
     "fecha_cdmx": "2027-01-01",
     "hora_cdmx": "18:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -9.5,
     "spread_detalles": "TOR -9.5",
@@ -549,7 +557,10 @@
         "detalle": "Prob Calibrada: 35.5% vs Book: 23.9% (Edge: +11.6%, EV: +42.8%)"
       }
     ],
-    "timestamp": "2027-01-01T14:42:19.624259-06:00"
+    "timestamp": "2027-01-01T14:42:19.624259-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 90,
+    "marcador_visita": 77
   },
   {
     "id_evento": "401910238",
@@ -560,7 +571,7 @@
     "abbr_visita": "PHI",
     "fecha_cdmx": "2027-01-01",
     "hora_cdmx": "19:00",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": 12.5,
     "spread_detalles": "PHI -12.5",
@@ -682,7 +693,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: -11.5 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2027-01-01T14:42:19.630472-06:00"
+    "timestamp": "2027-01-01T14:42:19.630472-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 62,
+    "marcador_visita": 60
   },
   {
     "id_evento": "401910239",
@@ -693,7 +707,7 @@
     "abbr_visita": "DAL",
     "fecha_cdmx": "2027-01-01",
     "hora_cdmx": "19:30",
-    "estado": "STATUS_SCHEDULED",
+    "estado": "STATUS_IN_PROGRESS",
     "provider": "DraftKings",
     "linea_spread": -13.5,
     "spread_detalles": "HOU -13.5",
@@ -865,7 +879,10 @@
     "pick_detalle": "Líneas de mercado eficientes (Sin ventaja clara. Margen: +13.9 pts)",
     "confianza": "NEUTRAL",
     "candidatos": [],
-    "timestamp": "2027-01-01T14:42:19.636765-06:00"
+    "timestamp": "2027-01-01T14:42:19.636765-06:00",
+    "descripcion_estado": "In Progress",
+    "marcador_local": 39,
+    "marcador_visita": 47
   },
   {
     "id_evento": "401910240",
@@ -881,10 +898,10 @@
     "linea_spread": 8.5,
     "spread_detalles": "BOS -8.5",
     "linea_total": 224.5,
-    "ml_local": "+242",
-    "ml_visita": "-298",
-    "ml_local_dec": 3.42,
-    "ml_visita_dec": 1.336,
+    "ml_local": "+270",
+    "ml_visita": "-336",
+    "ml_local_dec": 3.7,
+    "ml_visita_dec": 1.298,
     "margen_local_esperado": -7.49,
     "prob_local_win": 0.2637,
     "prob_visita_win": 0.7363,
@@ -1029,26 +1046,26 @@
     "pick_mercado": "Totales (UNDER)",
     "pick_seleccion": "UNDER 224.5",
     "pick_probabilidad": 0.5723,
-    "pick_edge": 0.0418,
-    "pick_ev": 0.0788,
-    "pick_cuota": "-113",
-    "pick_cuota_dec": 1.885,
-    "pick_detalle": "Proyección Calibrada: 221.7 pts vs línea 224.5 (Edge: +4.2%, EV: +7.9%)",
-    "confianza": "MEDIA",
+    "pick_edge": 0.0555,
+    "pick_ev": 0.1074,
+    "pick_cuota": "-107",
+    "pick_cuota_dec": 1.935,
+    "pick_detalle": "Proyección Calibrada: 221.7 pts vs línea 224.5 (Edge: +5.6%, EV: +10.7%)",
+    "confianza": "ALTA",
     "candidatos": [
       {
         "mercado": "Totales (UNDER)",
         "seleccion": "UNDER 224.5",
         "probabilidad": 0.5723,
         "probabilidad_cruda": 0.5751,
-        "edge": 0.0418,
-        "ev": 0.0788,
-        "cuota": "-113",
-        "cuota_dec": 1.885,
-        "confianza": "MEDIA",
-        "detalle": "Proyección Calibrada: 221.7 pts vs línea 224.5 (Edge: +4.2%, EV: +7.9%)"
+        "edge": 0.0555,
+        "ev": 0.1074,
+        "cuota": "-107",
+        "cuota_dec": 1.935,
+        "confianza": "ALTA",
+        "detalle": "Proyección Calibrada: 221.7 pts vs línea 224.5 (Edge: +5.6%, EV: +10.7%)"
       }
     ],
-    "timestamp": "2027-01-01T14:42:19.643043-06:00"
+    "timestamp": "2027-01-01T20:30:19.104205-06:00"
   }
 ]
